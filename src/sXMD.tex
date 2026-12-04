@@ -1,0 +1,72 @@
+% Source : feuille « MATH 7 Exercices 2 2026-2027 », exercice 5 (réf. Dim11).
+\uuid{sXMD}
+\titre{Rang d'une famille de vecteurs et application linéaire définie sur une base}
+\auteur{}
+\datecreate{2026-12-03}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Autre}
+\organisation{AMSCC}
+\difficulte{1}
+\theme{rang d'une famille, image d'une base, noyau, théorème du rang}
+% Durée estimée : 20 min
+
+\contenu{
+
+\texte{
+On considère les vecteurs de $\R^3$
+\[
+v_1=(2,3,-1),\qquad v_2=(1,-1,-2),\qquad v_3=(3,7,0),\qquad v_4=(5,0,-7).
+\]
+}
+
+\begin{enumerate}
+\item \question{Sans calcul, que peut-on dire du rang de $(v_1,v_2,v_3,v_4)$ ? Déterminer le rang de ce système de vecteurs.}
+\indication{Le rang d'une famille de vecteurs de $\R^3$ ne dépasse pas $3$. Chercher ensuite à exprimer $v_3$ et $v_4$ à l'aide de $v_1$ et $v_2$.}
+\reponse{
+\emph{Sans calcul.} Le rang de la famille est la dimension de $\Vect(v_1,v_2,v_3,v_4)$, sous-espace de $\R^3$ : il est au plus égal à $3$. En particulier, quatre vecteurs de $\R^3$ forment toujours une famille liée.
+
+\emph{Calcul.} Les vecteurs $v_1$ et $v_2$ ne sont pas colinéaires (leurs premières coordonnées imposeraient $v_1=2v_2$, ce que contredit la deuxième), donc le rang est au moins $2$. On constate que
+\[
+2v_1-v_2=(4-1,\,6+1,\,-2+2)=(3,7,0)=v_3,
+\qquad
+v_1+3v_2=(2+3,\,3-3,\,-1-6)=(5,0,-7)=v_4 .
+\]
+Ainsi $\Vect(v_1,v_2,v_3,v_4)=\Vect(v_1,v_2)$ et la famille $(v_1,v_2,v_3,v_4)$ est de rang $2$.
+
+On trouve ces relations par la méthode du pivot, appliquée à la matrice dont les colonnes sont $v_1,\dots,v_4$.
+}
+
+\item \texte{Soit $(b_1,b_2,b_3)$ la base canonique de $\R^3$. On considère l'application linéaire $f:\R^3\to\R^3$ définie par
+\[
+f(b_1)=v_1,\qquad f(b_2)=v_2,\qquad f(b_3)=v_3 .
+\]}
+\begin{enumerate}
+  \item \question{Déterminer l'image de $f$.}
+  \indication{L'image de $f$ est engendrée par les images des vecteurs d'une base de l'espace de départ.}
+  \reponse{
+  Une application linéaire est déterminée par les images des vecteurs d'une base, et
+  \[
+  \Im f=\Vect\bigl(f(b_1),f(b_2),f(b_3)\bigr)=\Vect(v_1,v_2,v_3)=\Vect(v_1,v_2),
+  \]
+  puisque $v_3=2v_1-v_2$. Les vecteurs $v_1$ et $v_2$ n'étant pas colinéaires, $(v_1,v_2)$ est une base de $\Im f$ et $\rg f=2$ : $\Im f$ est un plan de $\R^3$.
+
+  Une équation de ce plan s'obtient en cherchant $(a,b,c)$ tel que $ax+by+cz$ s'annule en $v_1$ et en $v_2$ : $2a+3b-c=0$ et $a-b-2c=0$ donnent par exemple $(a,b,c)=(7,-3,5)$. Ainsi
+  \[
+  \Im f=\bigl\{(x,y,z)\in\R^3 \;\big|\; 7x-3y+5z=0\bigr\}.
+  \]
+  }
+
+  \item \question{Que peut-on dire de la dimension du noyau de $f$ ?}
+  \indication{Théorème du rang.}
+  \reponse{
+  D'après le théorème du rang, $\dim\Ker f=\dim\R^3-\rg f=3-2=1$ : le noyau est une droite vectorielle. La relation $2v_1-v_2-v_3=0$ s'écrit $f(2b_1-b_2-b_3)=0$, donc
+  \[
+  \Ker f=\Vect\bigl((2,-1,-1)\bigr).
+  \]
+  En particulier $f$ n'est ni injective ni surjective.
+  }
+\end{enumerate}
+\end{enumerate}
+}

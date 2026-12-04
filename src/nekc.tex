@@ -1,0 +1,111 @@
+% Source : feuille « MATH 7 Exercices 3 2026-2027 », exercice 5 (réf. Réduc39).
+% Correction : la source demande ker(A+2Id) à la question 4 ; avec la matrice lue
+% (vérifiée deux fois sur l'image), -2 n'est pas valeur propre (ker(A+2I) = {0})
+% et la valeur propre simple est -1 (A ε3 = -ε3). On demande donc ker(A+I).
+\uuid{nekc}
+\titre{Diagonalisation à l'aide d'une famille de vecteurs donnée}
+\auteur{}
+\datecreate{2026-12-03}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Réduction d'endomorphisme}
+\sousChapitre{Diagonalisation}
+\organisation{AMSCC}
+\difficulte{1}
+\theme{vecteurs propres, base de vecteurs propres, matrice de passage}
+% Durée estimée : 25 min
+
+\contenu{
+
+\texte{
+Soient
+\[
+A=\begin{pmatrix} 8 & -6 & -6\\ 3 & -1 & -3\\ 6 & -6 & -4 \end{pmatrix}
+\]
+et $f$ l'endomorphisme de $\R^3$ admettant $A$ pour matrice dans la base canonique $\mathcal{B}$ de $\R^3$. On considère la famille de vecteurs $\mathcal{B}'=(\varepsilon_1,\varepsilon_2,\varepsilon_3)$, où
+\[
+\varepsilon_1=\begin{pmatrix}1\\0\\1\end{pmatrix},\qquad
+\varepsilon_2=\begin{pmatrix}2\\1\\1\end{pmatrix},\qquad
+\varepsilon_3=\begin{pmatrix}2\\1\\2\end{pmatrix}.
+\]
+}
+
+\begin{enumerate}
+\item \question{Calculer $A\varepsilon_1$, $A\varepsilon_2$ et $A\varepsilon_3$.}
+\indication{Effectuer les trois produits matrice-colonne, puis comparer chaque résultat au vecteur de départ.}
+\reponse{
+\[
+A\varepsilon_1=\begin{pmatrix}8-6\\3-3\\6-4\end{pmatrix}=\begin{pmatrix}2\\0\\2\end{pmatrix}=2\varepsilon_1,\qquad
+A\varepsilon_2=\begin{pmatrix}16-6-6\\6-1-3\\12-6-4\end{pmatrix}=\begin{pmatrix}4\\2\\2\end{pmatrix}=2\varepsilon_2,
+\]
+\[
+A\varepsilon_3=\begin{pmatrix}16-6-12\\6-1-6\\12-6-8\end{pmatrix}=\begin{pmatrix}-2\\-1\\-2\end{pmatrix}=-\varepsilon_3.
+\]
+}
+
+\item \question{Calculer
+\[
+\Delta=\begin{vmatrix} 1 & 2 & 2\\ 0 & 1 & 1\\ 1 & 1 & 2 \end{vmatrix}.
+\]
+Que peut-on en déduire sur la famille de vecteurs $\mathcal{B}'$ ?}
+\indication{Développer selon la première colonne. Les colonnes de $\Delta$ sont les vecteurs $\varepsilon_1,\varepsilon_2,\varepsilon_3$.}
+\reponse{
+En développant selon la première colonne :
+\[
+\Delta=1\cdot\begin{vmatrix}1&1\\1&2\end{vmatrix}+1\cdot\begin{vmatrix}2&2\\1&1\end{vmatrix}=(2-1)+(2-2)=1.
+\]
+$\Delta$ est le déterminant de la famille $(\varepsilon_1,\varepsilon_2,\varepsilon_3)$ dans la base canonique. Comme $\Delta\neq0$, cette famille est libre ; formée de trois vecteurs de $\R^3$, qui est de dimension $3$, c'est une base de $\R^3$.
+}
+
+\item \question{Des questions précédentes, que peut-on déduire sur les valeurs propres de $A$ ?}
+\indication{Un vecteur non nul $x$ tel que $Ax=\lambda x$ est un vecteur propre associé à $\lambda$. Utiliser ensuite le fait que $\mathcal{B}'$ est une base.}
+\reponse{
+Les vecteurs $\varepsilon_1,\varepsilon_2,\varepsilon_3$ sont non nuls. D'après la question 1, $\varepsilon_1$ et $\varepsilon_2$ sont des vecteurs propres associés à la valeur propre $2$ et $\varepsilon_3$ est un vecteur propre associé à la valeur propre $-1$.
+
+Comme $\mathcal{B}'$ est une base de $\R^3$ formée de vecteurs propres, la matrice de $f$ dans $\mathcal{B}'$ est $\operatorname{diag}(2,2,-1)$, donc $C_A(X)=(X-2)^2(X+1)$. Les valeurs propres de $A$ sont exactement $2$ (double) et $-1$ (simple), et $A$ est diagonalisable.
+}
+
+\item \question{Déterminer $\Ker(A-2I_3)$ et $\Ker(A+I_3)$.}
+\indication{Résoudre les systèmes $(A-2I_3)X=0$ et $(A+I_3)X=0$. On peut prévoir les dimensions grâce à la question précédente.}
+\reponse{
+\emph{Noyau de $A-2I_3$.} On a
+\[
+A-2I_3=\begin{pmatrix} 6 & -6 & -6\\ 3 & -3 & -3\\ 6 & -6 & -6 \end{pmatrix},
+\]
+dont les trois lignes sont proportionnelles à $(1,-1,-1)$. Le système se réduit à l'équation $x-y-z=0$, soit $x=y+z$ :
+\[
+\Ker(A-2I_3)=\left\{\begin{pmatrix}y+z\\y\\z\end{pmatrix},\ y,z\in\R\right\}=\Vect\left(\begin{pmatrix}1\\1\\0\end{pmatrix},\begin{pmatrix}1\\0\\1\end{pmatrix}\right).
+\]
+C'est un plan, qui contient bien $\varepsilon_1=(1,0,1)$ et $\varepsilon_2=(2,1,1)=(1,1,0)+(1,0,1)$ : on a aussi $\Ker(A-2I_3)=\Vect(\varepsilon_1,\varepsilon_2)$.
+
+\emph{Noyau de $A+I_3$.} On a
+\[
+A+I_3=\begin{pmatrix} 9 & -6 & -6\\ 3 & 0 & -3\\ 6 & -6 & -3 \end{pmatrix}.
+\]
+La deuxième ligne donne $x=z$ ; la première donne alors $9z-6y-6z=0$, soit $y=z/2$ ; la troisième est alors vérifiée ($6z-3z-3z=0$). Donc
+\[
+\Ker(A+I_3)=\left\{\begin{pmatrix}z\\z/2\\z\end{pmatrix},\ z\in\R\right\}=\Vect\begin{pmatrix}2\\1\\2\end{pmatrix}=\Vect(\varepsilon_3).
+\]
+}
+
+\item \question{Donner une matrice $P$ telle que $D=P^{-1}AP$ soit diagonale.}
+\indication{Prendre pour colonnes de $P$ les vecteurs d'une base de vecteurs propres.}
+\reponse{
+La matrice de passage de $\mathcal{B}$ à la base de vecteurs propres $\mathcal{B}'$ convient :
+\[
+P=\begin{pmatrix} 1 & 2 & 2\\ 0 & 1 & 1\\ 1 & 1 & 2 \end{pmatrix},
+\]
+qui est inversible puisque $\det P=\Delta=1\neq0$.
+}
+
+\item \question{Donner la matrice $D$.}
+\indication{$D$ est la matrice de $f$ dans la base $\mathcal{B}'$ : lire les relations de la question 1.}
+\reponse{
+$P^{-1}AP$ est la matrice de $f$ dans la base $\mathcal{B}'$ ; d'après la question 1 :
+\[
+D=P^{-1}AP=\begin{pmatrix} 2 & 0 & 0\\ 0 & 2 & 0\\ 0 & 0 & -1 \end{pmatrix}.
+\]
+On peut vérifier sans calculer $P^{-1}$ que $AP=PD$.
+}
+\end{enumerate}
+}

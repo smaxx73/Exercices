@@ -1,0 +1,63 @@
+% Source : feuille « MATH 7 Exercices 3 2026-2027 », exercice 4 (réf. Réduc14).
+\uuid{glbL}
+\titre{Inverse d'une matrice par le théorème de Cayley-Hamilton}
+\auteur{}
+\datecreate{2026-12-03}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Réduction d'endomorphisme}
+\sousChapitre{Polynôme annulateur}
+\organisation{AMSCC}
+\difficulte{1}
+\theme{théorème de Cayley-Hamilton, polynôme caractéristique, inverse}
+% Durée estimée : 20 min
+
+\contenu{
+
+\texte{
+Calculer l'inverse de
+\[
+M=\begin{pmatrix} 5 & -1 & 9\\ 3 & 4 & 0\\ 1 & 1 & 1 \end{pmatrix}
+\]
+en utilisant le théorème de Cayley-Hamilton.
+}
+
+\begin{enumerate}
+\item \question{Calculer le polynôme caractéristique $C_M(X)$ de $M$.}
+\indication{Développer $\det(XI_3-M)$ selon la deuxième ligne, qui contient un zéro.}
+\reponse{
+En développant selon la deuxième ligne :
+\[
+C_M(X)=\begin{vmatrix} X-5 & 1 & -9\\ -3 & X-4 & 0\\ -1 & -1 & X-1 \end{vmatrix}
+=3\begin{vmatrix}1&-9\\-1&X-1\end{vmatrix}+(X-4)\begin{vmatrix}X-5&-9\\-1&X-1\end{vmatrix}.
+\]
+Or $\begin{vmatrix}1&-9\\-1&X-1\end{vmatrix}=X-10$ et $\begin{vmatrix}X-5&-9\\-1&X-1\end{vmatrix}=X^2-6X-4$, donc
+\[
+C_M(X)=3X-30+X^3-10X^2+20X+16=X^3-10X^2+23X-14=(X-1)(X-2)(X-7).
+\]
+On contrôle : $\Tr M=10$ et $\det M=-C_M(0)=14$.
+}
+
+\item \question{En déduire $M^{-1}$.}
+\indication{Écrire $C_M(M)=0$, isoler le terme constant et mettre $M$ en facteur.}
+\reponse{
+D'après le théorème de Cayley-Hamilton, $C_M(M)=0$ :
+\[
+M^3-10M^2+23M-14I_3=0
+\quad\Longleftrightarrow\quad
+M\bigl(M^2-10M+23I_3\bigr)=14I_3 .
+\]
+Donc $M$ est inversible et $M^{-1}=\dfrac{1}{14}\bigl(M^2-10M+23I_3\bigr)$. On calcule
+\[
+M^2=\begin{pmatrix} 31 & 0 & 54\\ 27 & 13 & 27\\ 9 & 4 & 10 \end{pmatrix},
+\qquad
+M^2-10M+23I_3=\begin{pmatrix} 4 & 10 & -36\\ -3 & -4 & 27\\ -1 & -6 & 23 \end{pmatrix},
+\]
+d'où
+\[
+M^{-1}=\frac{1}{14}\begin{pmatrix} 4 & 10 & -36\\ -3 & -4 & 27\\ -1 & -6 & 23 \end{pmatrix}.
+\]
+On vérifie par exemple que la première ligne de $M$ multipliée par la première colonne de $14M^{-1}$ donne $20+3-9=14$.
+}
+\end{enumerate}
+}

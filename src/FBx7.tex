@@ -1,0 +1,92 @@
+% Source : feuille « MATH 7 Exercices 3 2026-2027 », exercice 20 (réf. Réduc84).
+% Matrice reprise de l'exercice Exo7 n° 1661 (ortiz), question 3 ; questions nouvelles.
+\uuid{FBx7}
+\titre{Polynômes caractéristique et minimal d'une matrice à paramètre de rang 2}
+\auteur{}
+\datecreate{2026-12-03}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Réduction d'endomorphisme}
+\sousChapitre{Polynôme annulateur}
+\organisation{AMSCC}
+\difficulte{3}
+\theme{rang, valeur propre nulle, trace, polynôme annulateur, polynôme minimal}
+% Durée estimée : 35 min
+
+\contenu{
+
+\texte{
+Soit $k\in\R$. On considère la matrice
+\[
+A_k=\begin{pmatrix} 0 & 1 & 0 & 0\\ 1 & k & 1 & 1\\ 0 & 1 & 0 & 0\\ 0 & 1 & 0 & 0 \end{pmatrix}\in\mathcal{M}_4(\R).
+\]
+}
+
+\begin{enumerate}
+\item \question{Vérifier que $0$ est une valeur propre de $A_k$.}
+\indication{Comparer les colonnes de $A_k$ et en déduire un vecteur non nul du noyau.}
+\reponse{
+Les colonnes $C_1$, $C_3$ et $C_4$ de $A_k$ sont égales à $(0,1,0,0)$. Donc $C_1-C_3=0$, c'est-à-dire
+\[
+A_k\begin{pmatrix}1\\0\\-1\\0\end{pmatrix}=0 .
+\]
+Le vecteur $(1,0,-1,0)$ est non nul et appartient à $\Ker A_k$ : $0$ est valeur propre de $A_k$.
+}
+
+\item \question{Déterminer le rang de $A_k$.}
+\indication{L'image est engendrée par les colonnes.}
+\reponse{
+$\Im A_k=\Vect(C_1,C_2,C_3,C_4)=\Vect\bigl((0,1,0,0),\ (1,k,1,1)\bigr)$. Ces deux vecteurs ne sont pas colinéaires (la première coordonnée de l'un est nulle, pas celle de l'autre, et le premier est non nul). Donc, pour tout $k\in\R$,
+\[
+\rg A_k=2 .
+\]
+}
+
+\item \question{Donner une raison pour laquelle le polynôme caractéristique de $A_k$ peut s'écrire sous la forme $C_{A_k}(X)=X^2(X^2+bX+c)$ avec $b,c\in\R$.}
+\indication{Relier $\dim E_0$ à la multiplicité de la valeur propre $0$.}
+\reponse{
+Par le théorème du rang, $\dim E_0=\dim\Ker A_k=4-2=2$. La multiplicité de la valeur propre $0$ dans $C_{A_k}$ est supérieure ou égale à $\dim E_0=2$, donc $X^2$ divise $C_{A_k}(X)$. Comme $C_{A_k}$ est unitaire de degré $4$ à coefficients réels, le quotient est un polynôme unitaire réel de degré $2$ : $C_{A_k}(X)=X^2(X^2+bX+c)$ avec $b,c\in\R$.
+}
+
+\item \question{Montrer que si $X^2+bX+c$ se factorise sous la forme $(X-\lambda_1)(X-\lambda_2)$, alors $\lambda_1+\lambda_2=k$.}
+\indication{La somme des racines de $C_{A_k}$, comptées avec multiplicité, est égale à la trace.}
+\reponse{
+Si $X^2+bX+c=(X-\lambda_1)(X-\lambda_2)$, alors $C_{A_k}(X)=X^2(X-\lambda_1)(X-\lambda_2)$ et les valeurs propres de $A_k$ comptées avec multiplicité sont $0,0,\lambda_1,\lambda_2$. Leur somme est la trace de $A_k$ :
+\[
+0+0+\lambda_1+\lambda_2=\Tr A_k=0+k+0+0=k .
+\]
+(De façon équivalente : le coefficient de $X^3$ dans $C_{A_k}$ vaut $b=-\Tr A_k=-k$. Un calcul direct donne d'ailleurs $C_{A_k}(X)=X^2(X^2-kX-3)$.)
+}
+
+\item \question{Dans la suite, on fixe $k=2$ et on travaille avec
+\[
+A_2=\begin{pmatrix} 0 & 1 & 0 & 0\\ 1 & 2 & 1 & 1\\ 0 & 1 & 0 & 0\\ 0 & 1 & 0 & 0 \end{pmatrix}.
+\]
+Calculer $A_2(A_2+I_4)(A_2-3I_4)$. En déduire le polynôme minimal et le polynôme caractéristique de la matrice $A_2$.}
+\indication{Calculer $A_2^2$, puis $A_2^2+A_2$, puis le produit par $A_2-3I_4$. Ensuite, les valeurs propres sont racines du polynôme annulateur obtenu, et leur somme est donnée par la question 4.}
+\reponse{
+\emph{Calcul.} Les lignes de $A_2^2$ s'obtiennent en combinant les lignes de $A_2$ :
+\[
+A_2^2=\begin{pmatrix} 1 & 2 & 1 & 1\\ 2 & 7 & 2 & 2\\ 1 & 2 & 1 & 1\\ 1 & 2 & 1 & 1 \end{pmatrix},
+\qquad
+A_2(A_2+I_4)=A_2^2+A_2=\begin{pmatrix} 1 & 3 & 1 & 1\\ 3 & 9 & 3 & 3\\ 1 & 3 & 1 & 1\\ 1 & 3 & 1 & 1 \end{pmatrix}.
+\]
+Toutes les lignes de cette matrice sont proportionnelles à $(1,3,1,1)$, et
+\[
+(1,3,1,1)\,(A_2-3I_4)=(1,3,1,1)\begin{pmatrix} -3 & 1 & 0 & 0\\ 1 & -1 & 1 & 1\\ 0 & 1 & -3 & 0\\ 0 & 1 & 0 & -3 \end{pmatrix}=(-3+3,\ 1-3+1+1,\ 3-3,\ 3-3)=(0,0,0,0).
+\]
+Donc $A_2(A_2+I_4)(A_2-3I_4)=0$.
+
+\emph{Valeurs propres et polynôme caractéristique.} Le polynôme $X(X+1)(X-3)$ annule $A_2$, donc toute valeur propre complexe de $A_2$ appartient à $\{0,-1,3\}$. D'après les questions 3 et 4, $C_{A_2}(X)=X^2(X-\lambda_1)(X-\lambda_2)$ avec $\lambda_1,\lambda_2\in\{0,-1,3\}$ et $\lambda_1+\lambda_2=2$. La seule possibilité est $\{\lambda_1,\lambda_2\}=\{-1,3\}$, donc
+\[
+C_{A_2}(X)=X^2(X+1)(X-3).
+\]
+
+\emph{Polynôme minimal.} $m_{A_2}$ divise le polynôme annulateur $X(X+1)(X-3)$ et admet pour racines toutes les valeurs propres $0$, $-1$ et $3$. Donc
+\[
+m_{A_2}(X)=X(X+1)(X-3).
+\]
+Il est scindé à racines simples : $A_2$ est diagonalisable.
+}
+\end{enumerate}
+}

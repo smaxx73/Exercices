@@ -1,0 +1,74 @@
+% Source : feuille « MATH 7 Exercices 1 2026-2027 », exercice 12 (réf. Dim14).
+\uuid{v6qA}
+\titre{Somme non directe de deux sous-espaces de $\R^4$}
+\auteur{}
+\datecreate{2026-12-03}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace vectoriel}
+\sousChapitre{Dimension}
+\organisation{AMSCC}
+\difficulte{2}
+\theme{base, dimension, intersection, formule de Grassmann, somme directe}
+% Durée estimée : 30 min
+
+\contenu{
+
+\texte{
+On considère l'espace vectoriel $\R^4$ et ses sous-ensembles
+\[
+V=\bigl\{(x,y,z,t)\in\R^4 \;\big|\; x-2y=0 \text{ et } y-2z=0\bigr\},
+\qquad
+W=\bigl\{(x,y,z,t)\in\R^4 \;\big|\; x+z=y+t\bigr\}.
+\]
+}
+
+\begin{enumerate}
+\item \question{Démontrer que $V$ et $W$ sont des sous-espaces vectoriels de $\R^4$.}
+\indication{Les conditions sont des équations linéaires homogènes : vérifier que $0$ les satisfait et qu'elles sont conservées par combinaison linéaire.}
+\reponse{
+Le vecteur nul vérifie les trois équations, donc $0\in V$ et $0\in W$.
+
+Soient $\lambda\in\R$ et $u=(x,y,z,t)$, $u'=(x',y',z',t')$.
+\begin{itemize}
+  \item Si $u,u'\in V$ : $(\lambda x+x')-2(\lambda y+y')=\lambda(x-2y)+(x'-2y')=0$ et de même $(\lambda y+y')-2(\lambda z+z')=0$, donc $\lambda u+u'\in V$.
+  \item Si $u,u'\in W$ : $(\lambda x+x')+(\lambda z+z')-(\lambda y+y')-(\lambda t+t')=\lambda(x+z-y-t)+(x'+z'-y'-t')=0$, donc $\lambda u+u'\in W$.
+\end{itemize}
+Ainsi $V$ et $W$ sont des sous-espaces vectoriels de $\R^4$.
+}
+
+\item \question{Déterminer une base et la dimension de $V$, de $W$ et de $V\cap W$.}
+\indication{Résoudre chaque système en exprimant certaines inconnues en fonction des autres, puis écrire le vecteur général comme combinaison linéaire de vecteurs fixes.}
+\reponse{
+\emph{$V$.} $x=2y$ et $y=2z$ équivalent à $x=4z$, $y=2z$, avec $z$ et $t$ libres :
+\[
+V=\{(4z,2z,z,t)\}=\{z(4,2,1,0)+t(0,0,0,1)\}=\Vect\bigl((4,2,1,0),(0,0,0,1)\bigr).
+\]
+Ces deux vecteurs ne sont pas colinéaires : ils forment une base de $V$, et $\dim V=2$.
+
+\emph{$W$.} $x+z=y+t\iff t=x-y+z$, avec $x,y,z$ libres :
+\[
+W=\{(x,y,z,x-y+z)\}=\Vect\bigl((1,0,0,1),(0,1,0,-1),(0,0,1,1)\bigr).
+\]
+Cette famille est libre : si $x(1,0,0,1)+y(0,1,0,-1)+z(0,0,1,1)=0$, les trois premières coordonnées donnent $x=y=z=0$. C'est une base de $W$, et $\dim W=3$.
+
+\emph{$V\cap W$.} Un vecteur $(4z,2z,z,t)$ de $V$ appartient à $W$ si et seulement si $4z+z=2z+t$, soit $t=3z$. Donc
+\[
+V\cap W=\{(4z,2z,z,3z)\mid z\in\R\}=\Vect\bigl((4,2,1,3)\bigr),
+\]
+de base $\bigl((4,2,1,3)\bigr)$ et de dimension $1$.
+}
+
+\item \question{Montrer que $\R^4=V+W$. A-t-on $\R^4=V\oplus W$ ?}
+\indication{Utiliser la formule de Grassmann : $\dim(V+W)=\dim V+\dim W-\dim(V\cap W)$.}
+\reponse{
+D'après la formule de Grassmann et la question 2,
+\[
+\dim(V+W)=\dim V+\dim W-\dim(V\cap W)=2+3-1=4.
+\]
+Comme $V+W$ est un sous-espace de $\R^4$ de dimension $4$, on a $V+W=\R^4$.
+
+En revanche, $V\cap W=\Vect\bigl((4,2,1,3)\bigr)\neq\{0\}$ : la somme n'est pas directe. On n'a donc pas $\R^4=V\oplus W$. Par exemple, le vecteur $(4,2,1,3)$ s'écrit $(4,2,1,3)+0$ et $0+(4,2,1,3)$, avec à chaque fois un terme dans $V$ et l'autre dans $W$.
+}
+\end{enumerate}
+}

@@ -1,0 +1,50 @@
+% Source : feuille « MATH 7 Exercices 1 2026-2027 », exercice 6 (réf. Base45).
+\uuid{VBtl}
+\titre{Équation d'un plan engendré par deux vecteurs}
+\auteur{}
+\datecreate{2026-12-03}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace vectoriel}
+\sousChapitre{Base}
+\organisation{AMSCC}
+\difficulte{1}
+\theme{sous-espace engendré, équation cartésienne, système linéaire}
+% Durée estimée : 15 min
+
+\contenu{
+
+\question{Soient $u_1=(1,1,1)$ et $u_2=(1,2,3)$ deux vecteurs de $\R^3$. Trouver une condition nécessaire et suffisante sur les réels $x$, $y$, $z$ pour que le vecteur $w=(x,y,z)$ appartienne à $\Vect(u_1,u_2)$.}
+
+\indication{Le vecteur $w$ appartient à $\Vect(u_1,u_2)$ si et seulement s'il existe $\alpha,\beta\in\R$ tels que $w=\alpha u_1+\beta u_2$. Écrire le système d'inconnues $\alpha,\beta$ et chercher à quelle condition il est compatible.}
+
+\reponse{
+On a $w\in\Vect(u_1,u_2)$ si et seulement si le système suivant, d'inconnues $\alpha$ et $\beta$, admet une solution :
+\[
+\begin{cases}
+\alpha+\beta=x\\
+\alpha+2\beta=y\\
+\alpha+3\beta=z
+\end{cases}
+\iff
+\begin{cases}
+\alpha+\beta=x\\
+\beta=y-x & (L_2-L_1)\\
+2\beta=z-x & (L_3-L_1)
+\end{cases}
+\iff
+\begin{cases}
+\alpha=2x-y\\
+\beta=y-x\\
+0=z-x-2(y-x)=x-2y+z & (L_3-2L_2)
+\end{cases}
+\]
+Le système est compatible si et seulement si $x-2y+z=0$. Ainsi
+\[
+w=(x,y,z)\in\Vect(u_1,u_2)\iff x-2y+z=0,
+\]
+et dans ce cas $w=(2x-y)\,u_1+(y-x)\,u_2$.
+
+\emph{Vérification.} $u_1$ et $u_2$ satisfont l'équation : $1-2+1=0$ et $1-4+3=0$. Comme $u_1$ et $u_2$ ne sont pas colinéaires, $\Vect(u_1,u_2)$ est un plan, et c'est bien le plan d'équation $x-2y+z=0$.
+}
+}

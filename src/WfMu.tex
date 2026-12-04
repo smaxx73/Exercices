@@ -1,0 +1,92 @@
+% Source : feuille « MATH 7 Exercices 2 2026-2027 », exercice 1 (réf. Applin11).
+\uuid{WfMu}
+\titre{Noyau et image d'une application linéaire de $\R^4$ dans $\R^3$}
+\auteur{}
+\datecreate{2026-12-03}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Autre}
+\organisation{AMSCC}
+\difficulte{1}
+\theme{noyau, image, rang, théorème du rang}
+% Durée estimée : 20 min
+
+\contenu{
+
+\texte{
+On considère $\mathcal{B}=(e_1,e_2,e_3,e_4)$ la base canonique de $\R^4$, $\mathcal{B}'=(e'_1,e'_2,e'_3)$ celle de $\R^3$ et l'application linéaire $f:\R^4\to\R^3$ définie par
+\[
+f(x,y,z,t)=\bigl(x-y+z+t,\;x+2z-t,\;x+y+3z-3t\bigr).
+\]
+}
+
+\begin{enumerate}
+\item \question{Calculer $f(e_1)$, $f(e_2)$, $f(e_3)$ et $f(e_4)$.}
+\indication{$f(e_1)$ s'obtient en prenant $(x,y,z,t)=(1,0,0,0)$, et ainsi de suite.}
+\reponse{
+En remplaçant $(x,y,z,t)$ successivement par $(1,0,0,0)$, $(0,1,0,0)$, $(0,0,1,0)$ et $(0,0,0,1)$ :
+\[
+f(e_1)=(1,1,1),\qquad f(e_2)=(-1,0,1),\qquad f(e_3)=(1,2,3),\qquad f(e_4)=(1,-1,-3).
+\]
+Ce sont les colonnes de la matrice de $f$ dans les bases $\mathcal{B}$ et $\mathcal{B}'$.
+}
+
+\item \question{Déterminer une base de $\Im f$ et déterminer le rang de $f$.}
+\indication{$\Im f=\Vect\bigl(f(e_1),f(e_2),f(e_3),f(e_4)\bigr)$ : extraire de cette famille génératrice une famille libre maximale, en cherchant des relations entre les vecteurs.}
+\reponse{
+L'image d'une base est une famille génératrice de l'image :
+$\Im f=\Vect\bigl(f(e_1),f(e_2),f(e_3),f(e_4)\bigr)$.
+
+Les vecteurs $f(e_1)=(1,1,1)$ et $f(e_2)=(-1,0,1)$ ne sont pas colinéaires (la deuxième coordonnée de $f(e_2)$ est nulle, pas celle de $f(e_1)$), donc la famille $\bigl(f(e_1),f(e_2)\bigr)$ est libre. De plus
+\[
+f(e_3)=(1,2,3)=2f(e_1)+f(e_2)
+\qquad\text{et}\qquad
+f(e_4)=(1,-1,-3)=-f(e_1)-2f(e_2).
+\]
+Donc $\Im f=\Vect\bigl(f(e_1),f(e_2)\bigr)$ et $\bigl((1,1,1),(-1,0,1)\bigr)$ est une base de $\Im f$. Ainsi
+\[
+\rg f=\dim\Im f=2 .
+\]
+On peut aussi décrire $\Im f$ par une équation : $\Im f=\{(X,Y,Z)\in\R^3 \mid X-2Y+Z=0\}$, plan de $\R^3$.
+}
+
+\item \question{Donner la dimension du noyau de $f$.}
+\indication{Appliquer le théorème du rang à $f:\R^4\to\R^3$.}
+\reponse{
+D'après le théorème du rang, $\dim\R^4=\dim\Ker f+\rg f$, d'où
+\[
+\dim\Ker f=4-2=2 .
+\]
+}
+
+\item \question{Donner une base de $\Ker f$.}
+\indication{Résoudre le système $f(x,y,z,t)=(0,0,0)$ par la méthode du pivot de Gauss ; on doit trouver deux inconnues libres.}
+\reponse{
+$(x,y,z,t)\in\Ker f$ si et seulement si
+\[
+\begin{cases}
+x-y+z+t=0\\
+x+2z-t=0\\
+x+y+3z-3t=0
+\end{cases}
+\iff
+\begin{cases}
+x-y+z+t=0\\
+y+z-2t=0 & (L_2-L_1)\\
+2y+2z-4t=0 & (L_3-L_1)
+\end{cases}
+\iff
+\begin{cases}
+x=-2z+t\\
+y=-z+2t .
+\end{cases}
+\]
+Les inconnues $z$ et $t$ sont libres :
+\[
+(x,y,z,t)=z\,(-2,-1,1,0)+t\,(1,2,0,1).
+\]
+Ainsi $\Ker f=\Vect\bigl((-2,-1,1,0),(1,2,0,1)\bigr)$. Ces deux vecteurs ne sont pas colinéaires (regarder les deux dernières coordonnées), ils forment donc une base de $\Ker f$, en accord avec $\dim\Ker f=2$.
+}
+\end{enumerate}
+}

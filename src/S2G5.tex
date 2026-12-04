@@ -1,0 +1,124 @@
+% Source : feuille « MATH 7 Exercices 3 2026-2027 », exercice 2 (pas de référence). Reprise de l'exercice Exo7 n° 1080 (monthub).
+\uuid{S2G5}
+\titre{Suites récurrentes linéaires couplées}
+%\exo7id{1080}
+\auteur{monthub}
+\datecreate{2026-12-03}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Réduction d'endomorphisme}
+\sousChapitre{Applications}
+\organisation{exo7}
+\difficulte{2}
+\theme{suites récurrentes, écriture matricielle, diagonalisation, puissances d'une matrice}
+% Durée estimée : 40 min
+
+\contenu{
+
+\texte{
+Soient $(x_n)_{n\in\N}$ et $(y_n)_{n\in\N}$ deux suites réelles vérifiant la relation de récurrence linéaire suivante :
+\[
+\begin{cases}
+x_{n+1}=-9x_n-18y_n\\
+y_{n+1}=6x_n+12y_n
+\end{cases}
+\]
+avec $x_0=-137$ et $y_0=18$. On se propose dans ce problème de trouver les termes généraux de ces deux suites.
+}
+
+\begin{enumerate}
+\item \question{Montrer qu'il existe une matrice $A\in\mathcal{M}_2(\R)$ telle que la relation de récurrence ci-dessus soit équivalente à la relation $U_{n+1}=AU_n$, où $U_n=\begin{pmatrix}x_n\\y_n\end{pmatrix}$.}
+\indication{Les coefficients de $x_n$ et $y_n$ dans chaque équation forment une ligne de $A$.}
+\reponse{
+Avec
+\[
+A=\begin{pmatrix} -9 & -18\\ 6 & 12 \end{pmatrix},
+\qquad
+AU_n=\begin{pmatrix} -9x_n-18y_n\\ 6x_n+12y_n \end{pmatrix},
+\]
+le système de récurrence équivaut, pour tout $n\in\N$, à $U_{n+1}=AU_n$ (égalité des deux coordonnées).
+}
+
+\item \question{Trouver une expression de $U_n$ en fonction de $A$ et de $U_0$.}
+\indication{Raisonner par récurrence sur $n$.}
+\reponse{
+Montrons par récurrence que $U_n=A^nU_0$ pour tout $n\in\N$. Pour $n=0$, $A^0U_0=I_2U_0=U_0$. Si $U_n=A^nU_0$, alors $U_{n+1}=AU_n=A\,A^nU_0=A^{n+1}U_0$. Donc
+\[
+\forall n\in\N,\qquad U_n=A^nU_0 .
+\]
+}
+
+\item \question{Trouver le noyau de $A$, et en donner une base $\mathcal{B}_1$. Calculer le rang de $A$.}
+\indication{Résoudre $AX=0$ ; les deux lignes de $A$ sont proportionnelles. Utiliser le théorème du rang.}
+\reponse{
+$AX=0$ équivaut à $-9x-18y=0$ et $6x+12y=0$, deux équations équivalentes à $x+2y=0$. Donc
+\[
+\Ker A=\{(-2y,y),\ y\in\R\}=\Vect\bigl((2,-1)\bigr),\qquad \mathcal{B}_1=\bigl((2,-1)\bigr).
+\]
+D'après le théorème du rang, $\rg A=2-\dim\Ker A=1$ (les deux colonnes de $A$ sont d'ailleurs colinéaires à $(-3,2)$).
+}
+
+\item \question{Montrer que l'ensemble des vecteurs $X\in\R^2$ tels que $AX=3X$ est un sous-espace vectoriel de $\R^2$. Quelle est sa dimension ? En donner une base que l'on notera $\mathcal{B}_2$.}
+\indication{Écrire cet ensemble comme le noyau d'une matrice.}
+\reponse{
+$AX=3X\iff(A-3I_2)X=0$ : cet ensemble est $E_3=\Ker(A-3I_2)$, noyau d'une matrice, donc un sous-espace vectoriel de $\R^2$. Avec
+\[
+A-3I_2=\begin{pmatrix} -12 & -18\\ 6 & 9 \end{pmatrix},
+\]
+le système se réduit à $2x+3y=0$. Donc
+\[
+E_3=\Vect\bigl((3,-2)\bigr),\qquad \dim E_3=1,\qquad \mathcal{B}_2=\bigl((3,-2)\bigr).
+\]
+En particulier $3$ est valeur propre de $A$.
+}
+
+\item \question{Montrer que la réunion $\mathcal{B}=\mathcal{B}_1\cup\mathcal{B}_2$ est une base de $\R^2$. Soit $P$ la matrice de passage de la base canonique à la base $\mathcal{B}$. Montrer que $P$ est inversible, et que le produit $P^{-1}AP$ est une matrice diagonale $D$ que l'on donnera \emph{sans calcul}.}
+\indication{Calculer le déterminant de la famille. $P^{-1}AP$ est la matrice, dans la base $\mathcal{B}$, de l'endomorphisme canoniquement associé à $A$.}
+\reponse{
+\[
+P=\begin{pmatrix} 2 & 3\\ -1 & -2 \end{pmatrix},\qquad \det P=-4+3=-1\neq0 .
+\]
+La famille $\mathcal{B}=\bigl((2,-1),(3,-2)\bigr)$ est donc libre, formée de deux vecteurs de $\R^2$ : c'est une base de $\R^2$, et $P$ est inversible.
+
+Notons $f$ l'endomorphisme de $\R^2$ de matrice $A$ dans la base canonique. Comme $f\bigl((2,-1)\bigr)=0$ et $f\bigl((3,-2)\bigr)=3\,(3,-2)$, la matrice de $f$ dans $\mathcal{B}$ est
+\[
+D=P^{-1}AP=\begin{pmatrix} 0 & 0\\ 0 & 3 \end{pmatrix}.
+\]
+}
+
+\item \question{Montrer que $A^n=PD^nP^{-1}$. Calculer $D^n$ et en déduire $A^n$, pour tout $n\in\N$.}
+\indication{Écrire $A=PDP^{-1}$ et raisonner par récurrence (les produits $P^{-1}P$ se simplifient). Attention au cas $n=0$ pour $D^n$.}
+\reponse{
+De $D=P^{-1}AP$ on tire $A=PDP^{-1}$. Par récurrence : $A^0=I_2=PD^0P^{-1}$ et, si $A^n=PD^nP^{-1}$, alors
+\[
+A^{n+1}=A^nA=PD^nP^{-1}PDP^{-1}=PD^{n+1}P^{-1}.
+\]
+$D$ étant diagonale, $D^0=I_2$ et $D^n=\begin{pmatrix} 0 & 0\\ 0 & 3^n \end{pmatrix}$ pour $n\geq1$. Comme $\det P=-1$,
+\[
+P^{-1}=\frac{1}{-1}\begin{pmatrix} -2 & -3\\ 1 & 2 \end{pmatrix}=\begin{pmatrix} 2 & 3\\ -1 & -2 \end{pmatrix}.
+\]
+Pour $n\geq1$ :
+\[
+A^n=\begin{pmatrix} 2 & 3\\ -1 & -2 \end{pmatrix}\begin{pmatrix} 0 & 0\\ 0 & 3^n \end{pmatrix}\begin{pmatrix} 2 & 3\\ -1 & -2 \end{pmatrix}
+=\begin{pmatrix} 0 & 3^{n+1}\\ 0 & -2\cdot3^n \end{pmatrix}\begin{pmatrix} 2 & 3\\ -1 & -2 \end{pmatrix}
+=3^n\begin{pmatrix} -3 & -6\\ 2 & 4 \end{pmatrix}=3^{n-1}A,
+\]
+et $A^0=I_2$.
+}
+
+\item \question{Donner les termes généraux $x_n$ et $y_n$.}
+\indication{Calculer $A^nU_0$ à l'aide de la question précédente, en traitant à part le cas $n=0$.}
+\reponse{
+Pour $n\geq1$ :
+\[
+U_n=A^nU_0=3^n\begin{pmatrix} -3 & -6\\ 2 & 4 \end{pmatrix}\begin{pmatrix} -137\\ 18 \end{pmatrix}
+=3^n\begin{pmatrix} 411-108\\ -274+72 \end{pmatrix}=3^n\begin{pmatrix} 303\\ -202 \end{pmatrix}.
+\]
+Ainsi $x_0=-137$, $y_0=18$ et, pour tout $n\geq1$,
+\[
+x_n=303\cdot3^n=101\cdot3^{n+1},\qquad y_n=-202\cdot3^n .
+\]
+On vérifie : $x_1=-9\cdot(-137)-18\cdot18=1233-324=909=303\cdot3$ et $y_1=6\cdot(-137)+12\cdot18=-822+216=-606=-202\cdot3$.
+}
+\end{enumerate}
+}

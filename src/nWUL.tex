@@ -1,0 +1,47 @@
+% Source : feuille « MATH 7 Exercices 3 2026-2027 », exercice 3 (pas de référence).
+\uuid{nWUL}
+\titre{Valeurs propres des puissances et de l'inverse}
+\auteur{}
+\datecreate{2026-12-03}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Réduction d'endomorphisme}
+\sousChapitre{Autre}
+\organisation{AMSCC}
+\difficulte{1}
+\theme{définition d'une valeur propre, puissance, inverse, récurrence}
+% Durée estimée : 15 min
+
+\contenu{
+
+\texte{
+Soit $A\in\mathcal{M}_n(\R)$ une matrice carrée à coefficients réels et $\lambda$ une valeur propre de $A$. En utilisant la définition d'une valeur propre, montrer que :
+}
+
+\begin{enumerate}
+\item \question{pour tout $p\in\N^*$, $\lambda^p$ est valeur propre de $A^p$ ;}
+\indication{Fixer un vecteur propre $x\neq0$ associé à $\lambda$ et montrer par récurrence sur $p$ que $A^px=\lambda^px$.}
+\reponse{
+Soit $x\in\R^n$, $x\neq0$, tel que $Ax=\lambda x$. Montrons par récurrence que, pour tout $p\in\N^*$, $A^px=\lambda^px$.
+\begin{itemize}
+  \item Pour $p=1$, c'est la définition de $x$.
+  \item Si $A^px=\lambda^px$, alors $A^{p+1}x=A(A^px)=A(\lambda^px)=\lambda^p(Ax)=\lambda^p\lambda x=\lambda^{p+1}x$.
+\end{itemize}
+Ainsi, pour tout $p\in\N^*$, $x$ est un vecteur non nul tel que $A^px=\lambda^px$ : $\lambda^p$ est valeur propre de $A^p$, et $x$ est un vecteur propre associé.
+}
+
+\item \question{si $A$ est inversible, alors $\lambda\neq0$ et $\lambda^{-1}$ est valeur propre de $A^{-1}$.}
+\indication{Raisonner par l'absurde pour $\lambda\neq0$, puis multiplier l'égalité $Ax=\lambda x$ à gauche par $A^{-1}$.}
+\reponse{
+Soit $x\neq0$ tel que $Ax=\lambda x$.
+
+\emph{$\lambda\neq0$.} Si l'on avait $\lambda=0$, on aurait $Ax=0$ avec $x\neq0$ : le noyau de $A$ ne serait pas réduit à $\{0\}$ et $A$ ne serait pas inversible, ce qui est contraire à l'hypothèse. Donc $\lambda\neq0$.
+
+\emph{$\lambda^{-1}$ est valeur propre de $A^{-1}$.} En multipliant $Ax=\lambda x$ à gauche par $A^{-1}$, on obtient $x=\lambda A^{-1}x$, puis, puisque $\lambda\neq0$,
+\[
+A^{-1}x=\lambda^{-1}x .
+\]
+Comme $x\neq0$, $\lambda^{-1}$ est valeur propre de $A^{-1}$, avec le même vecteur propre $x$.
+}
+\end{enumerate}
+}

@@ -1,0 +1,146 @@
+% Source : feuille « MATH 7 Exercices 2 2026-2027 », exercice 11 (réf. Syst45). Reprise de l'exercice Exo7 n° 1174 (cousquer).
+\uuid{AyNM}
+\titre{Lecture d'un système linéaire à l'aide d'une application linéaire}
+%\exo7id{1174}
+\auteur{cousquer}
+\datecreate{2026-12-03}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Autre}
+\organisation{exo7}
+\difficulte{2}
+\theme{système linéaire, noyau, image, rang, équations d'un sous-espace, compatibilité}
+% Durée estimée : 45 min
+
+\contenu{
+
+\texte{
+On considère l'application $f$ de $\R^5$ dans $\R^4$ qui à $X=(x_1,x_2,x_3,x_4,x_5)$ associe $Y=(y_1,y_2,y_3,y_4)$ défini par
+\[
+(S)\quad
+\begin{cases}
+x_1+x_2+3x_3+10x_4+x_5=y_1\\
+x_1+2x_2+x_3+4x_4+7x_5=y_2\\
+x_1+3x_2+4x_3+13x_4+8x_5=y_3\\
+x_1+4x_2+2x_3+7x_4+14x_5=y_4 .
+\end{cases}
+\]
+}
+
+\begin{enumerate}
+\item \question{Montrer que $f$ est linéaire. Déterminer sa matrice dans les bases canoniques.}
+\indication{Chaque coordonnée $y_i$ est une combinaison linéaire des $x_j$ : écrire $Y=MX$ en colonnes.}
+\reponse{
+En écrivant $X$ et $Y$ en colonnes, $(S)$ s'écrit $Y=MX$ avec
+\[
+M=\begin{pmatrix}
+1&1&3&10&1\\
+1&2&1&4&7\\
+1&3&4&13&8\\
+1&4&2&7&14
+\end{pmatrix}\in\mathcal{M}_{4,5}(\R).
+\]
+Pour $X,X'\in\R^5$ et $\alpha,\beta\in\R$, $M(\alpha X+\beta X')=\alpha MX+\beta MX'$ : $f$ est linéaire, et $M$ est sa matrice dans les bases canoniques de $\R^5$ et $\R^4$.
+}
+
+\item \question{On considère l'ensemble $V$ des solutions du système homogène
+\[
+(S_H)\quad
+\begin{cases}
+x_1+x_2+3x_3+10x_4+x_5=0\\
+x_1+2x_2+x_3+4x_4+7x_5=0\\
+x_1+3x_2+4x_3+13x_4+8x_5=0\\
+x_1+4x_2+2x_3+7x_4+14x_5=0 .
+\end{cases}
+\]
+Quelle est la nature de $V$ ? Que représente $V$ pour l'application $f$ ? Donner une base de $V$. Quelle est la dimension de $V$ ? Donner un système minimal d'équations qui définissent $V$.}
+\indication{Échelonner $(S_H)$ par la méthode du pivot : on trouve trois équations indépendantes et deux inconnues libres.}
+\reponse{
+$V=\{X\in\R^5 \mid f(X)=0\}=\Ker f$ : c'est le noyau de $f$, donc un sous-espace vectoriel de $\R^5$.
+
+Échelonnons $(S_H)$ (on note $L_i$ les lignes). Les opérations $L_2-L_1$, $L_3-L_1$, $L_4-L_1$ donnent
+\[
+\begin{cases}
+x_1+x_2+3x_3+10x_4+x_5=0\\
+x_2-2x_3-6x_4+6x_5=0\\
+2x_2+x_3+3x_4+7x_5=0\\
+3x_2-x_3-3x_4+13x_5=0
+\end{cases}
+\]
+puis $L_3-2L_2$ et $L_4-3L_2$ :
+\[
+\begin{cases}
+x_1+x_2+3x_3+10x_4+x_5=0\\
+x_2-2x_3-6x_4+6x_5=0\\
+5x_3+15x_4-5x_5=0\\
+5x_3+15x_4-5x_5=0 .
+\end{cases}
+\]
+La dernière équation est identique à la troisième : il reste trois équations indépendantes, et le système équivaut à
+\[
+\begin{cases}
+x_3=-3x_4+x_5\\
+x_2=2x_3+6x_4-6x_5=-4x_5\\
+x_1=-x_2-3x_3-10x_4-x_5=-x_4 .
+\end{cases}
+\]
+Les inconnues $x_4$ et $x_5$ sont libres :
+\[
+X=x_4\,(-1,0,-3,1,0)+x_5\,(0,-4,1,0,1).
+\]
+Les vecteurs $(-1,0,-3,1,0)$ et $(0,-4,1,0,1)$ forment une base de $V$ (ils ne sont pas colinéaires, au vu des deux dernières coordonnées) et $\dim V=2$.
+
+Un système minimal d'équations de $V$ en contient $5-\dim V=3$ ; par exemple
+\[
+\begin{cases}
+x_1+x_4=0\\
+x_2+4x_5=0\\
+x_3+3x_4-x_5=0 .
+\end{cases}
+\]
+}
+
+\item \question{Dans $\R^4$, on considère les cinq vecteurs
+\[
+v_1=(1,1,1,1),\quad v_2=(1,2,3,4),\quad v_3=(3,1,4,2),\quad v_4=(10,4,13,7),\quad v_5=(1,7,8,14).
+\]
+Que représentent ces vecteurs pour l'application $f$ ? Trouver une base de $\Im f$.}
+\indication{Comparer ces vecteurs aux colonnes de la matrice de $f$. Le théorème du rang donne $\rg f$ ; la base de $V$ trouvée à la question 2 fournit des relations entre les $v_i$.}
+\reponse{
+Les $v_j$ sont les colonnes de $M$ : $v_j=f(e_j)$, où $(e_1,\dots,e_5)$ est la base canonique de $\R^5$. Ils engendrent donc $\Im f$.
+
+Par le théorème du rang, $\rg f=5-\dim V=3$. Les vecteurs de la base de $V$ traduisent les relations
+\[
+f(-e_1-3e_3+e_4)=0\iff v_4=v_1+3v_3,
+\qquad
+f(-4e_2+e_3+e_5)=0\iff v_5=4v_2-v_3 .
+\]
+Ainsi $\Im f=\Vect(v_1,v_2,v_3)$ ; cette famille génératrice de $3$ vecteurs d'un espace de dimension $3$ est une base :
+\[
+\Im f=\Vect(v_1,v_2,v_3),\qquad (v_1,v_2,v_3)\text{ base de }\Im f .
+\]
+}
+
+\item \question{On considère le système $(S)$, où les inconnues sont les $x_i$ et où les $y_i$ sont des paramètres. Comment interpréter les conditions de possibilité de ce système du point de vue de $f$ ?}
+\indication{Le système admet une solution si et seulement si $Y$ possède un antécédent par $f$. Reprendre l'échelonnement de la question 2 avec les seconds membres.}
+\reponse{
+Le système $(S)$ admet au moins une solution si et seulement si $Y=(y_1,y_2,y_3,y_4)$ possède un antécédent par $f$, c'est-à-dire si et seulement si $Y\in\Im f$.
+
+En reprenant l'échelonnement de la question 2 avec les seconds membres, les deux dernières lignes deviennent
+\[
+5x_3+15x_4-5x_5=y_3-y_1-2(y_2-y_1)=y_1-2y_2+y_3,
+\]
+\[
+5x_3+15x_4-5x_5=y_4-y_1-3(y_2-y_1)=2y_1-3y_2+y_4 .
+\]
+Le système est compatible si et seulement si ces seconds membres sont égaux, soit
+\[
+y_1-y_2-y_3+y_4=0 .
+\]
+C'est une équation de l'hyperplan $\Im f$ de $\R^4$ (de dimension $3$, en accord avec $\rg f=3$) : on vérifie que $v_1,v_2,v_3$ la satisfont.
+
+Lorsque cette condition est remplie, l'ensemble des solutions est $X_0+V$, où $X_0$ est une solution particulière : deux solutions diffèrent d'un élément du noyau $V=\Ker f$. Il y a alors une infinité de solutions, dépendant de deux paramètres.
+}
+\end{enumerate}
+}

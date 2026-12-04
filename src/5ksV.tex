@@ -1,0 +1,59 @@
+% Source : feuille « MATH 7 Exercices 2 2026-2027 », exercice 4 (réf. Mat32).
+\uuid{5ksV}
+\titre{Noyau, image et matrice d'un endomorphisme de $\R^3$}
+\auteur{}
+\datecreate{2026-12-03}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Autre}
+\organisation{AMSCC}
+\difficulte{1}
+\theme{noyau, image, rang, théorème du rang, matrice d'une application linéaire}
+% Durée estimée : 20 min
+
+\contenu{
+
+\texte{
+Soient $(e_1,e_2,e_3)$ la base canonique de $\R^3$ et $f:\R^3\to\R^3$ l'application linéaire définie par
+\[
+f(x,y,z)=(y-z,\;z-x,\;x-y).
+\]
+}
+
+\begin{enumerate}
+\item \question{Calculer $f(e_1)$, $f(e_2)$, $f(e_3)$.}
+\reponse{
+$f(e_1)=(0,-1,1)$, $f(e_2)=(1,0,-1)$ et $f(e_3)=(-1,1,0)$.
+}
+
+\item \question{Déterminer une base de $\Im f$ et déterminer le rang de $f$.}
+\indication{Les trois vecteurs $f(e_1)$, $f(e_2)$, $f(e_3)$ engendrent $\Im f$ ; calculer leur somme.}
+\reponse{
+$\Im f=\Vect\bigl(f(e_1),f(e_2),f(e_3)\bigr)$. On remarque que $f(e_1)+f(e_2)+f(e_3)=0$, donc $f(e_3)=-f(e_1)-f(e_2)$ et $\Im f=\Vect\bigl(f(e_1),f(e_2)\bigr)$. Les vecteurs $(0,-1,1)$ et $(1,0,-1)$ ne sont pas colinéaires (le premier a une première coordonnée nulle, pas le second), donc
+\[
+\bigl((0,-1,1),(1,0,-1)\bigr)
+\]
+est une base de $\Im f$ et $\rg f=2$. Comme la somme des coordonnées de $f(x,y,z)$ est toujours nulle, $\Im f$ est le plan d'équation $X+Y+Z=0$.
+}
+
+\item \question{Donner la dimension du noyau de $f$ et déterminer une base de $\Ker f$.}
+\indication{Théorème du rang, puis résoudre $f(x,y,z)=0$.}
+\reponse{
+Par le théorème du rang, $\dim\Ker f=3-\rg f=1$. Par ailleurs
+\[
+f(x,y,z)=0\iff y-z=0,\;z-x=0,\;x-y=0\iff x=y=z .
+\]
+Donc $\Ker f=\Vect\bigl((1,1,1)\bigr)$, de base $\bigl((1,1,1)\bigr)$ ; c'est bien une droite.
+}
+
+\item \question{Donner la matrice de $f$ dans la base $(e_1,e_2,e_3)$.}
+\reponse{
+Les colonnes sont les coordonnées de $f(e_1)$, $f(e_2)$, $f(e_3)$ :
+\[
+\Mat_{(e_1,e_2,e_3)}(f)=\begin{pmatrix}0&1&-1\\-1&0&1\\1&-1&0\end{pmatrix}.
+\]
+On remarque que cette matrice est antisymétrique : $\transp{A}=-A$.
+}
+\end{enumerate}
+}

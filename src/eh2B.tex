@@ -1,0 +1,94 @@
+% Source : feuille « MATH 7 Exercices 1 2026-2027 », exercice 13 (réf. EspVect39).
+\uuid{eh2B}
+\titre{Deux sous-espaces engendrés de $\R^4$ et leur intersection}
+\auteur{}
+\datecreate{2026-12-03}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace vectoriel}
+\sousChapitre{Dimension}
+\organisation{AMSCC}
+\difficulte{3}
+\theme{famille libre, base, dimension, formule de Grassmann, somme directe}
+% Durée estimée : 40 min
+
+\contenu{
+
+\texte{
+On considère les vecteurs suivants de $\R^4$ :
+\[
+u_1=(1,0,2,1),\qquad u_2=(1,2,0,1),\qquad u_3=(2,4,0,2),
+\]
+\[
+v_1=(1,-1,-1,-1),\qquad v_2=(2,-1,0,1),\qquad v_3=(1,2,1,0),\qquad v_4=(-2,2,2,2).
+\]
+On note $F=\Vect(u_1,u_2,u_3)$ et $G=\Vect(v_1,v_2,v_3,v_4)$.
+}
+
+\begin{enumerate}
+\item \question{a) Montrer que $(u_1,u_2)$ est libre et que $(u_1,u_2,u_3)$ est liée.\\
+b) Déterminer une base de $F$. Quelle est la dimension de $F$ ?}
+\indication{Comparer $u_3$ et $u_2$. Retirer d'une famille génératrice un vecteur combinaison linéaire des autres ne change pas le sous-espace engendré.}
+\reponse{
+a) Les vecteurs $u_1$ et $u_2$ sont non nuls et non colinéaires : la deuxième coordonnée de $u_1$ est nulle, pas celle de $u_2$. La famille $(u_1,u_2)$ est donc libre. En revanche $u_3=2u_2$, soit $0\cdot u_1+2u_2-u_3=0$ : la famille $(u_1,u_2,u_3)$ est liée.
+
+b) Puisque $u_3=2u_2\in\Vect(u_1,u_2)$, on a $F=\Vect(u_1,u_2)$. La famille $(u_1,u_2)$ est libre et génératrice de $F$ : c'est une base de $F$, et $\dim F=2$.
+}
+
+\item \question{a) Montrer que $(v_1,v_2,v_3)$ est libre et que $(v_1,v_2,v_3,v_4)$ est liée.\\
+b) Déterminer une base de $G$.}
+\indication{Résoudre $\alpha v_1+\beta v_2+\gamma v_3=0$. Pour $v_4$, comparer avec $v_1$.}
+\reponse{
+a) On résout $\alpha v_1+\beta v_2+\gamma v_3=0$ :
+\[
+\begin{cases}
+\alpha+2\beta+\gamma=0\\
+-\alpha-\beta+2\gamma=0\\
+-\alpha+\gamma=0\\
+-\alpha+\beta=0
+\end{cases}
+\]
+Les deux dernières équations donnent $\gamma=\alpha$ et $\beta=\alpha$ ; la première devient $4\alpha=0$. Donc $\alpha=\beta=\gamma=0$ : la famille $(v_1,v_2,v_3)$ est libre.
+
+On remarque que $v_4=-2v_1$ : la famille $(v_1,v_2,v_3,v_4)$ est liée.
+
+b) Comme $v_4\in\Vect(v_1)$, on a $G=\Vect(v_1,v_2,v_3)$. La famille $(v_1,v_2,v_3)$, libre et génératrice de $G$, en est une base ; $\dim G=3$.
+}
+
+\item \question{Montrer que la famille $(v_1,v_2,u_1,u_2)$ est libre. En déduire que $F+G=\R^4$.}
+\indication{Pour la liberté, résoudre le système homogène, ou calculer le déterminant de la matrice dont les colonnes sont ces quatre vecteurs. Pour la conclusion, observer que ces quatre vecteurs appartiennent à $F+G$.}
+\reponse{
+On résout $\alpha v_1+\beta v_2+\gamma u_1+\delta u_2=0$ :
+\[
+\begin{cases}
+\alpha+2\beta+\gamma+\delta=0 & (L_1)\\
+-\alpha-\beta+2\delta=0 & (L_2)\\
+-\alpha+2\gamma=0 & (L_3)\\
+-\alpha+\beta+\gamma+\delta=0 & (L_4)
+\end{cases}
+\]
+$L_1-L_4$ donne $2\alpha+\beta=0$, soit $\beta=-2\alpha$. $L_3$ donne $\gamma=\alpha/2$. $L_2$ donne alors $-\alpha+2\alpha+2\delta=0$, soit $\delta=-\alpha/2$. En reportant dans $L_4$ : $-\alpha-2\alpha+\frac{\alpha}{2}-\frac{\alpha}{2}=-3\alpha=0$. Donc $\alpha=0$, puis $\beta=\gamma=\delta=0$ : la famille est libre. (On peut aussi vérifier que le déterminant de ces quatre vecteurs vaut $-12\neq0$.)
+
+Une famille libre de $4$ vecteurs dans $\R^4$, espace de dimension $4$, en est une base. Or $v_1,v_2\in G$ et $u_1,u_2\in F$, donc ces quatre vecteurs appartiennent au sous-espace $F+G$, qui contient alors $\Vect(v_1,v_2,u_1,u_2)=\R^4$. Ainsi $F+G=\R^4$.
+}
+
+\item \question{Calculer la dimension de $F\cap G$.}
+\indication{Formule de Grassmann.}
+\reponse{
+Par la formule de Grassmann,
+\[
+\dim(F\cap G)=\dim F+\dim G-\dim(F+G)=2+3-4=1.
+\]
+On peut expliciter cette droite : en résolvant $\alpha u_1+\beta u_2=a v_1+b v_2+c v_3$, on trouve par exemple
+\[
+u_1+u_2=(2,2,2,2)=-v_1+v_2+v_3,
+\]
+donc $F\cap G=\Vect\bigl((1,1,1,1)\bigr)$.
+}
+
+\item \question{A-t-on $F\oplus G=\R^4$ ?}
+\reponse{
+Non : la somme $F+G$ est égale à $\R^4$, mais elle n'est pas directe puisque $F\cap G$, de dimension $1$, n'est pas réduit à $\{0\}$. On le voit aussi sur les dimensions : $\dim F+\dim G=5\neq4$.
+}
+\end{enumerate}
+}

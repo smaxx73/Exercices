@@ -1,0 +1,41 @@
+% Source : feuille « MATH 7 Exercices 1 2026-2027 », exercice 5 (réf. Base23).
+\uuid{SVRj}
+\titre{Indépendance de deux vecteurs selon un paramètre}
+\auteur{}
+\datecreate{2026-12-03}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace vectoriel}
+\sousChapitre{Base}
+\organisation{AMSCC}
+\difficulte{1}
+\theme{famille libre, colinéarité, paramètre}
+% Durée estimée : 15 min
+
+\contenu{
+
+\question{Soit $a$ un réel fixé. Déterminer les valeurs de $a$ pour lesquelles les vecteurs
+\[
+X_1=(a-1,\;a,\;a+1)\qquad\text{et}\qquad X_2=(2,\;2a-3,\;4)
+\]
+sont linéairement indépendants dans $\R^3$.}
+
+\indication{Comme $X_2\neq0$, la famille $(X_1,X_2)$ est liée si et seulement si $X_1$ est colinéaire à $X_2$, c'est-à-dire si tous les « produits en croix » $x_iy_j-x_jy_i$ sont nuls.}
+
+\reponse{
+Le vecteur $X_2$ n'est jamais nul (sa première coordonnée vaut $2$). La famille $(X_1,X_2)$ est donc liée si et seulement s'il existe $\lambda\in\R$ tel que $X_1=\lambda X_2$, ce qui équivaut à l'annulation des trois déterminants $2\times2$ extraits :
+\[
+\begin{vmatrix} a-1 & 2\\ a & 2a-3\end{vmatrix}=(a-1)(2a-3)-2a=2a^2-7a+3=(a-3)(2a-1),
+\]
+\[
+\begin{vmatrix} a-1 & 2\\ a+1 & 4\end{vmatrix}=4(a-1)-2(a+1)=2(a-3),
+\qquad
+\begin{vmatrix} a & 2a-3\\ a+1 & 4\end{vmatrix}=4a-(2a-3)(a+1)=-(a-3)(2a+1).
+\]
+Le deuxième déterminant n'est nul que pour $a=3$, et pour $a=3$ les trois le sont. Ainsi la famille est liée si et seulement si $a=3$ ; on vérifie d'ailleurs que pour $a=3$, $X_1=X_2=(2,3,4)$.
+
+Conclusion : $X_1$ et $X_2$ sont linéairement indépendants si et seulement si $a\neq3$.
+
+\emph{Variante sans déterminant.} Si $X_1=\lambda X_2$, les première et troisième coordonnées donnent $a-1=2\lambda$ et $a+1=4\lambda$, d'où $\lambda=1$ et $a=3$ ; on vérifie alors la deuxième coordonnée : $a=2a-3$, vraie pour $a=3$.
+}
+}

@@ -1,0 +1,109 @@
+% Source : feuille « MATH 7 Exercices 3 2026-2027 », exercice 1 (réf. Mat80).
+\uuid{Wwwp}
+\titre{Noyau, image et matrice dans une base adaptée}
+\auteur{}
+\datecreate{2026-12-03}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Réduction d'endomorphisme}
+\sousChapitre{Diagonalisation}
+\organisation{AMSCC}
+\difficulte{1}
+\theme{noyau, image, changement de base, matrices semblables}
+% Durée estimée : 30 min
+
+\contenu{
+
+\texte{
+Soit l'endomorphisme $f:\R^3\to\R^3$ dont la matrice dans la base canonique de $\R^3$ est
+\[
+A=\begin{pmatrix} -5 & -3 & 0\\ 10 & 6 & 0\\ -2 & -1 & -1 \end{pmatrix}.
+\]
+}
+
+\begin{enumerate}
+\item \question{Calculer $A^3-A$.}
+\indication{Calculer d'abord $A^2$, puis $A^3=A^2A$.}
+\reponse{
+\[
+A^2=\begin{pmatrix} 25-30 & 15-18 & 0\\ -50+60 & -30+36 & 0\\ 10-10+2 & 6-6+1 & 1 \end{pmatrix}=\begin{pmatrix} -5 & -3 & 0\\ 10 & 6 & 0\\ 2 & 1 & 1 \end{pmatrix},
+\]
+\[
+A^3=A^2A=\begin{pmatrix} 25-30 & 15-18 & 0\\ -50+60 & -30+36 & 0\\ -10+10-2 & -6+6-1 & -1 \end{pmatrix}=\begin{pmatrix} -5 & -3 & 0\\ 10 & 6 & 0\\ -2 & -1 & -1 \end{pmatrix}=A .
+\]
+Donc $A^3-A=0$ : le polynôme $X^3-X=X(X-1)(X+1)$ est annulateur de $A$.
+}
+
+\item \question{Déterminer une base de $\Ker A$, le noyau de $A$. $A$ est-elle inversible ?}
+\indication{Résoudre le système $AX=0$ par la méthode du pivot.}
+\reponse{
+$AX=0$ s'écrit
+\[
+\begin{cases}
+-5x-3y=0\\
+10x+6y=0\\
+-2x-y-z=0
+\end{cases}
+\iff
+\begin{cases}
+5x+3y=0\\
+z=-2x-y
+\end{cases}
+\iff
+\begin{cases}
+x=-3t\\
+y=5t\\
+z=6t-5t=t
+\end{cases}\quad(t\in\R).
+\]
+Donc $\Ker A=\Vect\bigl((-3,5,1)\bigr)$, de base $\bigl((-3,5,1)\bigr)$. Comme $\Ker A\neq\{0\}$, $A$ n'est pas inversible.
+}
+
+\item \question{Déterminer une base de $\Im A$, l'image de $A$.}
+\indication{$\Im A$ est engendrée par les colonnes de $A$ ; utiliser le théorème du rang pour connaître sa dimension.}
+\reponse{
+D'après le théorème du rang, $\rg A=3-\dim\Ker A=2$. $\Im A$ est engendrée par les colonnes $C_1=(-5,10,-2)$, $C_2=(-3,6,-1)$, $C_3=(0,0,-1)$ ; on a $C_1-2C_2=(1,-2,0)$. Les vecteurs $(1,-2,0)$ et $(0,0,1)$ appartiennent à $\Im A$ et ne sont pas colinéaires ; comme $\dim\Im A=2$,
+\[
+\Im A=\Vect\bigl((1,-2,0),\ (0,0,1)\bigr).
+\]
+}
+
+\item \texte{On considère les trois vecteurs $u=(1,-2,0)$, $v=(-3,5,1)$ et $w=(0,0,1)$.}
+\begin{enumerate}
+\item \question{Démontrer que $(u,v,w)$ est une base de $\R^3$.}
+\indication{Calculer le déterminant de la famille dans la base canonique.}
+\reponse{
+En développant selon la troisième colonne :
+\[
+\det(u,v,w)=\begin{vmatrix} 1 & -3 & 0\\ -2 & 5 & 0\\ 0 & 1 & 1 \end{vmatrix}=1\cdot\begin{vmatrix} 1 & -3\\ -2 & 5 \end{vmatrix}=5-6=-1\neq0 .
+\]
+La famille $(u,v,w)$ est libre et formée de trois vecteurs de $\R^3$ : c'est une base de $\R^3$. (On remarque que $v$ engendre $\Ker A$ et que $(u,w)$ est une base de $\Im A$ : on a donc $\R^3=\Ker A\oplus\Im A$.)
+}
+
+\item \question{Déterminer $f(u)$, $f(v)$ et $f(w)$. En déduire la matrice de $f$ dans la base $(u,v,w)$ ; on note $D$ cette matrice.}
+\indication{Calculer $Au$, $Av$, $Aw$ et exprimer chaque résultat dans la base $(u,v,w)$.}
+\reponse{
+\[
+Au=\begin{pmatrix} -5+6\\ 10-12\\ -2+2 \end{pmatrix}=\begin{pmatrix} 1\\ -2\\ 0 \end{pmatrix}=u,\qquad
+Av=0\ \ (v\in\Ker A),\qquad
+Aw=\begin{pmatrix} 0\\ 0\\ -1 \end{pmatrix}=-w .
+\]
+Donc $f(u)=u$, $f(v)=0$, $f(w)=-w$, et
+\[
+D=\Mat_{(u,v,w)}(f)=\begin{pmatrix} 1 & 0 & 0\\ 0 & 0 & 0\\ 0 & 0 & -1 \end{pmatrix}.
+\]
+}
+
+\item \question{Donner un lien matriciel entre $A$ et $D$.}
+\indication{Introduire la matrice de passage $P$ de la base canonique à la base $(u,v,w)$.}
+\reponse{
+Soit $P$ la matrice de passage de la base canonique à la base $(u,v,w)$ :
+\[
+P=\begin{pmatrix} 1 & -3 & 0\\ -2 & 5 & 0\\ 0 & 1 & 1 \end{pmatrix},\qquad
+P^{-1}=\begin{pmatrix} -5 & -3 & 0\\ -2 & -1 & 0\\ 2 & 1 & 1 \end{pmatrix}.
+\]
+La formule de changement de base donne $D=P^{-1}AP$, soit $A=PDP^{-1}$ : $A$ est diagonalisable, semblable à $D$. On retrouve que $A^3-A=P(D^3-D)P^{-1}=0$, puisque $D^3=D$.
+}
+\end{enumerate}
+\end{enumerate}
+}

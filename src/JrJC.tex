@@ -1,0 +1,69 @@
+% Source : feuille « MATH 7 Exercices 1 2026-2027 », exercice 8 (réf. Dim04).
+\uuid{JrJC}
+\titre{Rang d'une famille de quatre vecteurs de $\R^4$}
+\auteur{}
+\datecreate{2026-12-03}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace vectoriel}
+\sousChapitre{Dimension}
+\organisation{AMSCC}
+\difficulte{2}
+\theme{rang d'une famille, méthode du pivot, base}
+% Durée estimée : 20 min
+
+\contenu{
+
+\question{On considère les vecteurs de $\R^4$
+\[
+u_1=(1,2,0,3),\qquad u_2=(-2,-2,1,0),\qquad u_3=(3,1,2,-1),\qquad u_4=(1,5,-4,7).
+\]
+Déterminer $\rg(u_1,u_2,u_3,u_4)$ et donner une base de $\Vect(u_1,u_2,u_3,u_4)$.}
+
+\indication{Écrire les vecteurs en lignes d'une matrice et appliquer la méthode du pivot de Gauss : les opérations élémentaires sur les lignes ne changent pas le sous-espace engendré par les lignes.}
+
+\reponse{
+On écrit les vecteurs en lignes et l'on échelonne ; chaque opération remplace une ligne par elle-même plus une combinaison des autres, ce qui ne modifie pas le sous-espace engendré.
+\[
+\begin{pmatrix}
+1 & 2 & 0 & 3\\
+-2 & -2 & 1 & 0\\
+3 & 1 & 2 & -1\\
+1 & 5 & -4 & 7
+\end{pmatrix}
+\begin{matrix} \\ L_2+2L_1\\ L_3-3L_1\\ L_4-L_1\end{matrix}
+\;\longrightarrow\;
+\begin{pmatrix}
+1 & 2 & 0 & 3\\
+0 & 2 & 1 & 6\\
+0 & -5 & 2 & -10\\
+0 & 3 & -4 & 4
+\end{pmatrix}
+\]
+\[
+\begin{matrix} \\ \\ 2L_3+5L_2\\ 2L_4-3L_2\end{matrix}
+\;\longrightarrow\;
+\begin{pmatrix}
+1 & 2 & 0 & 3\\
+0 & 2 & 1 & 6\\
+0 & 0 & 9 & 10\\
+0 & 0 & -11 & -10
+\end{pmatrix}
+\begin{matrix} \\ \\ \\ 9L_4+11L_3\end{matrix}
+\;\longrightarrow\;
+\begin{pmatrix}
+1 & 2 & 0 & 3\\
+0 & 2 & 1 & 6\\
+0 & 0 & 9 & 10\\
+0 & 0 & 0 & 20
+\end{pmatrix}
+\]
+La matrice échelonnée obtenue a quatre pivots non nuls : ses lignes forment une famille libre de rang $4$. Donc
+\[
+\rg(u_1,u_2,u_3,u_4)=4.
+\]
+La famille $(u_1,u_2,u_3,u_4)$ est donc libre ; formée de $4$ vecteurs dans $\R^4$, qui est de dimension $4$, c'est une base de $\R^4$. Ainsi $\Vect(u_1,u_2,u_3,u_4)=\R^4$, dont une base est $(u_1,u_2,u_3,u_4)$, ou la base canonique.
+
+\emph{Contrôle.} Le déterminant de la matrice vaut $10\neq0$ (les opérations effectuées multiplient le déterminant par $2\times2\times9=36$, et $1\times2\times9\times20=360=36\times10$).
+}
+}

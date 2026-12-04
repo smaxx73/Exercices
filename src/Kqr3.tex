@@ -1,0 +1,51 @@
+% Source : feuille « MATH 7 Exercices 1 2026-2027 », exercice 14 (réf. Base50).
+\uuid{Kqr3}
+\titre{Vrai ou faux sur les familles et les bases}
+\auteur{}
+\datecreate{2026-12-03}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace vectoriel}
+\sousChapitre{Base}
+\organisation{AMSCC}
+\difficulte{2}
+\theme{famille libre, famille génératrice, base, dimension, contre-exemple}
+% Durée estimée : 30 min
+
+\contenu{
+
+\texte{
+Vrai ou faux ? Justifier chaque réponse en une phrase (par un argument ou par un contre-exemple).
+}
+
+\begin{enumerate}
+\item \question{Toute famille génératrice d'un espace vectoriel $E$ contient une base de $E$.}
+\reponse{Vrai : c'est le théorème de la base extraite. Pour une famille génératrice finie, on retire un à un les vecteurs combinaisons linéaires des autres, sans changer le sous-espace engendré, jusqu'à obtenir une famille libre. (Le résultat reste vrai pour une famille infinie, mais sa preuve dépasse ce cours.)}
+
+\item \question{La dimension d'un espace vectoriel est le nombre de vecteurs de cet espace.}
+\reponse{Faux : c'est le nombre de vecteurs d'une base. Par exemple $\R$ est de dimension $1$ mais contient une infinité de vecteurs ; en fait, un espace vectoriel réel non réduit à $\{0\}$ contient toujours une infinité de vecteurs.}
+
+\item \question{Toute famille contenant une famille liée est liée.}
+\reponse{Vrai : une relation de dépendance non triviale entre les vecteurs de la sous-famille, complétée par des coefficients nuls pour les autres vecteurs, est une relation de dépendance non triviale de la grande famille.}
+
+\item \question{La base de $\R_3[X]$ est $(1,X,X^2)$.}
+\indication{$\R_3[X]$ désigne l'espace des polynômes de degré au plus $3$.}
+\reponse{Faux, pour deux raisons. D'une part $X^3\in\R_3[X]$ n'est pas combinaison linéaire de $1,X,X^2$ : la famille $(1,X,X^2)$ n'engendre pas $\R_3[X]$, qui est de dimension $4$, de base canonique $(1,X,X^2,X^3)$. D'autre part, un espace vectoriel non nul n'a pas « une seule » base : on doit dire « une base ».}
+
+\item \question{Si $E=\Vect(u,v,w)$ et si $(u,v,w)$ est une famille libre, alors $\dim E=3$.}
+\reponse{Vrai : la famille $(u,v,w)$ est libre et génératrice de $E$, c'est donc une base de $E$, qui a trois éléments.}
+
+\item \question{On a $\Vect(u_1,\dots,u_p)=\Vect(u_1,\dots,u_{p-1})$ si et seulement si le vecteur $u_p$ est combinaison linéaire de $u_1,\dots,u_{p-1}$.}
+\reponse{Vrai. Si $u_p\in\Vect(u_1,\dots,u_{p-1})$, ce sous-espace contient $u_1,\dots,u_p$, donc aussi $\Vect(u_1,\dots,u_p)$, et l'inclusion inverse est toujours vraie. Réciproquement, si les deux sous-espaces sont égaux, $u_p\in\Vect(u_1,\dots,u_p)=\Vect(u_1,\dots,u_{p-1})$.}
+
+\item \question{On considère dans $\R^n$ une famille libre de $4$ vecteurs $(e_1,e_2,e_3,e_4)$. La famille $(2e_1+e_2,\;e_1-3e_2,\;e_4,\;e_2-e_1)$ est-elle libre ?}
+\reponse{Non : les trois vecteurs $2e_1+e_2$, $e_1-3e_2$ et $e_2-e_1$ appartiennent à $\Vect(e_1,e_2)$, qui est de dimension $2$, donc ils sont liés. Explicitement,
+\[
+2(2e_1+e_2)+3(e_1-3e_2)+7(e_2-e_1)=0,
+\]
+relation non triviale (avec le coefficient $0$ devant $e_4$) : la famille est liée.}
+
+\item \question{Soient $u$, $v$ et $w$ trois vecteurs d'un espace vectoriel $E$ deux à deux non colinéaires. Alors la famille $(u,v,w)$ est libre.}
+\reponse{Faux : dans $\R^2$, les vecteurs $u=(1,0)$, $v=(0,1)$ et $w=(1,1)$ sont deux à deux non colinéaires, mais $w=u+v$, donc $(u,v,w)$ est liée (trois vecteurs dans un espace de dimension $2$ sont toujours liés).}
+\end{enumerate}
+}

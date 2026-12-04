@@ -1,0 +1,73 @@
+% Source : feuille « MATH 7 Exercices 1 2026-2027 », exercice 1 (réf. EspVect03). Reprise de l'exercice Exo7 n° 999 (legall).
+\uuid{4ic5}
+\titre{Une structure d'espace vectoriel inhabituelle sur $\R_+^*\times\R$}
+%\exo7id{999}
+\auteur{legall}
+\datecreate{2026-12-03}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace vectoriel}
+\sousChapitre{Définition, sous-espace}
+\organisation{exo7}
+\difficulte{2}
+\theme{axiomes d'espace vectoriel, vecteur nul, colinéarité}
+% Durée estimée : 25 min
+
+\contenu{
+
+\texte{
+On munit $E=\R_+^*\times\R$ de la loi interne $\oplus$ et de la loi externe $\odot$ définies par
+\[
+(a,b)\oplus(c,d)=(ac,\;b+d)
+\qquad\text{et}\qquad
+\lambda\odot(a,b)=\bigl(a^{\lambda},\;\lambda b\bigr),
+\]
+pour tous $(a,b),(c,d)\in E$ et tout $\lambda\in\R$.
+}
+
+\begin{enumerate}
+\item \question{Vérifier que $(E,\oplus,\odot)$ est un $\R$-espace vectoriel. Quel est son vecteur nul ?}
+\indication{Vérifier d'abord que les deux lois sont bien à valeurs dans $E$. Le vecteur nul $0_E$ est l'élément neutre pour $\oplus$ : ce n'est pas $(0,0)$, qui n'appartient d'ailleurs pas à $E$.}
+\reponse{
+Les lois sont bien définies : si $a,c>0$ alors $ac>0$ et $a^{\lambda}>0$.
+
+\emph{$(E,\oplus)$ est un groupe commutatif.} La loi $\oplus$ est associative et commutative, car le produit dans $\R_+^*$ et la somme dans $\R$ le sont. L'élément neutre est $(1,0)$ : $(a,b)\oplus(1,0)=(a,b)$. Le symétrique de $(a,b)$ est $(1/a,-b)$, qui appartient à $E$ puisque $a>0$.
+
+\emph{Axiomes de la loi externe.} Pour $\lambda,\mu\in\R$ et $(a,b),(c,d)\in E$ :
+\begin{itemize}
+  \item $1\odot(a,b)=(a^1,b)=(a,b)$ ;
+  \item $\lambda\odot\bigl(\mu\odot(a,b)\bigr)=\bigl((a^{\mu})^{\lambda},\lambda\mu b\bigr)=(a^{\lambda\mu},\lambda\mu b)=(\lambda\mu)\odot(a,b)$ ;
+  \item $(\lambda+\mu)\odot(a,b)=(a^{\lambda+\mu},(\lambda+\mu)b)=(a^{\lambda}a^{\mu},\lambda b+\mu b)=\bigl(\lambda\odot(a,b)\bigr)\oplus\bigl(\mu\odot(a,b)\bigr)$ ;
+  \item $\lambda\odot\bigl((a,b)\oplus(c,d)\bigr)=\bigl((ac)^{\lambda},\lambda(b+d)\bigr)=(a^{\lambda}c^{\lambda},\lambda b+\lambda d)=\bigl(\lambda\odot(a,b)\bigr)\oplus\bigl(\lambda\odot(c,d)\bigr)$.
+\end{itemize}
+Ainsi $(E,\oplus,\odot)$ est un $\R$-espace vectoriel, de vecteur nul $0_E=(1,0)$.
+}
+
+\item \question{Les deux vecteurs de chacun des couples suivants sont-ils colinéaires ?
+\[
+\bigl\{(1,0),(1,1)\bigr\},\qquad \bigl\{(2,1),(8,3)\bigr\},\qquad \bigl\{(2,1),(6,3)\bigr\}.
+\]}
+\indication{Deux vecteurs $u$ et $v$ sont colinéaires si l'un s'écrit $\lambda\odot$ l'autre. Le vecteur nul est colinéaire à tout vecteur.}
+\reponse{
+\begin{itemize}
+  \item $(1,0)=0_E$ est le vecteur nul : il est colinéaire à $(1,1)$, car $(1,0)=0\odot(1,1)$.
+  \item $\lambda\odot(2,1)=(2^{\lambda},\lambda)$ vaut $(8,3)$ pour $\lambda=3$ : les vecteurs $(2,1)$ et $(8,3)$ sont colinéaires.
+  \item $\lambda\odot(2,1)=(6,3)$ impose $\lambda=3$ (seconde coordonnée), puis $2^3=8\neq6$ : impossible. De même $\mu\odot(6,3)=(2,1)$ impose $\mu=1/3$ et $6^{1/3}\neq 2$. Les vecteurs $(2,1)$ et $(6,3)$ ne sont pas colinéaires.
+\end{itemize}
+On remarque que la colinéarité dans $E$ ne se lit pas comme dans $\R^2$ usuel : $(2,1)$ et $(6,3)$, colinéaires dans $\R^2$ usuel, ne le sont pas dans $E$.
+}
+
+\item \question{Soit $v=(x,y)\in E$. Déterminer $\lambda$ et $\mu$, en fonction de $x$ et de $y$, tels que
+\[
+v=\bigl(\lambda\odot(2,0)\bigr)\oplus\bigl(\mu\odot(2,1)\bigr).
+\]}
+\indication{Calculer le membre de droite, puis identifier les deux coordonnées.}
+\reponse{
+On a $\bigl(\lambda\odot(2,0)\bigr)\oplus\bigl(\mu\odot(2,1)\bigr)=(2^{\lambda},0)\oplus(2^{\mu},\mu)=(2^{\lambda+\mu},\mu)$. L'égalité avec $(x,y)$ équivaut à
+\[
+\mu=y \qquad\text{et}\qquad 2^{\lambda+y}=x \iff \lambda=\log_2 x-y=\frac{\ln x}{\ln 2}-y.
+\]
+Le couple $(\lambda,\mu)$ existe et est unique pour tout $v\in E$ : la famille $\bigl((2,0),(2,1)\bigr)$ est une base de $E$, qui est de dimension $2$.
+}
+\end{enumerate}
+}

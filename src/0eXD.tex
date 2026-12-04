@@ -1,0 +1,95 @@
+% Source : feuille « MATH 7 Exercices 3 2026-2027 », exercice 14 (réf. Réduc45).
+\uuid{0eXD}
+\titre{Sous-espaces propres, trace et polynôme minimal en dimension 4}
+\auteur{}
+\datecreate{2026-12-03}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Réduction d'endomorphisme}
+\sousChapitre{Diagonalisation}
+\organisation{AMSCC}
+\difficulte{3}
+\theme{sous-espaces propres, trace, diagonalisation, polynôme minimal, inverse}
+% Durée estimée : 45 min
+
+\contenu{
+
+\texte{
+On considère l'endomorphisme $f$ de $\R^4$ dont la matrice dans la base canonique $\mathcal{B}$ est
+\[
+A=\begin{pmatrix} -2 & 1 & 1 & 7\\ -5 & 4 & 5 & 5\\ -3 & 3 & 2 & 6\\ 2 & -2 & -2 & 0 \end{pmatrix}.
+\]
+}
+
+\begin{enumerate}
+\item \question{Rechercher une base de $E_{-1}=\Ker(A+I_4)$ et de $E_2=\Ker(A-2I_4)$.}
+\indication{Résoudre les deux systèmes homogènes. Pour $E_{-1}$, poser $s=-x+y+z$ : les équations ne font intervenir que $s$ et $t$.}
+\reponse{
+\emph{Sous-espace $E_{-1}$.} On a
+\[
+A+I_4=\begin{pmatrix} -1 & 1 & 1 & 7\\ -5 & 5 & 5 & 5\\ -3 & 3 & 3 & 6\\ 2 & -2 & -2 & 1 \end{pmatrix}.
+\]
+En posant $s=-x+y+z$, le système $(A+I_4)X=0$ s'écrit $s+7t=0$, $5s+5t=0$, $3s+6t=0$, $-2s+t=0$. Les deux premières équations donnent $s=-t$ puis $6t=0$, donc $t=0$ et $s=0$ (les autres sont alors vérifiées). Ainsi $E_{-1}=\{(x,y,z,t)\mid x=y+z,\ t=0\}$ :
+\[
+E_{-1}=\Vect\bigl((1,1,0,0),\ (1,0,1,0)\bigr),\qquad \dim E_{-1}=2 .
+\]
+
+\emph{Sous-espace $E_2$.} On a
+\[
+A-2I_4=\begin{pmatrix} -4 & 1 & 1 & 7\\ -5 & 2 & 5 & 5\\ -3 & 3 & 0 & 6\\ 2 & -2 & -2 & -2 \end{pmatrix}.
+\]
+La quatrième ligne donne $x-y-z-t=0$ et la troisième $x-y=2t$, d'où $z=t$. La première devient $-4x+y+8t=0$ ; avec $y=x-2t$, on obtient $-3x+6t=0$, soit $x=2t$ et $y=0$. La deuxième est alors vérifiée : $-10t+0+5t+5t=0$. Donc
+\[
+E_2=\Vect\bigl((2,0,1,1)\bigr),\qquad \dim E_2=1 .
+\]
+}
+
+\item \question{Sans calculer le polynôme caractéristique de $A$, déterminer les valeurs propres de $A$ et préciser leur multiplicité. Donner (sans calculs) $C_A(X)$.}
+\indication{La multiplicité d'une valeur propre est au moins égale à la dimension du sous-espace propre. Utiliser ensuite la trace.}
+\reponse{
+D'après la question 1, $-1$ est valeur propre de multiplicité au moins $2$ et $2$ est valeur propre de multiplicité au moins $1$. Comme $C_A$ est de degré $4$, il s'écrit $C_A(X)=(X+1)^2(X-2)(X-\mu)$ pour un réel $\mu$ (la somme des multiplicités vaut $4$, et $C_A$ a déjà trois racines réelles comptées avec multiplicité, donc la quatrième est réelle). La somme des racines est la trace :
+\[
+-1-1+2+\mu=\Tr A=-2+4+2+0=4,\qquad\text{donc}\qquad \mu=4 .
+\]
+Ainsi $\Sp(A)=\{-1,2,4\}$, avec $-1$ double, $2$ et $4$ simples, et
+\[
+C_A(X)=(X+1)^2(X-2)(X-4).
+\]
+}
+
+\item \question{$A$ est-elle diagonalisable ? Si oui, déterminer une matrice inversible $P$ et une matrice diagonale $D$ telles que $D=P^{-1}AP$ (on ne demande pas de calculer explicitement $P^{-1}$).}
+\indication{Comparer dimensions des sous-espaces propres et multiplicités ; il reste à trouver un vecteur propre associé à $4$.}
+\reponse{
+$C_A$ est scindé ; $\dim E_{-1}=2$ est la multiplicité de $-1$, et les valeurs propres simples $2$ et $4$ ont des sous-espaces propres de dimension $1$. Donc $A$ est diagonalisable.
+
+Pour $E_4=\Ker(A-4I_4)$, on résout le système et l'on trouve $E_4=\Vect\bigl((1,-1,0,1)\bigr)$ ; on vérifie :
+\[
+A\begin{pmatrix}1\\-1\\0\\1\end{pmatrix}=\begin{pmatrix}-2-1+7\\-5-4+5\\-3-3+6\\2+2+0\end{pmatrix}=\begin{pmatrix}4\\-4\\0\\4\end{pmatrix}=4\begin{pmatrix}1\\-1\\0\\1\end{pmatrix}.
+\]
+Avec
+\[
+P=\begin{pmatrix} 1 & 1 & 2 & 1\\ 1 & 0 & 0 & -1\\ 0 & 1 & 1 & 0\\ 0 & 0 & 1 & 1 \end{pmatrix}
+\qquad\text{et}\qquad
+D=\begin{pmatrix} -1 & 0 & 0 & 0\\ 0 & -1 & 0 & 0\\ 0 & 0 & 2 & 0\\ 0 & 0 & 0 & 4 \end{pmatrix},
+\]
+$P$ est inversible (ses colonnes forment une base de vecteurs propres ; $\det P=-1$) et $D=P^{-1}AP$.
+}
+
+\item \question{Écrire $m_A(X)$, polynôme minimal de $A$, et en déduire les réels $a$, $b$ et $c$ tels que
+\[
+A^{-1}=aI_4+bA+cA^2 .
+\]}
+\indication{$A$ est diagonalisable : son polynôme minimal est le produit des $(X-\lambda)$ pour $\lambda$ valeur propre distincte. Développer, puis isoler le terme constant.}
+\reponse{
+$A$ étant diagonalisable de valeurs propres distinctes $-1$, $2$, $4$,
+\[
+m_A(X)=(X+1)(X-2)(X-4)=X^3-5X^2+2X+8 .
+\]
+De $m_A(A)=0$ on tire $A^3-5A^2+2A=-8I_4$, soit $A\bigl(A^2-5A+2I_4\bigr)=-8I_4$. Donc $A$ est inversible et
+\[
+A^{-1}=-\frac18\bigl(A^2-5A+2I_4\bigr)=-\frac14I_4+\frac58A-\frac18A^2 ,
+\]
+c'est-à-dire $a=-\dfrac14$, $b=\dfrac58$, $c=-\dfrac18$.
+}
+\end{enumerate}
+}

@@ -1,0 +1,49 @@
+% Source : feuille « MATH 7 Exercices 1 2026-2027 », exercice 7 (réf. Base46).
+\uuid{czWH}
+\titre{Un même plan engendré par trois paires de vecteurs}
+\auteur{}
+\datecreate{2026-12-03}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace vectoriel}
+\sousChapitre{Base}
+\organisation{AMSCC}
+\difficulte{2}
+\theme{sous-espace engendré, combinaison linéaire, famille liée}
+% Durée estimée : 20 min
+
+\contenu{
+
+\question{Dans $\R^3$, on considère les vecteurs $u=(-2,3,7)$, $v=(1,-2,-3)$ et $w=(-1,-1,6)$. Montrer que
+\[
+\Vect(u,v,w)=\Vect(u,v)=\Vect(v,w)=\Vect(u,w).
+\]}
+
+\indication{Chercher une relation $w=\alpha u+\beta v$. En déduire que chacun des trois vecteurs est combinaison linéaire des deux autres, puis utiliser le fait que si $x\in\Vect(y,z)$, alors $\Vect(x,y,z)=\Vect(y,z)$.}
+
+\reponse{
+\emph{Une relation de dépendance.} On cherche $\alpha,\beta$ tels que $w=\alpha u+\beta v$ :
+\[
+\begin{cases}
+-2\alpha+\beta=-1\\
+3\alpha-2\beta=-1\\
+7\alpha-3\beta=6
+\end{cases}
+\]
+Les deux premières équations donnent ($2L_1+L_2$) $-\alpha=-3$, soit $\alpha=3$, puis $\beta=-1+2\alpha=5$. La troisième est vérifiée : $21-15=6$. Ainsi
+\[
+w=3u+5v.
+\]
+
+\emph{Conséquences.} Les coefficients $3$ et $5$ étant non nuls, on peut exprimer chaque vecteur à l'aide des deux autres :
+\[
+w=3u+5v,\qquad u=\tfrac13 w-\tfrac53 v,\qquad v=\tfrac15 w-\tfrac35 u.
+\]
+
+\emph{Égalités des sous-espaces.} On a toujours $\Vect(u,v)\subset\Vect(u,v,w)$. Réciproquement, $u$, $v$ et $w$ appartiennent à $\Vect(u,v)$ (car $w=3u+5v$), et comme $\Vect(u,v)$ est un sous-espace vectoriel, il contient toute combinaison linéaire de $u,v,w$ : $\Vect(u,v,w)\subset\Vect(u,v)$. D'où $\Vect(u,v,w)=\Vect(u,v)$.
+
+Le même raisonnement, avec $u\in\Vect(v,w)$ puis $v\in\Vect(u,w)$, donne $\Vect(u,v,w)=\Vect(v,w)$ et $\Vect(u,v,w)=\Vect(u,w)$.
+
+\emph{Remarque.} Les trois paires sont formées de vecteurs non colinéaires (par exemple, la première coordonnée de $u$ vaut $-2$ fois celle de $v$, mais pas la deuxième). Le sous-espace commun est donc un plan de $\R^3$, dont chacune des trois paires est une base.
+}
+}

@@ -1,0 +1,81 @@
+% Source : feuille « MATH 7 Exercices 3 2026-2027 », exercice 17 (réf. Réduc94). Reprise de l'exercice Exo7 n° 2586 (delaunay).
+\uuid{nvqM}
+\titre{Polynôme minimal d'une matrice à paramètre}
+%\exo7id{2586}
+\auteur{delaunay}
+\datecreate{2026-12-03}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Réduction d'endomorphisme}
+\sousChapitre{Polynôme annulateur}
+\organisation{exo7}
+\difficulte{2}
+\theme{polynôme caractéristique, polynôme minimal, discussion selon un paramètre, diagonalisabilité}
+% Durée estimée : 30 min
+
+\contenu{
+
+\texte{
+Soient $\alpha\in\R$ et la matrice
+\[
+A_\alpha=\begin{pmatrix} -1 & 0 & \alpha+1\\ 1 & -2 & 0\\ -1 & 1 & \alpha \end{pmatrix}.
+\]
+}
+
+\begin{enumerate}
+\item \question{Montrer que le polynôme caractéristique de $A_\alpha$ est $C_{A_\alpha}(X)=(X+1)^2(X-\alpha+1)$.}
+\indication{Développer $\det(XI_3-A_\alpha)$ selon la première ligne, puis factoriser par $X+1$.}
+\reponse{
+En développant selon la première ligne :
+\[
+C_{A_\alpha}(X)=\begin{vmatrix} X+1 & 0 & -(\alpha+1)\\ -1 & X+2 & 0\\ 1 & -1 & X-\alpha \end{vmatrix}
+=(X+1)(X+2)(X-\alpha)-(\alpha+1)\begin{vmatrix}-1&X+2\\1&-1\end{vmatrix}.
+\]
+Le dernier déterminant vaut $1-(X+2)=-(X+1)$, donc
+\[
+C_{A_\alpha}(X)=(X+1)\bigl[(X+2)(X-\alpha)+\alpha+1\bigr]=(X+1)\bigl[X^2+(2-\alpha)X+1-\alpha\bigr].
+\]
+Le trinôme s'annule en $X=-1$ ($1-2+\alpha+1-\alpha=0$) ; le produit de ses racines vaut $1-\alpha$, donc l'autre racine est $\alpha-1$ :
+\[
+C_{A_\alpha}(X)=(X+1)^2(X-\alpha+1).
+\]
+}
+
+\item \question{Selon la valeur de $\alpha$, donner le spectre de $A_\alpha$, en précisant la multiplicité des valeurs propres dans le polynôme caractéristique.}
+\indication{Distinguer le cas où $\alpha-1=-1$.}
+\reponse{
+\begin{itemize}
+  \item Si $\alpha\neq0$ : $\Sp(A_\alpha)=\{-1,\ \alpha-1\}$, avec $-1$ valeur propre double et $\alpha-1$ valeur propre simple.
+  \item Si $\alpha=0$ : $C_{A_0}(X)=(X+1)^3$ et $\Sp(A_0)=\{-1\}$, valeur propre triple.
+\end{itemize}
+}
+
+\item \question{Calculer $(A_\alpha+I_3)\bigl(A_\alpha+(1-\alpha)I_3\bigr)$.}
+\indication{Écrire les deux matrices puis effectuer le produit ligne par ligne ; mettre $\alpha+1$ en facteur.}
+\reponse{
+\[
+A_\alpha+I_3=\begin{pmatrix} 0 & 0 & \alpha+1\\ 1 & -1 & 0\\ -1 & 1 & \alpha+1 \end{pmatrix},
+\qquad
+A_\alpha+(1-\alpha)I_3=\begin{pmatrix} -\alpha & 0 & \alpha+1\\ 1 & -1-\alpha & 0\\ -1 & 1 & 1 \end{pmatrix}.
+\]
+La première ligne du produit est $(\alpha+1)(-1,1,1)$ ; la deuxième est $(-\alpha-1,\ 1+\alpha,\ \alpha+1)$ ; la troisième est
+$\bigl(\alpha+1-\alpha-1,\ -1-\alpha+\alpha+1,\ -\alpha-1+\alpha+1\bigr)=(0,0,0)$. Ainsi
+\[
+(A_\alpha+I_3)\bigl(A_\alpha+(1-\alpha)I_3\bigr)=(\alpha+1)\begin{pmatrix} -1 & 1 & 1\\ -1 & 1 & 1\\ 0 & 0 & 0 \end{pmatrix}.
+\]
+Ce produit est nul si et seulement si $\alpha=-1$.
+}
+
+\item \question{Selon la valeur de $\alpha$, sans étudier les sous-espaces propres, déterminer $m_{A_\alpha}(X)$, le polynôme minimal de $A_\alpha$, et préciser si $A_\alpha$ est diagonalisable.}
+\indication{$m_{A_\alpha}$ divise $C_{A_\alpha}$ et a les mêmes racines ; $A_\alpha$ est diagonalisable si et seulement si $m_{A_\alpha}$ est scindé à racines simples. Distinguer $\alpha=-1$, $\alpha=0$ et les autres valeurs.}
+\reponse{
+Le polynôme minimal divise $C_{A_\alpha}$ (théorème de Cayley-Hamilton) et admet pour racines toutes les valeurs propres.
+\begin{itemize}
+  \item \emph{Cas $\alpha=-1$.} Les valeurs propres sont $-1$ et $-2$, et $(X+1)(X+2)$ annule $A_{-1}$ d'après la question 3. Ce polynôme a pour racines toutes les valeurs propres et ne peut être remplacé par un diviseur strict, donc $m_{A_{-1}}(X)=(X+1)(X+2)$. Il est scindé à racines simples : $A_{-1}$ est diagonalisable.
+  \item \emph{Cas $\alpha\notin\{-1,0\}$.} Les valeurs propres $-1$ et $\alpha-1$ sont distinctes ; $m_{A_\alpha}$ est donc $(X+1)(X-\alpha+1)$ ou $(X+1)^2(X-\alpha+1)$. Le premier n'annule pas $A_\alpha$ (question 3, $\alpha+1\neq0$), donc $m_{A_\alpha}(X)=(X+1)^2(X-\alpha+1)=C_{A_\alpha}(X)$. La racine $-1$ est double : $A_\alpha$ n'est pas diagonalisable.
+  \item \emph{Cas $\alpha=0$.} Seule $-1$ est valeur propre et $m_{A_0}$ est $(X+1)$, $(X+1)^2$ ou $(X+1)^3$. Pour $\alpha=0$, la question 3 donne $(A_0+I_3)^2=\begin{pmatrix} -1 & 1 & 1\\ -1 & 1 & 1\\ 0 & 0 & 0 \end{pmatrix}\neq0$, donc a fortiori $A_0+I_3\neq0$, et $m_{A_0}(X)=(X+1)^3$. $A_0$ n'est pas diagonalisable (sinon elle serait semblable, donc égale, à $-I_3$).
+\end{itemize}
+En résumé, $A_\alpha$ est diagonalisable si et seulement si $\alpha=-1$.
+}
+\end{enumerate}
+}

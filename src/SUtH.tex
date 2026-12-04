@@ -1,0 +1,92 @@
+% Source : feuille « MATH 7 Exercices 2 2026-2027 », exercice 3 (réf. Base07).
+\uuid{SUtH}
+\titre{La dérivation sur un espace de polynômes trigonométriques}
+\auteur{}
+\datecreate{2026-12-03}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Autre}
+\organisation{AMSCC}
+\difficulte{2}
+\theme{application linéaire, dérivation, famille libre, noyau, image, rang}
+% Durée estimée : 40 min
+
+\contenu{
+
+\texte{
+Dans le $\R$-espace vectoriel des fonctions de $\R$ dans $\R$, on considère les cinq fonctions définies pour tout $x\in\R$ par
+\[
+f_1(x)=\cos^4 x,\quad
+f_2(x)=\cos^3 x\,\sin x,\quad
+f_3(x)=\cos^2 x\,\sin^2 x,\quad
+f_4(x)=\cos x\,\sin^3 x,\quad
+f_5(x)=\sin^4 x,
+\]
+et l'on pose $E=\Vect(f_1,f_2,f_3,f_4,f_5)$.
+}
+
+\begin{enumerate}
+\item \question{Soit $u$ l'application définie sur $E$ par $u(f)=f'$. Montrer que $u$ est linéaire. Calculer $u(f_1)$, $u(f_2)$, $u(f_3)$, $u(f_4)$, $u(f_5)$ et montrer que $u(E)\subset E$.}
+\indication{La linéarité vient de celle de la dérivation. Dériver chaque $f_i$ en utilisant $\cos'=-\sin$ et $\sin'=\cos$, puis écrire le résultat comme combinaison linéaire des $f_j$. Pour l'inclusion, l'image d'une famille génératrice engendre l'image.}
+\reponse{
+Les éléments de $E$ sont dérivables, comme combinaisons linéaires de fonctions dérivables. Pour $f,g\in E$ et $\lambda,\mu\in\R$, $(\lambda f+\mu g)'=\lambda f'+\mu g'$, c'est-à-dire $u(\lambda f+\mu g)=\lambda u(f)+\mu u(g)$ : $u$ est linéaire.
+
+Notons $c=\cos x$ et $s=\sin x$. En dérivant :
+\begin{align*}
+f_1'(x)&=-4c^3s, & u(f_1)&=-4f_2,\\
+f_2'(x)&=-3c^2s^2+c^4, & u(f_2)&=f_1-3f_3,\\
+f_3'(x)&=-2cs^3+2c^3s, & u(f_3)&=2f_2-2f_4,\\
+f_4'(x)&=-s^4+3c^2s^2, & u(f_4)&=3f_3-f_5,\\
+f_5'(x)&=4s^3c, & u(f_5)&=4f_4.
+\end{align*}
+Les cinq images $u(f_i)$ appartiennent à $E$. Tout $f\in E$ s'écrit $f=\sum_{i=1}^5\alpha_i f_i$, donc $u(f)=\sum_{i=1}^5\alpha_i u(f_i)$ est une combinaison linéaire d'éléments de $E$, donc appartient à $E$ : $u(E)\subset E$. Ainsi $u$ est un endomorphisme de $E$.
+}
+
+\item \question{La famille $(f_1,f_2,f_3,f_4,f_5)$ est-elle libre ? Quelle est la dimension de $E$ ?}
+\indication{Partir d'une relation $\sum\alpha_i f_i=0$, la restreindre à $\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$ et diviser par $\cos^4 x$ : on obtient un polynôme en $\tan x$.}
+\reponse{
+Soient $\alpha_1,\dots,\alpha_5\in\R$ tels que $\sum_{i=1}^5\alpha_i f_i=0$. Pour $x\in\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$, on a $\cos x\neq0$ ; en divisant par $\cos^4x$ et en posant $t=\tan x$ :
+\[
+\alpha_1+\alpha_2t+\alpha_3t^2+\alpha_4t^3+\alpha_5t^4=0 .
+\]
+Comme $\tan$ réalise une bijection de $\left]-\frac{\pi}{2},\frac{\pi}{2}\right[$ sur $\R$, le polynôme $\alpha_1+\alpha_2X+\alpha_3X^2+\alpha_4X^3+\alpha_5X^4$ s'annule en tout réel. Ayant une infinité de racines, c'est le polynôme nul : $\alpha_1=\dots=\alpha_5=0$.
+
+La famille $(f_1,\dots,f_5)$ est donc libre. Elle engendre $E$ par définition : c'est une base de $E$, et $\dim E=5$.
+}
+
+\item \question{Montrer que la famille $\bigl(u(f_1),u(f_2),u(f_3),u(f_4),u(f_5)\bigr)$ n'est pas libre. Donner une relation de dépendance linéaire entre ces vecteurs.}
+\indication{Penser à la relation $\cos^2x+\sin^2x=1$ élevée au carré, et à la dérivée d'une fonction constante.}
+\reponse{
+Pour tout $x$, $(\cos^2x+\sin^2x)^2=1$, soit $\cos^4x+2\cos^2x\sin^2x+\sin^4x=1$ :
+\[
+f_1+2f_3+f_5=\mathbf{1},
+\]
+où $\mathbf{1}$ désigne la fonction constante égale à $1$. Cette fonction est de dérivée nulle, donc par linéarité
+\[
+u(f_1)+2\,u(f_3)+u(f_5)=u(\mathbf{1})=0 .
+\]
+On le vérifie avec la question 1 : $-4f_2+2(2f_2-2f_4)+4f_4=0$. C'est une relation de dépendance linéaire à coefficients non tous nuls : la famille $\bigl(u(f_i)\bigr)_{1\le i\le5}$ n'est pas libre.
+}
+
+\item \question{Déterminer une base de $\Im u$ et une base de $\Ker u$.}
+\indication{Pour le noyau : une fonction dérivable sur $\R$ de dérivée nulle est constante. Conclure avec le théorème du rang, puis extraire une base de $\Im u$ de la famille $\bigl(u(f_i)\bigr)$.}
+\reponse{
+\emph{Noyau.} Si $f\in\Ker u$, alors $f'=0$ sur l'intervalle $\R$, donc $f$ est constante. Réciproquement, les fonctions constantes appartiennent à $E$, puisque $\mathbf{1}=f_1+2f_3+f_5$, et ont une dérivée nulle. Ainsi
+\[
+\Ker u=\Vect(\mathbf{1})=\Vect(f_1+2f_3+f_5),
+\]
+de base $(f_1+2f_3+f_5)$, et $\dim\Ker u=1$.
+
+\emph{Image.} Par le théorème du rang, $\rg u=\dim E-\dim\Ker u=5-1=4$. La famille $\bigl(u(f_1),\dots,u(f_5)\bigr)$ engendre $\Im u$ et, d'après la relation de la question 3, $u(f_5)=-u(f_1)-2u(f_3)$ ; donc
+\[
+\Im u=\Vect\bigl(u(f_1),u(f_2),u(f_3),u(f_4)\bigr).
+\]
+Cette famille de $4$ vecteurs engendre un espace de dimension $4$ : c'est une base de $\Im u$, soit
+\[
+\bigl(-4f_2,\; f_1-3f_3,\; 2f_2-2f_4,\; 3f_3-f_5\bigr).
+\]
+On peut l'alléger en $\bigl(f_2,\; f_1-3f_3,\; f_4,\; 3f_3-f_5\bigr)$, qui engendre le même espace.
+}
+\end{enumerate}
+}

@@ -1,0 +1,60 @@
+% Source : feuille « MATH 7 Exercices 1 2026-2027 », exercice 4 (réf. EspVect25). Reprise de l'exercice Exo7 n° 2780 (tumpach).
+\uuid{IB6C}
+\titre{Trois vecteurs deux à deux non colinéaires}
+%\exo7id{2780}
+\auteur{tumpach}
+\datecreate{2026-12-03}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace vectoriel}
+\sousChapitre{Base}
+\organisation{exo7}
+\difficulte{1}
+\theme{colinéarité, famille libre, famille liée}
+% Durée estimée : 15 min
+
+\contenu{
+
+\texte{
+Dans $\R^3$, on considère les vecteurs $v_1=(1,1,0)$, $v_2=(4,1,4)$ et $v_3=(2,-1,4)$.
+}
+
+\begin{enumerate}
+\item \question{Montrer que $v_1$ et $v_2$ ne sont pas colinéaires. Faire de même avec $v_2$ et $v_3$, puis avec $v_1$ et $v_3$.}
+\indication{Deux vecteurs non nuls sont colinéaires si et seulement si l'un est un multiple de l'autre : comparer les rapports de leurs coordonnées, ou repérer une coordonnée nulle chez l'un et pas chez l'autre.}
+\reponse{
+Les trois vecteurs sont non nuls.
+\begin{itemize}
+  \item Si $v_2=\lambda v_1$, la troisième coordonnée donne $4=\lambda\times0$ : impossible. Donc $v_1$ et $v_2$ ne sont pas colinéaires.
+  \item Si $v_3=\lambda v_2$, la première coordonnée impose $\lambda=1/2$ et la deuxième $\lambda=-1$ : contradiction. Donc $v_2$ et $v_3$ ne sont pas colinéaires.
+  \item Si $v_3=\lambda v_1$, la troisième coordonnée donne $4=0$ : impossible. Donc $v_1$ et $v_3$ ne sont pas colinéaires.
+\end{itemize}
+}
+
+\item \question{La famille $(v_1,v_2,v_3)$ est-elle libre ?}
+\indication{Chercher $(\alpha,\beta,\gamma)\in\R^3$ tel que $\alpha v_1+\beta v_2+\gamma v_3=0$ en résolvant le système linéaire associé. Que la question 1 ne suffise pas à conclure est justement le point de l'exercice.}
+\reponse{
+On résout $\alpha v_1+\beta v_2+\gamma v_3=0$ :
+\[
+\begin{cases}
+\alpha+4\beta+2\gamma=0\\
+\alpha+\beta-\gamma=0\\
+4\beta+4\gamma=0
+\end{cases}
+\iff
+\begin{cases}
+\gamma=-\beta\\
+\alpha=-2\beta\\
+-2\beta+4\beta-2\beta=0
+\end{cases}
+\]
+La dernière équation est toujours vérifiée : le système admet les solutions non nulles $(\alpha,\beta,\gamma)=\beta(-2,1,-1)$. Avec $\beta=1$,
+\[
+-2v_1+v_2-v_3=0,\qquad\text{soit}\qquad v_2=2v_1+v_3,
+\]
+ce que l'on vérifie : $2(1,1,0)+(2,-1,4)=(4,1,4)$. La famille $(v_1,v_2,v_3)$ est donc liée.
+
+À retenir : des vecteurs deux à deux non colinéaires ne forment pas nécessairement une famille libre dès qu'il y en a au moins trois. Ici, les trois vecteurs sont dans un même plan vectoriel.
+}
+\end{enumerate}
+}

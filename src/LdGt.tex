@@ -1,0 +1,117 @@
+% Source : feuille « MATH 7 Exercices 3 2026-2027 », exercice 19 (réf. Réduc63). Reprise de l'exercice Exo7 n° 2593 (delaunay).
+\uuid{LdGt}
+\titre{Trigonalisation d'un endomorphisme de $\R^4$}
+%\exo7id{2593}
+\auteur{delaunay}
+\datecreate{2026-12-03}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Réduction d'endomorphisme}
+\sousChapitre{Trigonalisation}
+\organisation{exo7}
+\difficulte{3}
+\theme{valeurs propres, vecteurs propres, trigonalisation, polynôme minimal}
+% Durée estimée : 50 min
+
+\contenu{
+
+\texte{
+Soit $f$ l'endomorphisme de $\R^4$ dont la matrice dans la base canonique est
+\[
+A=\begin{pmatrix} -8 & -3 & -3 & 1\\ 6 & 3 & 2 & -1\\ 26 & 7 & 10 & -2\\ 0 & 0 & 0 & 2 \end{pmatrix}.
+\]
+}
+
+\begin{enumerate}
+\item \question{Démontrer que $1$ et $2$ sont des valeurs propres de $f$.}
+\indication{Développer $\det(XI_4-A)$ selon la dernière ligne, puis calculer le déterminant d'ordre $3$ restant par la règle de Sarrus.}
+\reponse{
+En développant selon la dernière ligne, $C_A(X)=(X-2)\,\Delta(X)$ avec
+\[
+\Delta(X)=\begin{vmatrix} X+8 & 3 & 3\\ -6 & X-3 & -2\\ -26 & -7 & X-10 \end{vmatrix}.
+\]
+Par la règle de Sarrus,
+\[
+\Delta(X)=(X+8)(X-3)(X-10)+156+126-\bigl[-78(X-3)+14(X+8)-18(X-10)\bigr].
+\]
+Or $(X+8)(X-3)(X-10)=X^3-5X^2-74X+240$ et le crochet vaut $-82X+526$, donc
+\[
+\Delta(X)=X^3-5X^2+8X-4=(X-1)(X-2)^2
+\]
+($1$ est racine évidente). Ainsi $C_A(X)=(X-1)(X-2)^3$ : $1$ et $2$ sont les valeurs propres de $f$, de multiplicités respectives $1$ et $3$.
+}
+
+\item \question{Déterminer les vecteurs propres de $f$.}
+\indication{Résoudre $(A-I_4)X=0$ et $(A-2I_4)X=0$. Dans le second système, combiner $2L_1+L_3$ et comparer à $L_2$.}
+\reponse{
+\emph{Valeur propre $1$.} $A-I_4=\begin{pmatrix} -9 & -3 & -3 & 1\\ 6 & 2 & 2 & -1\\ 26 & 7 & 9 & -2\\ 0 & 0 & 0 & 1 \end{pmatrix}$. La dernière ligne donne $t=0$ ; les deux premières se réduisent à $3x+y+z=0$, soit $y=-3x-z$ ; la troisième devient $26x-21x-7z+9z=5x+2z=0$. Avec $x=-2$ : $z=5$, $y=1$. Donc
+\[
+E_1=\Vect(e),\qquad e=(-2,1,5,0).
+\]
+
+\emph{Valeur propre $2$.} $A-2I_4=\begin{pmatrix} -10 & -3 & -3 & 1\\ 6 & 1 & 2 & -1\\ 26 & 7 & 8 & -2\\ 0 & 0 & 0 & 0 \end{pmatrix}$. La combinaison $2L_1+L_3$ donne $6x+y+2z=0$ ; comparée à $L_2$ : $6x+y+2z-t=0$, elle impose $t=0$. Alors $y=-6x-2z$ et $L_1$ donne $-10x+18x+6z-3z=8x+3z=0$. Avec $z=8$ : $x=-3$, $y=2$. Donc
+\[
+E_2=\Vect(u_0),\qquad u_0=(-3,2,8,0).
+\]
+Les vecteurs propres de $f$ sont les vecteurs non nuls de $E_1$ (associés à $1$) et de $E_2$ (associés à $2$) ; ces deux sous-espaces sont des droites.
+}
+
+\item \question{Soit $\vec u$ un vecteur propre de $f$ associé à la valeur propre $2$. Trouver des vecteurs $\vec v$ et $\vec w$ tels que $f(\vec v)=2\vec v+\vec u$ et $f(\vec w)=2\vec w+\vec v$.}
+\indication{On peut prendre $\vec u=u_0$. Les conditions s'écrivent $(A-2I_4)v=u$ et $(A-2I_4)w=v$ : ce sont deux systèmes linéaires de second membre non nul, qu'on résout comme à la question précédente.}
+\reponse{
+Prenons $\vec u=u_0=(-3,2,8,0)$ (tout autre choix lui est proportionnel, et $\vec v$, $\vec w$ sont alors multipliés par le même facteur).
+
+\emph{Recherche de $\vec v$.} Le système $(A-2I_4)v=u$ donne, par $2L_1+L_3$ : $6x+y+2z=2$ ; avec $L_2$ ($6x+y+2z-t=2$) : $t=0$. Puis $y=2-6x-2z$ et $L_1$ donne $8x+3z=3$. Avec $z=1$ : $x=0$, $y=0$. On prend
+\[
+\vec v=(0,0,1,0),
+\]
+et l'on vérifie que $(A-2I_4)\vec v$ est la troisième colonne de $A-2I_4$, c'est-à-dire $(-3,2,8,0)=\vec u$.
+
+\emph{Recherche de $\vec w$.} Le système $(A-2I_4)w=v$ donne de même $6x+y+2z=1$ et $6x+y+2z-t=0$, d'où $t=1$ ; puis $y=1-6x-2z$ et $L_1$ donne $8x+3z=2$. Avec $z=-2$ : $x=1$, $y=-1$. On prend
+\[
+\vec w=(1,-1,-2,1),
+\]
+et l'on vérifie : $(A-2I_4)\vec w=C_1-C_2-2C_3+C_4=(-10+3+6+1,\ 6-1-4-1,\ 26-7-16-2,\ 0)=(0,0,1,0)=\vec v$.
+
+Les solutions ne sont pas uniques : on peut ajouter à $\vec v$ (resp. à $\vec w$) tout vecteur de $E_2$.
+}
+
+\item \question{Soit $\vec e$ un vecteur propre de $f$ associé à la valeur propre $1$. Démontrer que $(\vec e,\vec u,\vec v,\vec w)$ est une base de $\R^4$. Donner la matrice de $f$ dans cette base.}
+\indication{Calculer le déterminant de la famille (développer selon la dernière ligne). Pour la matrice, exprimer $f(\vec e)$, $f(\vec u)$, $f(\vec v)$, $f(\vec w)$ dans la nouvelle base.}
+\reponse{
+Prenons $\vec e=(-2,1,5,0)$. En développant selon la dernière ligne, puis selon la troisième colonne :
+\[
+\det(\vec e,\vec u,\vec v,\vec w)=\begin{vmatrix} -2 & -3 & 0 & 1\\ 1 & 2 & 0 & -1\\ 5 & 8 & 1 & -2\\ 0 & 0 & 0 & 1 \end{vmatrix}
+=\begin{vmatrix} -2 & -3 & 0\\ 1 & 2 & 0\\ 5 & 8 & 1 \end{vmatrix}
+=\begin{vmatrix} -2 & -3\\ 1 & 2 \end{vmatrix}=-1\neq0 .
+\]
+La famille est donc une base $\mathcal{B}'$ de $\R^4$. Comme $f(\vec e)=\vec e$, $f(\vec u)=2\vec u$, $f(\vec v)=\vec u+2\vec v$ et $f(\vec w)=\vec v+2\vec w$,
+\[
+T=\Mat_{\mathcal{B}'}(f)=\begin{pmatrix} 1 & 0 & 0 & 0\\ 0 & 2 & 1 & 0\\ 0 & 0 & 2 & 1\\ 0 & 0 & 0 & 2 \end{pmatrix}.
+\]
+En notant $P$ la matrice de passage de la base canonique à $\mathcal{B}'$ (colonnes $\vec e,\vec u,\vec v,\vec w$), on a $T=P^{-1}AP$ : $A$ est trigonalisée.
+}
+
+\item \question{La matrice $A$ est-elle diagonalisable ?}
+\indication{Comparer la dimension de $E_2$ et la multiplicité de la valeur propre $2$.}
+\reponse{
+Non : la valeur propre $2$ est de multiplicité $3$ dans $C_A$, alors que $\dim E_2=1<3$. On a $\dim E_1+\dim E_2=2<4$ : il n'existe pas de base de $\R^4$ formée de vecteurs propres de $f$.
+}
+
+\item \question{Quelles sont les expressions possibles de son polynôme caractéristique $C_A(X)$ et de son polynôme minimal $m_A(X)$ ?}
+\indication{$m_A$ divise $C_A$ et a les mêmes racines. Calculer $(f-\id)\circ(f-2\id)^2$ en $\vec w$.}
+\reponse{
+D'après la question 1, $C_A(X)=(X-1)(X-2)^3$ (c'est aussi le polynôme caractéristique de la matrice triangulaire $T$).
+
+Le polynôme minimal divise $C_A$ et admet $1$ et $2$ pour racines : c'est $(X-1)(X-2)^k$ avec $k\in\{1,2,3\}$. Or
+\[
+(f-2\id)(\vec w)=\vec v,\qquad (f-2\id)^2(\vec w)=(f-2\id)(\vec v)=\vec u,\qquad (f-\id)(\vec u)=2\vec u-\vec u=\vec u\neq0 ,
+\]
+donc $(f-\id)\circ(f-2\id)^2\neq0$, et a fortiori $(f-\id)\circ(f-2\id)\neq0$. Ainsi $k=3$ et
+\[
+m_A(X)=(X-1)(X-2)^3=C_A(X).
+\]
+On retrouve que $A$ n'est pas diagonalisable : $m_A$ n'est pas à racines simples.
+}
+\end{enumerate}
+}

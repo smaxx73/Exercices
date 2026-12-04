@@ -1,0 +1,58 @@
+% Source : feuille « MATH 7 Exercices 3 2026-2027 », exercice 18 (réf. Réduc81).
+\uuid{I34z}
+\titre{Polynôme caractéristique déduit d'un polynôme annulateur et de la trace}
+\auteur{}
+\datecreate{2026-12-03}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Réduction d'endomorphisme}
+\sousChapitre{Polynôme annulateur}
+\organisation{AMSCC}
+\difficulte{2}
+\theme{polynôme annulateur, valeurs propres, trace, diagonalisabilité}
+% Durée estimée : 20 min
+
+\contenu{
+
+\texte{
+Soit $A$ une matrice \emph{inversible} de $\mathcal{M}_6(\R)$ telle que
+\[
+A^3-3A^2+2A=0 .
+\]
+}
+
+\begin{enumerate}
+\item \question{Démontrer que $0$ n'est pas valeur propre de $A$.}
+\indication{Que signifie « $0$ est valeur propre » pour le noyau de $A$ ?}
+\reponse{
+$0$ est valeur propre de $A$ si et seulement s'il existe $x\neq0$ tel que $Ax=0$, c'est-à-dire si et seulement si $\Ker A\neq\{0\}$, ce qui équivaut à $A$ non inversible. Comme $A$ est inversible, $0$ n'est pas valeur propre de $A$.
+}
+
+\item \question{Justifier que $A^2-3A+2I_6=0$.}
+\indication{Factoriser par $A$ et multiplier par $A^{-1}$.}
+\reponse{
+On a $A^3-3A^2+2A=A\bigl(A^2-3A+2I_6\bigr)=0$. En multipliant à gauche par $A^{-1}$, on obtient $A^2-3A+2I_6=0$.
+}
+
+\item \question{Démontrer que $A$ est diagonalisable et admet au maximum $2$ valeurs propres distinctes.}
+\indication{Factoriser le polynôme $X^2-3X+2$ ; toute valeur propre de $A$ est racine d'un polynôme annulateur.}
+\reponse{
+Le polynôme $P(X)=X^2-3X+2=(X-1)(X-2)$ annule $A$. Il est scindé à racines simples, donc $A$ est diagonalisable.
+
+Si $\lambda$ est valeur propre de $A$ et $x\neq0$ un vecteur propre associé, alors $0=P(A)x=P(\lambda)x$, donc $P(\lambda)=0$. Ainsi $\Sp(A)\subset\{1,2\}$ : $A$ admet au plus deux valeurs propres distinctes.
+}
+
+\item \question{En sachant que $\Tr(A)=8$, déterminer le polynôme caractéristique de $A$.}
+\indication{Noter $p$ et $q$ les multiplicités de $1$ et de $2$ ; écrire deux équations, l'une donnée par la taille de la matrice, l'autre par la trace.}
+\reponse{
+$A$ est diagonalisable, semblable à une matrice diagonale $D$ dont les coefficients diagonaux valent $1$ ($p$ fois) ou $2$ ($q$ fois), avec $p,q\in\N$. On a
+\[
+p+q=6 \qquad\text{et}\qquad \Tr A=\Tr D=p+2q=8 ,
+\]
+d'où $q=2$ et $p=4$. Donc
+\[
+C_A(X)=(X-1)^4(X-2)^2 .
+\]
+}
+\end{enumerate}
+}

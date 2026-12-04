@@ -1,0 +1,52 @@
+% Source : feuille « MATH 7 Exercices 3 2026-2027 », exercice 15 (réf. Réduc90).
+\uuid{Q4di}
+\titre{Possible ou impossible ?}
+\auteur{}
+\datecreate{2026-12-03}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Réduction d'endomorphisme}
+\sousChapitre{Polynôme annulateur}
+\organisation{AMSCC}
+\difficulte{2}
+\theme{multiplicité, dimension des sous-espaces propres, polynôme minimal, polynôme annulateur}
+% Durée estimée : 25 min
+
+\contenu{
+
+\texte{
+Pour chacune des affirmations suivantes, préciser, en le justifiant, si elle est \textsc{possible} ou \textsc{impossible}.
+
+\emph{Notations.} $I_n$ désigne la matrice identité de $\mathcal{M}_n(\R)$, $C_A(X)$ le polynôme caractéristique d'une matrice $A$, $m_A(X)$ son polynôme minimal, $\Sp(A)$ son spectre et $E_\lambda$ le sous-espace propre associé à la valeur propre $\lambda$.
+}
+
+\begin{enumerate}
+\item \question{$A\in\mathcal{M}_4(\R)$, $\Sp(A)=\{1,3,5,7\}$ et $\dim(E_1)=2$.}
+\indication{Chaque sous-espace propre est de dimension au moins $1$ ; majorer $\dim E_1$ par la multiplicité de $1$.}
+\reponse{
+\textbf{Impossible.} $A$ a quatre valeurs propres distinctes et $C_A$ est de degré $4$ : chacune est racine simple de $C_A$, donc de multiplicité $1$. Or la dimension d'un sous-espace propre est inférieure ou égale à la multiplicité de la valeur propre : $\dim E_1\leq1$. (Autre argument : les sous-espaces propres sont en somme directe, donc $\dim E_1+\dim E_3+\dim E_5+\dim E_7\leq4$, ce qui est incompatible avec $2+1+1+1=5$.)
+}
+
+\item \question{$A\in\mathcal{M}_4(\R)$, $C_A(X)=X^2(X-1)(X+3)$ et $\dim\bigl(\Ker(A)\bigr)=3$.}
+\indication{$\Ker A$ est le sous-espace propre associé à $0$.}
+\reponse{
+\textbf{Impossible.} $\Ker A=E_0$ et $0$ est racine double de $C_A$ : on doit avoir $1\leq\dim E_0\leq2$, ce qui exclut $\dim\Ker A=3$. (Autrement : on aurait $\dim E_0+\dim E_1+\dim E_{-3}\geq3+1+1=5>4$.)
+}
+
+\item \question{$A\in\mathcal{M}_4(\R)$, $m_A(X)=X(X-1)(X+3)$ et $\dim(E_1)=2$.}
+\indication{Que dit la forme de $m_A$ sur la diagonalisabilité ? Chercher un exemple diagonal.}
+\reponse{
+\textbf{Possible.} Par exemple
+\[
+A=\begin{pmatrix} 0 & 0 & 0 & 0\\ 0 & 1 & 0 & 0\\ 0 & 0 & 1 & 0\\ 0 & 0 & 0 & -3 \end{pmatrix}.
+\]
+Le polynôme $X(X-1)(X+3)$ annule $A$ (il s'annule sur chaque coefficient diagonal), et aucun diviseur strict ne l'annule puisque $0$, $1$ et $-3$ sont valeurs propres : $m_A(X)=X(X-1)(X+3)$. Enfin $E_1=\Vect(e_2,e_3)$ est de dimension $2$.
+}
+
+\item \question{$A\in\mathcal{M}_4(\R)$, $0\in\Sp(A)$ et $A^4+2A^3-3A^2+I_4=0$.}
+\indication{Toute valeur propre de $A$ est racine de tout polynôme annulateur de $A$.}
+\reponse{
+\textbf{Impossible.} Le polynôme $Q(X)=X^4+2X^3-3X^2+1$ annule $A$. Si $\lambda$ est valeur propre de $A$ et $x\neq0$ un vecteur propre associé, alors $0=Q(A)x=Q(\lambda)x$, donc $Q(\lambda)=0$. Or $Q(0)=1\neq0$ : $0$ ne peut pas être valeur propre de $A$. (Directement : $A\bigl(-A^3-2A^2+3A\bigr)=I_4$, donc $A$ est inversible.)
+}
+\end{enumerate}
+}

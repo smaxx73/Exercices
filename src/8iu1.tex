@@ -1,0 +1,80 @@
+% Source : feuille « MATH 7 Exercices 3 2026-2027 », exercice 9 (réf. Réduc28).
+\uuid{8iu1}
+\titre{Polynôme minimal, inverse et puissances d'une matrice}
+\auteur{}
+\datecreate{2026-12-03}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Réduction d'endomorphisme}
+\sousChapitre{Polynôme annulateur}
+\organisation{AMSCC}
+\difficulte{2}
+\theme{polynôme caractéristique, polynôme minimal, division euclidienne, puissances}
+% Durée estimée : 30 min
+
+\contenu{
+
+\texte{
+Soit
+\[
+A=\begin{pmatrix} 1 & 0 & 0\\[2pt] -\dfrac12 & \dfrac32 & -\dfrac12\\[8pt] \dfrac12 & -\dfrac12 & \dfrac32 \end{pmatrix}.
+\]
+}
+
+\begin{enumerate}
+\item \question{Déterminer le polynôme caractéristique de $A$.}
+\indication{Développer $\det(XI_3-A)$ selon la première ligne.}
+\reponse{
+En développant selon la première ligne :
+\[
+C_A(X)=\begin{vmatrix} X-1 & 0 & 0\\ \frac12 & X-\frac32 & \frac12\\ -\frac12 & \frac12 & X-\frac32 \end{vmatrix}
+=(X-1)\Bigl[\Bigl(X-\tfrac32\Bigr)^2-\tfrac14\Bigr]
+=(X-1)\Bigl(X-\tfrac32-\tfrac12\Bigr)\Bigl(X-\tfrac32+\tfrac12\Bigr),
+\]
+soit
+\[
+C_A(X)=(X-1)^2(X-2).
+\]
+}
+
+\item \question{Déterminer le polynôme minimal $m_A(X)$ de $A$.}
+\indication{$m_A$ divise $C_A$ et admet les mêmes racines. Tester le plus petit candidat possible.}
+\reponse{
+Le polynôme minimal divise $C_A$ et a pour racines toutes les valeurs propres $1$ et $2$ : $m_A(X)$ vaut $(X-1)(X-2)$ ou $(X-1)^2(X-2)$. On calcule
+\[
+A-I_3=\frac12\begin{pmatrix} 0 & 0 & 0\\ -1 & 1 & -1\\ 1 & -1 & 1 \end{pmatrix},
+\qquad
+A-2I_3=\frac12\begin{pmatrix} -2 & 0 & 0\\ -1 & -1 & -1\\ 1 & -1 & -1 \end{pmatrix},
+\]
+et
+\[
+(A-I_3)(A-2I_3)=\frac14\begin{pmatrix} 0 & 0 & 0\\ 2-1-1 & -1+1 & -1+1\\ -2+1+1 & 1-1 & 1-1 \end{pmatrix}=0 .
+\]
+Donc $m_A(X)=(X-1)(X-2)=X^2-3X+2$. Comme $m_A$ est scindé à racines simples, $A$ est diagonalisable.
+}
+
+\item \question{En déduire $A^{-1}$.}
+\indication{Écrire $m_A(A)=0$ sous la forme $A\cdot B=I_3$.}
+\reponse{
+De $A^2-3A+2I_3=0$ on tire $A(3I_3-A)=2I_3$, donc $A$ est inversible et
+\[
+A^{-1}=\frac12\bigl(3I_3-A\bigr)=\begin{pmatrix} 1 & 0 & 0\\[2pt] \dfrac14 & \dfrac34 & \dfrac14\\[8pt] -\dfrac14 & \dfrac14 & \dfrac34 \end{pmatrix}.
+\]
+}
+
+\item \question{En déduire $A^n$ pour tout $n\in\N$.}
+\indication{Écrire la division euclidienne de $X^n$ par $m_A(X)$ : le reste est de la forme $a_nX+b_n$ ; évaluer en $1$ et en $2$.}
+\reponse{
+Soit $n\in\N$. La division euclidienne de $X^n$ par $m_A(X)=(X-1)(X-2)$ s'écrit
+\[
+X^n=Q_n(X)(X-1)(X-2)+a_nX+b_n .
+\]
+En évaluant en $X=1$ et $X=2$ : $a_n+b_n=1$ et $2a_n+b_n=2^n$, d'où $a_n=2^n-1$ et $b_n=2-2^n$. Comme $m_A(A)=0$,
+\[
+A^n=(2^n-1)A+(2-2^n)I_3
+=\begin{pmatrix} 1 & 0 & 0\\[2pt] \dfrac{1-2^n}{2} & \dfrac{1+2^n}{2} & \dfrac{1-2^n}{2}\\[8pt] \dfrac{2^n-1}{2} & \dfrac{1-2^n}{2} & \dfrac{1+2^n}{2} \end{pmatrix}.
+\]
+On contrôle : $n=0$ donne $I_3$, $n=1$ donne $A$. La formule reste vraie pour $n=-1$ : $(2^{-1}-1)A+(2-2^{-1})I_3=\frac12(3I_3-A)=A^{-1}$.
+}
+\end{enumerate}
+}

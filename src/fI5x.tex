@@ -1,0 +1,81 @@
+% Source : feuille « MATH 7 Exercices 1 2026-2027 », exercice 3 (réf. EspVect01).
+\uuid{fI5x}
+\titre{Trois sous-espaces de $\R^3$ et leurs sommes}
+\auteur{}
+\datecreate{2026-12-03}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace vectoriel}
+\sousChapitre{Somme directe}
+\organisation{AMSCC}
+\difficulte{2}
+\theme{sous-espace vectoriel, sous-espace engendré, somme, somme directe}
+% Durée estimée : 30 min
+
+\contenu{
+
+\texte{
+On considère les sous-ensembles suivants de $\R^3$ :
+\[
+U=\bigl\{(x,y,z)\in\R^3 \;\big|\; x+y+z=0\bigr\},\qquad
+V=\bigl\{(x,y,x) \;\big|\; x,y\in\R\bigr\},\qquad
+W=\bigl\{(0,0,x) \;\big|\; x\in\R\bigr\}.
+\]
+}
+
+\begin{enumerate}
+\item \question{Décrire en une phrase ce qui caractérise l'appartenance à chacun de ces sous-ensembles.}
+\indication{Pour chaque ensemble, exprimer la condition portant sur les coordonnées $(x,y,z)$ d'un vecteur de $\R^3$.}
+\reponse{
+\begin{itemize}
+  \item Un vecteur de $\R^3$ appartient à $U$ si et seulement si la somme de ses trois coordonnées est nulle.
+  \item Il appartient à $V$ si et seulement si sa première et sa troisième coordonnée sont égales : $(x,y,z)\in V\iff x=z$.
+  \item Il appartient à $W$ si et seulement si ses deux premières coordonnées sont nulles : $(x,y,z)\in W\iff x=y=0$.
+\end{itemize}
+}
+
+\item \question{Montrer que $U$, $V$ et $W$ sont des sous-espaces vectoriels de $\R^3$.}
+\indication{Vérifier que le vecteur nul appartient à chaque ensemble et que chaque ensemble est stable par combinaison linéaire $\lambda u+v$.}
+\reponse{
+Les trois ensembles contiennent $(0,0,0)$ : $0+0+0=0$, sa première et sa troisième coordonnée sont égales, ses deux premières sont nulles.
+
+Soient $\lambda\in\R$ et $u=(x,y,z)$, $u'=(x',y',z')$ deux vecteurs ; on note $\lambda u+u'=(\lambda x+x',\lambda y+y',\lambda z+z')$.
+\begin{itemize}
+  \item Si $u,u'\in U$ : $(\lambda x+x')+(\lambda y+y')+(\lambda z+z')=\lambda(x+y+z)+(x'+y'+z')=0$, donc $\lambda u+u'\in U$.
+  \item Si $u,u'\in V$ : $x=z$ et $x'=z'$, donc $\lambda x+x'=\lambda z+z'$ et $\lambda u+u'\in V$.
+  \item Si $u,u'\in W$ : $x=y=x'=y'=0$, donc $\lambda x+x'=\lambda y+y'=0$ et $\lambda u+u'\in W$.
+\end{itemize}
+Ainsi $U$, $V$ et $W$ sont des sous-espaces vectoriels de $\R^3$.
+}
+
+\item \question{Écrire $U$, $V$ et $W$ sous la forme $\Vect(A)$, où $A$ est une famille d'au plus deux vecteurs à préciser.}
+\indication{Résoudre l'équation (ou paramétrer l'ensemble) puis écrire le vecteur général comme combinaison linéaire de vecteurs fixes, les coefficients étant les paramètres libres.}
+\reponse{
+\begin{itemize}
+  \item $(x,y,z)\in U\iff x=-y-z$, donc $U=\{(-y-z,y,z)\mid y,z\in\R\}=\{y(-1,1,0)+z(-1,0,1)\mid y,z\in\R\}$ et
+  \[U=\Vect\bigl((-1,1,0),(-1,0,1)\bigr).\]
+  \item $(x,y,x)=x(1,0,1)+y(0,1,0)$, donc $V=\Vect\bigl((1,0,1),(0,1,0)\bigr)$.
+  \item $(0,0,x)=x(0,0,1)$, donc $W=\Vect\bigl((0,0,1)\bigr)$.
+\end{itemize}
+Ces écritures redonnent d'ailleurs le résultat de la question 2, puisqu'un sous-ensemble engendré est toujours un sous-espace vectoriel.
+}
+
+\item \question{Montrer que $\R^3=U+V=U+W=V+W$. Quand la somme est-elle directe ?}
+\indication{Pour chaque somme, décomposer explicitement un vecteur quelconque $(x,y,z)$ de $\R^3$ en un vecteur du premier sous-espace et un vecteur du second. Pour savoir si la somme est directe, déterminer l'intersection des deux sous-espaces.}
+\reponse{
+Soit $(x,y,z)\in\R^3$.
+\begin{itemize}
+  \item \emph{$U+V$.} On a $(x,y,z)=(x,\,-x-z,\,z)+(0,\,x+y+z,\,0)$, où le premier vecteur est dans $U$ (somme des coordonnées nulle) et le second dans $V$ (première et troisième coordonnées égales, à $0$). Donc $\R^3=U+V$.
+  \item \emph{$U+W$.} On a $(x,y,z)=(x,\,y,\,-x-y)+(0,\,0,\,x+y+z)$, avec le premier vecteur dans $U$ et le second dans $W$. Donc $\R^3=U+W$.
+  \item \emph{$V+W$.} On a $(x,y,z)=(x,\,y,\,x)+(0,\,0,\,z-x)$, avec le premier vecteur dans $V$ et le second dans $W$. Donc $\R^3=V+W$.
+\end{itemize}
+Une somme de deux sous-espaces est directe si et seulement si leur intersection est réduite au vecteur nul.
+\begin{itemize}
+  \item $U\cap V$ : $(x,y,x)\in U\iff 2x+y=0$, donc $U\cap V=\{(x,-2x,x)\mid x\in\R\}=\Vect\bigl((1,-2,1)\bigr)\neq\{0\}$. La somme $U+V$ n'est pas directe ; par exemple $(1,-2,1)=(1,-2,1)+(0,0,0)=(0,0,0)+(1,-2,1)$ admet deux décompositions.
+  \item $U\cap W$ : $(0,0,x)\in U\iff x=0$, donc $U\cap W=\{0\}$ et $\R^3=U\oplus W$.
+  \item $V\cap W$ : $(0,0,x)\in V\iff x=0$, donc $V\cap W=\{0\}$ et $\R^3=V\oplus W$.
+\end{itemize}
+Conclusion : les sommes $U+W$ et $V+W$ sont directes, la somme $U+V$ ne l'est pas.
+}
+\end{enumerate}
+}

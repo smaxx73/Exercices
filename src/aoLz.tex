@@ -1,0 +1,81 @@
+% Source : feuille « MATH 7 Exercices 2 2026-2027 », exercice 10 (réf. Det75).
+\uuid{aoLz}
+\titre{Rang d'une matrice dépendant d'un paramètre}
+\auteur{}
+\datecreate{2026-12-03}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Matrice d'une application linéaire}
+\organisation{AMSCC}
+\difficulte{2}
+\theme{rang d'une matrice, paramètre, noyau, image, théorème du rang, somme directe}
+% Durée estimée : 30 min
+
+\contenu{
+
+\texte{
+Pour $\ell\in\R$, soit
+\[
+A=\begin{pmatrix}1&0&0&1\\\ell&\ell&0&4\\0&0&\ell&3\\0&0&0&2\end{pmatrix}
+\]
+la matrice d'une application linéaire $f:E\to F$ par rapport à des bases $\mathcal{E}=(\varepsilon_1,\varepsilon_2,\varepsilon_3,\varepsilon_4)$ de $E$ et $\mathcal{F}=(\varphi_1,\varphi_2,\varphi_3,\varphi_4)$ de $F$.
+}
+
+\begin{enumerate}
+\item \question{Calculer $\rg(A)$ en fonction de $\ell$.}
+\indication{Calculer le déterminant de $A$, par exemple en développant suivant la dernière ligne puis la dernière colonne. Traiter à part le cas où il s'annule.}
+\reponse{
+En développant suivant la quatrième ligne, puis le déterminant $3\times3$ obtenu suivant sa troisième colonne :
+\[
+\det A=2\begin{vmatrix}1&0&0\\\ell&\ell&0\\0&0&\ell\end{vmatrix}=2\,\ell\begin{vmatrix}1&0\\\ell&\ell\end{vmatrix}=2\ell^2 .
+\]
+\begin{itemize}
+  \item Si $\ell\neq0$, $\det A\neq0$ : $A$ est inversible et $\rg(A)=4$.
+  \item Si $\ell=0$,
+  \[
+  A=\begin{pmatrix}1&0&0&1\\0&0&0&4\\0&0&0&3\\0&0&0&2\end{pmatrix}.
+  \]
+  Les deuxième et troisième colonnes sont nulles, et les colonnes $C_1=(1,0,0,0)$ et $C_4=(1,4,3,2)$ ne sont pas colinéaires : $\rg(A)=2$.
+\end{itemize}
+}
+
+\item \question{Calculer les dimensions de $\Ker f$ et de $\Im f$ en fonction de $\ell$.}
+\indication{$\dim\Im f=\rg(A)$ ; le nombre de colonnes de $A$ donne $\dim E$.}
+\reponse{
+La matrice a $4$ colonnes et $4$ lignes, donc $\dim E=\dim F=4$. On a $\dim\Im f=\rg f=\rg(A)$ et, par le théorème du rang, $\dim\Ker f=\dim E-\rg(A)=4-\rg(A)$. Ainsi :
+\begin{itemize}
+  \item si $\ell\neq0$ : $\dim\Im f=4$ et $\dim\Ker f=0$ ; $f$ est un isomorphisme ;
+  \item si $\ell=0$ : $\dim\Im f=2$ et $\dim\Ker f=2$.
+\end{itemize}
+}
+
+\item \question{Pour $\ell=0$, expliciter une base de $\Ker f$ et une base de $\Im f$. Dans le cas où $E=F=\R^4$ et où $\mathcal{E}=\mathcal{F}$, peut-on conclure que $\R^4=\Ker f\oplus\Im f$ ?}
+\indication{Lire le noyau sur les colonnes nulles de $A$, et l'image sur les colonnes non nulles. Pour la somme directe, examiner si la réunion des deux bases est une base de $\R^4$.}
+\reponse{
+\emph{Noyau.} Un vecteur $u=x\varepsilon_1+y\varepsilon_2+z\varepsilon_3+t\varepsilon_4$ appartient à $\Ker f$ si et seulement si
+\[
+\begin{cases}x+t=0\\4t=0\\3t=0\\2t=0\end{cases}
+\iff x=t=0 .
+\]
+Les inconnues $y$ et $z$ sont libres : $\Ker f=\Vect(\varepsilon_2,\varepsilon_3)$, de base $(\varepsilon_2,\varepsilon_3)$. On le lit aussi sur $A$ : ses deuxième et troisième colonnes sont nulles, donc $f(\varepsilon_2)=f(\varepsilon_3)=0$.
+
+\emph{Image.} $\Im f$ est engendrée par $f(\varepsilon_1)=\varphi_1$ et $f(\varepsilon_4)=\varphi_1+4\varphi_2+3\varphi_3+2\varphi_4$, les deux autres images étant nulles. Ces deux vecteurs ne sont pas colinéaires, donc
+\[
+\bigl(\varphi_1,\;\varphi_1+4\varphi_2+3\varphi_3+2\varphi_4\bigr)
+\]
+est une base de $\Im f$.
+
+\emph{Somme directe.} Lorsque $E=F=\R^4$ et $\mathcal{E}=\mathcal{F}$, notons $\varepsilon_i$ les vecteurs de cette base. La réunion des deux bases est $(\varepsilon_2,\varepsilon_3,\varepsilon_1,\varepsilon_1+4\varepsilon_2+3\varepsilon_3+2\varepsilon_4)$ ; sa matrice dans la base $\mathcal{E}$ a pour déterminant
+\[
+\begin{vmatrix}0&0&1&1\\1&0&0&4\\0&1&0&3\\0&0&0&2\end{vmatrix}
+=2\begin{vmatrix}0&0&1\\1&0&0\\0&1&0\end{vmatrix}=2\neq0 .
+\]
+Cette famille est donc une base de $\R^4$, et l'on peut conclure :
+\[
+\R^4=\Ker f\oplus\Im f .
+\]
+\emph{Attention :} ce n'est pas une conséquence du seul théorème du rang, qui donne $\dim\Ker f+\dim\Im f=4$ mais ne garantit pas que $\Ker f\cap\Im f=\{0\}$. Ici, un vecteur de $\Im f$ s'écrit $a\varepsilon_1+b(\varepsilon_1+4\varepsilon_2+3\varepsilon_3+2\varepsilon_4)$ ; s'il est dans $\Ker f$, ses coordonnées sur $\varepsilon_1$ et $\varepsilon_4$ sont nulles, soit $a+b=0$ et $2b=0$, d'où $a=b=0$.
+}
+\end{enumerate}
+}

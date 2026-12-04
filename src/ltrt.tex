@@ -1,0 +1,59 @@
+% Source : feuille « MATH 7 Exercices 1 2026-2027 », exercice 2 (réf. EspVect06&21).
+\uuid{ltrt}
+\titre{Appartenance à un ensemble et sous-espaces vectoriels}
+\auteur{}
+\datecreate{2026-12-03}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace vectoriel}
+\sousChapitre{Définition, sous-espace}
+\organisation{AMSCC}
+\difficulte{1}
+\theme{sous-espace vectoriel, appartenance, polynômes}
+% Durée estimée : 15 min
+
+\contenu{
+
+\texte{
+On considère les ensembles
+\[
+F_1=\bigl\{(2x+3y,\;4x+6y)\in\R^2 \;\big|\; x\in\R,\ y\in\R\bigr\}
+\qquad\text{et}\qquad
+F_2=\bigl\{P\in\R[X] \;\big|\; P(1)=0\bigr\},
+\]
+où $\R[X]$ désigne l'espace des polynômes à coefficients réels.
+}
+
+\begin{enumerate}
+\item \question{Déterminer si l'on a : $(2,4)\in F_1$, $(-3,-6)\in F_1$, $(1,-2)\in F_1$, $X^2-1\in F_2$, $3\in F_2$.}
+\indication{Remarquer que la seconde coordonnée d'un élément de $F_1$ s'exprime simplement en fonction de la première. Pour $F_2$, il suffit d'évaluer le polynôme en $1$.}
+\reponse{
+Pour tous $x,y\in\R$, on a $4x+6y=2(2x+3y)$ : en posant $t=2x+3y$, tout élément de $F_1$ s'écrit $(t,2t)$. Réciproquement, tout couple $(t,2t)$ est obtenu avec $x=t/2$ et $y=0$. Ainsi
+\[
+F_1=\bigl\{(t,2t)\;\big|\;t\in\R\bigr\}.
+\]
+\begin{itemize}
+  \item $(2,4)=(2,2\times2)\in F_1$ (obtenu par exemple avec $x=1$, $y=0$) ;
+  \item $(-3,-6)=(-3,2\times(-3))\in F_1$ (obtenu avec $x=0$, $y=-1$) ;
+  \item $(1,-2)\notin F_1$ car $-2\neq 2\times 1$.
+\end{itemize}
+Pour $F_2$ : le polynôme $X^2-1$ vérifie $1^2-1=0$, donc $X^2-1\in F_2$ ; le polynôme constant $3$ vaut $3\neq0$ en $1$, donc $3\notin F_2$.
+}
+
+\item \question{Déterminer si ces ensembles sont des sous-espaces vectoriels (de $\R^2$ et de $\R[X]$ respectivement).}
+\indication{Utiliser la caractérisation : une partie $F$ d'un espace vectoriel est un sous-espace vectoriel si elle contient le vecteur nul et si $\lambda u+v\in F$ pour tous $u,v\in F$ et tout $\lambda\in\R$.}
+\reponse{
+\emph{$F_1$.} D'après la question précédente, $F_1=\{t(1,2)\mid t\in\R\}=\Vect\bigl((1,2)\bigr)$. Directement : $(0,0)=(0,2\times0)\in F_1$ et, pour $(t,2t),(s,2s)\in F_1$ et $\lambda\in\R$,
+\[
+\lambda(t,2t)+(s,2s)=(\lambda t+s,\;2(\lambda t+s))\in F_1.
+\]
+Donc $F_1$ est un sous-espace vectoriel de $\R^2$ : c'est la droite vectorielle engendrée par $(1,2)$.
+
+\emph{$F_2$.} Le polynôme nul s'annule en $1$, donc $0\in F_2$. Si $P,Q\in F_2$ et $\lambda\in\R$, alors
+\[
+(\lambda P+Q)(1)=\lambda P(1)+Q(1)=\lambda\cdot0+0=0,
+\]
+donc $\lambda P+Q\in F_2$. Ainsi $F_2$ est un sous-espace vectoriel de $\R[X]$.
+}
+\end{enumerate}
+}

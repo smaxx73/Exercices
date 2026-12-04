@@ -1,0 +1,45 @@
+% Source : feuille « MATH 7 Exercices 1 2026-2027 », exercice 9 (réf. Mat18).
+\uuid{DcCa}
+\titre{Un sous-espace de matrices d'ordre $3$}
+\auteur{}
+\datecreate{2026-12-03}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace vectoriel}
+\sousChapitre{Dimension}
+\organisation{AMSCC}
+\difficulte{2}
+\theme{espace de matrices, sous-espace engendré, base, dimension}
+% Durée estimée : 20 min
+
+\contenu{
+
+\question{Soit $\mathcal{M}_3(\R)$ l'espace vectoriel des matrices réelles d'ordre $3$. On considère l'ensemble
+\[
+A=\left\{\begin{pmatrix}
+a+b & a-b+c & a-c\\
+a-b+c & a & a+b+c\\
+a+c & a+b-c & a-b
+\end{pmatrix}\;\middle|\; a,b,c\in\R\right\}.
+\]
+Montrer que $A$ est un sous-espace vectoriel de $\mathcal{M}_3(\R)$. Donner sa dimension et une base.}
+
+\indication{Décomposer la matrice générale de $A$ sous la forme $aM_1+bM_2+cM_3$, avec trois matrices $M_1,M_2,M_3$ fixes. Cela montre que $A=\Vect(M_1,M_2,M_3)$ ; il reste à étudier la liberté de cette famille.}
+
+\reponse{
+\emph{Écriture comme sous-espace engendré.} En séparant les termes en $a$, en $b$ et en $c$, la matrice générale de $A$ s'écrit $aM_1+bM_2+cM_3$ avec
+\[
+M_1=\begin{pmatrix}1&1&1\\1&1&1\\1&1&1\end{pmatrix},\qquad
+M_2=\begin{pmatrix}1&-1&0\\-1&0&1\\0&1&-1\end{pmatrix},\qquad
+M_3=\begin{pmatrix}0&1&-1\\1&0&1\\1&-1&0\end{pmatrix}.
+\]
+Ainsi $A=\{aM_1+bM_2+cM_3\mid a,b,c\in\R\}=\Vect(M_1,M_2,M_3)$. Un sous-espace engendré étant toujours un sous-espace vectoriel, $A$ est un sous-espace vectoriel de $\mathcal{M}_3(\R)$.
+
+\emph{Liberté.} Supposons $aM_1+bM_2+cM_3=0$, c'est-à-dire que tous les coefficients de la matrice générale sont nuls. Le coefficient central donne $a=0$ ; le coefficient $(1,1)$ donne alors $b=0$, et le coefficient $(1,3)$ donne $c=0$. La famille $(M_1,M_2,M_3)$ est libre.
+
+\emph{Conclusion.} $(M_1,M_2,M_3)$ est une famille libre et génératrice de $A$ : c'est une base de $A$, et
+\[
+\dim A=3.
+\]
+}
+}

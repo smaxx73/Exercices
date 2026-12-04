@@ -1,0 +1,52 @@
+% Source : feuille « MATH 7 Exercices 2 2026-2027 », exercice 2 (réf. Applin47).
+\uuid{6k9F}
+\titre{Application linéaire de noyau et d'image prescrits}
+\auteur{}
+\datecreate{2026-12-03}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Autre}
+\organisation{AMSCC}
+\difficulte{2}
+\theme{construction d'une application linéaire, image d'une base, noyau, image, théorème du rang}
+% Durée estimée : 25 min
+
+\contenu{
+
+\question{
+On considère le sous-espace vectoriel de $\R^4$
+\[
+V=\bigl\{(x,y,z,t)\in\R^4 \;\big|\; x-2y+z=0,\; y-2t=0\bigr\}.
+\]
+Déterminer une application linéaire $f:\R^3\to\R^4$ pour laquelle
+\[
+\Im f=V\qquad\text{et}\qquad\Ker f=\bigl\{(x,y,z)\in\R^3 \;\big|\; x=y=z\bigr\}.
+\]
+}
+\indication{Déterminer une base $(w_1,w_2)$ de $V$ et compléter le vecteur $(1,1,1)$ en une base de $\R^3$. Une application linéaire est entièrement déterminée par les images des vecteurs d'une base : envoyer $(1,1,1)$ sur $0$ et les deux autres vecteurs sur $w_1$ et $w_2$. Vérifier enfin le résultat avec le théorème du rang.}
+\reponse{
+\emph{Analyse des données.} Le noyau imposé est $D=\Vect\bigl((1,1,1)\bigr)$, de dimension $1$. Pour $V$ : $y=2t$ et $x=2y-z=4t-z$, donc
+\[
+(x,y,z,t)=t\,(4,2,0,1)+z\,(-1,0,1,0),
+\]
+et $V=\Vect(w_1,w_2)$ avec $w_1=(-1,0,1,0)$, $w_2=(4,2,0,1)$, non colinéaires : $\dim V=2$. Le théorème du rang impose $\dim\Ker f+\rg f=3$, ce qui est compatible avec $1+2=3$.
+
+\emph{Construction.} La famille $\bigl(e_1,e_2,(1,1,1)\bigr)$ est une base de $\R^3$ : son déterminant $\begin{vmatrix}1&0&1\\0&1&1\\0&0&1\end{vmatrix}$ vaut $1$. On définit $f$ comme l'unique application linéaire telle que
+\[
+f(e_1)=w_1,\qquad f(e_2)=w_2,\qquad f(1,1,1)=0 .
+\]
+Comme $e_3=(1,1,1)-e_1-e_2$, on a $f(e_3)=-w_1-w_2=(-3,-2,-1,-1)$, d'où
+\[
+f(x,y,z)=x\,w_1+y\,w_2+z\,(-w_1-w_2)=\bigl(-x+4y-3z,\;2y-2z,\;x-z,\;y-z\bigr),
+\]
+de matrice dans les bases canoniques
+\[
+\begin{pmatrix}-1&4&-3\\0&2&-2\\1&0&-1\\0&1&-1\end{pmatrix}.
+\]
+
+\emph{Vérification.} $\Im f=\Vect\bigl(f(e_1),f(e_2),f(1,1,1)\bigr)=\Vect(w_1,w_2)=V$. Par le théorème du rang, $\dim\Ker f=3-2=1$ ; or $(1,1,1)\in\Ker f$ (on vérifie : $-1+4-3=0$, $2-2=0$, $1-1=0$, $1-1=0$), donc $\Ker f=\Vect\bigl((1,1,1)\bigr)=D$.
+
+\emph{Remarque.} La réponse n'est pas unique : on peut choisir d'autres bases de $V$, un autre supplémentaire de $D$, ou composer à droite par un automorphisme de $\R^3$ qui préserve $D$.
+}
+}

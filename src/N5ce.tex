@@ -1,0 +1,86 @@
+% Source : feuille « MATH 7 Exercices 2 2026-2027 », exercice 6 (réf. Applin45).
+\uuid{N5ce}
+\titre{Une projection de $\R^3$}
+\auteur{}
+\datecreate{2026-12-03}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Autre}
+\organisation{AMSCC}
+\difficulte{2}
+\theme{noyau, image, somme directe, projection}
+% Durée estimée : 35 min
+
+\contenu{
+
+\texte{
+Soit $(e_1,e_2,e_3)$ la base canonique de $E=\R^3$ et, pour $u=(x,y,z)\in E$, soit $p$ l'endomorphisme de $\R^3$ défini par
+\[
+p(u)=x\,e_1+(x+2y-2z)\,e_2+(x+y-z)\,e_3 .
+\]
+}
+
+\begin{enumerate}
+\item \question{Déterminer le noyau $\Ker p$ et l'image $\Im p$ de l'endomorphisme $p$.}
+\indication{Pour le noyau, résoudre $p(u)=0$. Pour l'image, calculer $p(e_1)$, $p(e_2)$, $p(e_3)$, qui l'engendrent.}
+\reponse{
+\emph{Noyau.} $u=(x,y,z)\in\Ker p$ si et seulement si $x=0$, $x+2y-2z=0$ et $x+y-z=0$, c'est-à-dire $x=0$ et $y=z$. Donc
+\[
+\Ker p=\bigl\{(0,y,y)\;\big|\;y\in\R\bigr\}=\Vect\bigl((0,1,1)\bigr),
+\]
+droite vectorielle de dimension $1$.
+
+\emph{Image.} On a $p(e_1)=(1,1,1)$, $p(e_2)=(0,2,1)$ et $p(e_3)=(0,-2,-1)=-p(e_2)$. Donc
+\[
+\Im p=\Vect\bigl((1,1,1),(0,2,1)\bigr),
+\]
+et ces deux vecteurs ne sont pas colinéaires : $\dim\Im p=2$ (en accord avec le théorème du rang, $1+2=3$). Une équation de ce plan est $X+Y-2Z=0$ : elle est vérifiée par $(1,1,1)$ et $(0,2,1)$.
+}
+
+\item \question{Soient $a=(0,1,1)$, $b=(1,1,1)$ et $c=(0,2,1)$. Que représentent ces vecteurs pour $\Ker p$ et $\Im p$ ?}
+\reponse{
+D'après la question 1, $(a)$ est une base de $\Ker p$ et $(b,c)$ est une base de $\Im p$.
+}
+
+\item \question{Démontrer que $\Ker p\oplus\Im p=\R^3$.}
+\indication{Il suffit de montrer que $(a,b,c)$ est une base de $\R^3$, ou bien que $\Ker p\cap\Im p=\{0\}$ et d'utiliser les dimensions.}
+\reponse{
+Soit $v\in\Ker p\cap\Im p$. Comme $v\in\Ker p$, $v=(0,y,y)$ ; comme $v\in\Im p$, il vérifie $X+Y-2Z=0$, soit $0+y-2y=0$, d'où $y=0$ et $v=0$. Ainsi $\Ker p\cap\Im p=\{0\}$ : la somme est directe. De plus $\dim(\Ker p\oplus\Im p)=1+2=3=\dim\R^3$, donc
+\[
+\Ker p\oplus\Im p=\R^3 .
+\]
+De façon équivalente, la famille $(a,b,c)$, réunion d'une base de chacun des deux sous-espaces, est une base de $\R^3$ : son déterminant vaut $\begin{vmatrix}0&1&0\\1&1&2\\1&1&1\end{vmatrix}=1\neq0$.
+}
+
+\item \question{Soient $u_1=(x_1,y_1,z_1)\in\Im p$ et $u_2=(x_2,y_2,z_2)\in\Ker p$. Déterminer $x_1,y_1,z_1,x_2,y_2,z_2$ en fonction de $x,y,z$ de sorte que $u=u_1+u_2$.}
+\indication{Écrire $u_2=(0,s,s)$, puis $u_1=u-u_2$, et traduire $u_1\in\Im p$ par l'équation de $\Im p$.}
+\reponse{
+D'après la question 3, cette décomposition existe et est unique. Comme $u_2\in\Ker p$, $u_2=(0,s,s)$ pour un réel $s$, et $u_1=u-u_2=(x,\,y-s,\,z-s)$. La condition $u_1\in\Im p$ s'écrit
+\[
+x+(y-s)-2(z-s)=0\iff s=2z-x-y .
+\]
+Ainsi
+\[
+u_1=(x,\;x+2y-2z,\;x+y-z),\qquad u_2=(0,\;2z-x-y,\;2z-x-y).
+\]
+}
+
+\item \question{Exprimer $p(u)$ en fonction de $u_1$ et $u_2$.}
+\reponse{
+On reconnaît $u_1=p(u)$ : $p(u)=u_1$. Autrement dit, $p$ conserve la composante de $u$ sur $\Im p$ et annule sa composante sur $\Ker p$. On le retrouve par linéarité : $p(u)=p(u_1)+p(u_2)=p(u_1)$ car $u_2\in\Ker p$, et $p(u_1)=u_1$ (calcul direct : pour $u_1=(x_1,y_1,z_1)$ vérifiant $x_1+y_1-2z_1=0$, on a $x_1+2y_1-2z_1=y_1$ et $x_1+y_1-z_1=z_1$).
+}
+
+\item \question{Bonus : que peut-on dire de $p\circ p(u)$ ?}
+\reponse{
+Comme $p(u)=u_1\in\Im p$ et que $p(u_1)=u_1$, on obtient $p\circ p(u)=p(u_1)=u_1=p(u)$ pour tout $u\in\R^3$ :
+\[
+p\circ p=p .
+\]
+}
+\end{enumerate}
+
+\texte{
+L'application $p$ est appelée projection sur $E_1=\Im p$ parallèlement à $E_2=\Ker p$ (ou de direction $E_2$).
+}
+}

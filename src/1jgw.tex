@@ -1,0 +1,78 @@
+% Source : feuille « MATH 7 Exercices 3 2026-2027 », exercice 13 (réf. Réduc34).
+\uuid{1jgw}
+\titre{Vrai ou faux sur la diagonalisation}
+\auteur{}
+\datecreate{2026-12-03}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Réduction d'endomorphisme}
+\sousChapitre{Autre}
+\organisation{AMSCC}
+\difficulte{2}
+\theme{vrai ou faux, diagonalisabilité, matrices semblables, vecteurs propres, contre-exemples}
+% Durée estimée : 30 min
+
+\contenu{
+
+\texte{
+Les assertions suivantes sont-elles vraies ou fausses ? Justifier la réponse par une courte démonstration, la citation d'un théorème ou un contre-exemple.
+}
+
+\begin{enumerate}
+\item \question{Si $A\in\mathcal{M}_n(\R)$ a une valeur propre multiple, alors $A$ n'est pas diagonalisable.}
+\indication{Penser à une matrice diagonale très simple.}
+\reponse{
+\textbf{Faux.} Pour $n\geq2$, la matrice $I_n$ est diagonale, donc diagonalisable, et sa seule valeur propre $1$ est de multiplicité $n$. Une valeur propre multiple n'empêche pas la diagonalisabilité : il faut comparer sa multiplicité à la dimension du sous-espace propre associé.
+}
+
+\item \question{$(1,1,1)$ est vecteur propre de la matrice
+\[
+S=\begin{pmatrix} 0{,}5 & 0 & 0{,}5\\ 0{,}4 & 0{,}3 & 0{,}3\\ 0{,}1 & 0{,}7 & 0{,}2 \end{pmatrix}.
+\]}
+\indication{Calculer le produit de $S$ par le vecteur colonne $(1,1,1)$ : chaque coordonnée est la somme d'une ligne de $S$.}
+\reponse{
+\textbf{Vrai.} Le vecteur $(1,1,1)$ est non nul et
+\[
+S\begin{pmatrix}1\\1\\1\end{pmatrix}=\begin{pmatrix} 0{,}5+0+0{,}5\\ 0{,}4+0{,}3+0{,}3\\ 0{,}1+0{,}7+0{,}2 \end{pmatrix}=\begin{pmatrix}1\\1\\1\end{pmatrix}.
+\]
+C'est un vecteur propre de $S$ associé à la valeur propre $1$ (chaque ligne de $S$ a pour somme $1$).
+}
+
+\item \question{$A\in\mathcal{M}_n(\R)$ est diagonalisable si et seulement si elle est inversible.}
+\indication{Chercher un contre-exemple pour chacune des deux implications.}
+\reponse{
+\textbf{Faux}, et aucune des deux implications n'est vraie.
+\begin{itemize}
+  \item La matrice nulle est diagonale, donc diagonalisable, mais n'est pas inversible.
+  \item La matrice $T=\begin{pmatrix} 1 & 1\\ 0 & 1 \end{pmatrix}$ est inversible ($\det T=1$) mais n'est pas diagonalisable : sa seule valeur propre est $1$, et si elle était diagonalisable elle serait semblable, donc égale, à $I_2$.
+\end{itemize}
+Diagonalisabilité et inversibilité sont deux notions indépendantes : $A$ est inversible si et seulement si $0\notin\Sp(A)$.
+}
+
+\item \question{Si $A\in\mathcal{M}_n(\R)$ est diagonalisable sur $\R$, alors $A^2$ l'est aussi.}
+\indication{Partir de $A=PDP^{-1}$ avec $D$ diagonale.}
+\reponse{
+\textbf{Vrai.} Si $A=PDP^{-1}$ avec $P$ inversible et $D$ diagonale réelle, alors
+\[
+A^2=PDP^{-1}PDP^{-1}=PD^2P^{-1},
+\]
+et $D^2$ est diagonale (de coefficients diagonaux les carrés de ceux de $D$). Donc $A^2$ est diagonalisable sur $\R$. (La réciproque est fausse : $\begin{pmatrix} 0 & -1\\ 1 & 0 \end{pmatrix}^2=-I_2$.)
+}
+
+\item \question{Si $A$ et $B$ sont deux matrices semblables diagonalisables, alors elles ont mêmes valeurs propres et mêmes vecteurs propres.}
+\indication{Deux matrices semblables ont le même polynôme caractéristique. Pour les vecteurs propres, comparer $\operatorname{diag}(1,2)$ et une matrice triangulaire bien choisie.}
+\reponse{
+\textbf{Faux.} Les valeurs propres sont bien les mêmes : si $B=Q^{-1}AQ$, alors $C_B=C_A$. Mais les vecteurs propres changent en général. Par exemple
+\[
+A=\begin{pmatrix} 1 & 0\\ 0 & 2 \end{pmatrix}\qquad\text{et}\qquad B=\begin{pmatrix} 1 & 1\\ 0 & 2 \end{pmatrix}
+\]
+sont diagonalisables (deux valeurs propres distinctes $1$ et $2$) et semblables, puisque toutes deux semblables à $\operatorname{diag}(1,2)$. Le vecteur $(0,1)$ est vecteur propre de $A$, mais $B\begin{pmatrix}0\\1\end{pmatrix}=\begin{pmatrix}1\\2\end{pmatrix}$ n'est pas colinéaire à $(0,1)$ : ce n'est pas un vecteur propre de $B$. Précisément, si $B=Q^{-1}AQ$, alors $x$ est vecteur propre de $A$ si et seulement si $Q^{-1}x$ est vecteur propre de $B$.
+}
+
+\item \question{Si $g\in\Lin{\R^3}$ et $v_1,v_2,v_3\in\R^3\setminus\{0\}$ vérifient $g(v_1)=0$, $g(v_2)=2v_2$, $g(v_3)=4v_3$, alors $(v_1,v_2,v_3)$ est une base de $\R^3$.}
+\indication{Que sont $v_1$, $v_2$, $v_3$ pour $g$ ? Rappeler le résultat sur les vecteurs propres associés à des valeurs propres distinctes.}
+\reponse{
+\textbf{Vrai.} Les vecteurs $v_1,v_2,v_3$ sont non nuls : ce sont des vecteurs propres de $g$ associés aux valeurs propres $0$, $2$ et $4$, qui sont distinctes. Une famille de vecteurs propres associés à des valeurs propres deux à deux distinctes est libre. La famille $(v_1,v_2,v_3)$ est donc libre et formée de $3$ vecteurs de $\R^3$, espace de dimension $3$ : c'est une base de $\R^3$ (et $g$ est diagonalisable).
+}
+\end{enumerate}
+}

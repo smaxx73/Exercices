@@ -1,0 +1,78 @@
+% Source : feuille « MATH 7 Exercices 3 2026-2027 », exercice 8 (pas de référence).
+\uuid{U7NM}
+\titre{Diagonalisation de deux matrices d'ordre 3}
+\auteur{}
+\datecreate{2026-12-03}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Réduction d'endomorphisme}
+\sousChapitre{Diagonalisation}
+\organisation{AMSCC}
+\difficulte{2}
+\theme{polynôme caractéristique, sous-espaces propres, matrice de passage}
+% Durée estimée : 40 min
+
+\contenu{
+
+\texte{
+Diagonaliser les matrices
+\[
+A=\begin{pmatrix} 1 & 2 & -1\\ 1 & 0 & 1\\ 4 & -4 & 5 \end{pmatrix}
+\qquad\text{et}\qquad
+B=\begin{pmatrix} -1 & -2 & 2\\ -1 & 0 & 1\\ -1 & -1 & 2 \end{pmatrix}.
+\]
+}
+
+\begin{enumerate}
+\item \question{Diagonaliser $A$.}
+\indication{Calculer $C_A(X)$ (règle de Sarrus) et chercher des racines entières parmi les diviseurs du terme constant. Résoudre ensuite $(A-\lambda I_3)X=0$ pour chaque valeur propre.}
+\reponse{
+\emph{Polynôme caractéristique.} Par la règle de Sarrus,
+\[
+C_A(X)=\begin{vmatrix} X-1 & -2 & 1\\ -1 & X & -1\\ -4 & 4 & X-5 \end{vmatrix}
+=X(X-1)(X-5)-8-4-\bigl[-4X-4(X-1)+2(X-5)\bigr],
+\]
+soit $C_A(X)=X^3-6X^2+5X-12+6X+6=X^3-6X^2+11X-6=(X-1)(X-2)(X-3)$ ($1$ est racine évidente). $A$ a trois valeurs propres distinctes $1$, $2$, $3$ : elle est diagonalisable et ses sous-espaces propres sont des droites.
+
+\emph{$\lambda=1$.} $A-I_3=\begin{pmatrix} 0 & 2 & -1\\ 1 & -1 & 1\\ 4 & -4 & 4 \end{pmatrix}$ : $z=2y$ et $x=y-z=-y$, donc $E_1=\Vect\bigl((-1,1,2)\bigr)$.
+
+\emph{$\lambda=2$.} $A-2I_3=\begin{pmatrix} -1 & 2 & -1\\ 1 & -2 & 1\\ 4 & -4 & 3 \end{pmatrix}$ : $x=2y-z$, puis $4(2y-z)-4y+3z=4y-z=0$, d'où $z=4y$ et $x=-2y$, donc $E_2=\Vect\bigl((-2,1,4)\bigr)$.
+
+\emph{$\lambda=3$.} $A-3I_3=\begin{pmatrix} -2 & 2 & -1\\ 1 & -3 & 1\\ 4 & -4 & 2 \end{pmatrix}$ : la troisième ligne est l'opposée du double de la première ; $L_1+L_2$ donne $-x-y=0$, puis $z=3y-x=4y$, donc $E_3=\Vect\bigl((-1,1,4)\bigr)$.
+
+\emph{Conclusion.} Avec
+\[
+P=\begin{pmatrix} -1 & -2 & -1\\ 1 & 1 & 1\\ 2 & 4 & 4 \end{pmatrix}\quad(\det P=2)
+\qquad\text{et}\qquad
+D=\begin{pmatrix} 1 & 0 & 0\\ 0 & 2 & 0\\ 0 & 0 & 3 \end{pmatrix},
+\]
+on a $P^{-1}AP=D$, c'est-à-dire $A=PDP^{-1}$.
+}
+
+\item \question{Diagonaliser $B$.}
+\indication{Même méthode. Une valeur propre est double : vérifier que la dimension du sous-espace propre associé est bien $2$.}
+\reponse{
+\emph{Polynôme caractéristique.} Par la règle de Sarrus,
+\[
+C_B(X)=\begin{vmatrix} X+1 & 2 & -2\\ 1 & X & -1\\ 1 & 1 & X-2 \end{vmatrix}
+=X(X+1)(X-2)-2-2-\bigl[-2X-(X+1)+2(X-2)\bigr],
+\]
+soit $C_B(X)=X^3-X^2-2X-4+X+5=X^3-X^2-X+1=X^2(X-1)-(X-1)=(X-1)^2(X+1)$.
+
+\emph{$\lambda=-1$ (simple).} $B+I_3=\begin{pmatrix} 0 & -2 & 2\\ -1 & 1 & 1\\ -1 & -1 & 3 \end{pmatrix}$ : $y=z$ et $x=y+z=2z$, donc $E_{-1}=\Vect\bigl((2,1,1)\bigr)$.
+
+\emph{$\lambda=1$ (double).} $B-I_3=\begin{pmatrix} -2 & -2 & 2\\ -1 & -1 & 1\\ -1 & -1 & 1 \end{pmatrix}$ est de rang $1$ : le système se réduit à $x+y-z=0$, donc
+\[
+E_1=\Vect\bigl((-1,1,0),\ (1,0,1)\bigr),\qquad \dim E_1=2 .
+\]
+
+\emph{Conclusion.} $C_B$ est scindé et la dimension de chaque sous-espace propre est égale à la multiplicité de la valeur propre : $B$ est diagonalisable. Avec
+\[
+Q=\begin{pmatrix} 2 & -1 & 1\\ 1 & 1 & 0\\ 1 & 0 & 1 \end{pmatrix}\quad(\det Q=2)
+\qquad\text{et}\qquad
+\Delta=\begin{pmatrix} -1 & 0 & 0\\ 0 & 1 & 0\\ 0 & 0 & 1 \end{pmatrix},
+\]
+on a $Q^{-1}BQ=\Delta$, c'est-à-dire $B=Q\Delta Q^{-1}$.
+}
+\end{enumerate}
+}

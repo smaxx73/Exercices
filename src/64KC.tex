@@ -1,0 +1,35 @@
+% Source : feuille « MATH 7 Exercices 1 2026-2027 », exercice 15.
+\uuid{64KC}
+\titre{Trois vecteurs de $\R^3$ forment-ils une base ?}
+\auteur{}
+\datecreate{2026-12-03}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace vectoriel}
+\sousChapitre{Base}
+\organisation{AMSCC}
+\difficulte{1}
+\theme{base, famille liée, déterminant}
+% Durée estimée : 10 min
+
+\contenu{
+
+\question{Soient $U_1=(4,2,1)$, $U_2=(2,6,-5)$ et $U_3=(1,-2,3)$. Le système de vecteurs $(U_1,U_2,U_3)$ est-il une base de $\R^3$ ?}
+
+\indication{Trois vecteurs de $\R^3$, espace de dimension $3$, forment une base si et seulement s'ils forment une famille libre. Résoudre $\alpha U_1+\beta U_2+\gamma U_3=0$, ou calculer le déterminant de la matrice dont les colonnes sont $U_1,U_2,U_3$.}
+
+\reponse{
+Comme $\dim\R^3=3$, la famille $(U_1,U_2,U_3)$ est une base de $\R^3$ si et seulement si elle est libre. On calcule le déterminant en développant selon la première ligne :
+\[
+\begin{vmatrix} 4 & 2 & 1\\ 2 & 6 & -2\\ 1 & -5 & 3\end{vmatrix}
+=4(18-10)-2(6+2)+1(-10-6)=32-16-16=0.
+\]
+Le déterminant est nul : la famille est liée. On trouve d'ailleurs une relation explicite en résolvant $\alpha U_1+\beta U_2+\gamma U_3=0$ :
+\[
+U_1=U_2+2U_3,
+\]
+ce que l'on vérifie : $(2,6,-5)+2(1,-2,3)=(4,2,1)$.
+
+Conclusion : $(U_1,U_2,U_3)$ n'est pas une base de $\R^3$ ; ces trois vecteurs sont dans le plan $\Vect(U_2,U_3)$.
+}
+}

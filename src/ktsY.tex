@@ -1,0 +1,43 @@
+% Source : feuille « MATH 7 Exercices 1 2026-2027 », exercice 16 (réf. Det64).
+\uuid{ktsY}
+\titre{Équation d'un plan par un déterminant}
+\auteur{}
+\datecreate{2026-12-03}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Espace vectoriel}
+\sousChapitre{Base}
+\organisation{AMSCC}
+\difficulte{1}
+\theme{sous-espace engendré, équation cartésienne, déterminant}
+% Durée estimée : 10 min
+
+\contenu{
+
+\question{Soient
+\[
+v_1=\begin{pmatrix}1\\-2\\3\end{pmatrix}
+\qquad\text{et}\qquad
+v_2=\begin{pmatrix}0\\1\\2\end{pmatrix}
+\]
+deux vecteurs indépendants de $\R^3$. Donner, sous forme d'une équation, une condition nécessaire et suffisante pour que le vecteur $w=\begin{pmatrix}x\\y\\z\end{pmatrix}$ appartienne au sous-espace vectoriel engendré par $v_1$ et $v_2$.}
+
+\indication{Comme $(v_1,v_2)$ est libre, $w\in\Vect(v_1,v_2)$ si et seulement si la famille $(v_1,v_2,w)$ est liée, c'est-à-dire si et seulement si $\det(v_1,v_2,w)=0$.}
+
+\reponse{
+La famille $(v_1,v_2)$ étant libre, $w$ appartient à $\Vect(v_1,v_2)$ si et seulement si $(v_1,v_2,w)$ est liée, ce qui équivaut à $\det(v_1,v_2,w)=0$. En développant selon la dernière colonne :
+\[
+\det(v_1,v_2,w)=
+\begin{vmatrix} 1 & 0 & x\\ -2 & 1 & y\\ 3 & 2 & z\end{vmatrix}
+= x\begin{vmatrix}-2&1\\3&2\end{vmatrix}
+- y\begin{vmatrix}1&0\\3&2\end{vmatrix}
++ z\begin{vmatrix}1&0\\-2&1\end{vmatrix}
+=-7x-2y+z.
+\]
+Ainsi
+\[
+w\in\Vect(v_1,v_2)\iff 7x+2y-z=0.
+\]
+\emph{Vérification.} $v_1$ et $v_2$ satisfont l'équation : $7-4-3=0$ et $0+2-2=0$.
+}
+}

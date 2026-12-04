@@ -1,0 +1,51 @@
+% Source : feuille « MATH 7 Exercices 2 2026-2027 », exercice 9 (réf. Det65). Reprise de l'exercice Exo7 n° 1190 (barraud).
+\uuid{FZio}
+\titre{Dimension du noyau selon un paramètre}
+%\exo7id{1190}
+\auteur{barraud}
+\datecreate{2026-12-03}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Matrice d'une application linéaire}
+\organisation{exo7}
+\difficulte{1}
+\theme{noyau, rang, déterminant, paramètre, théorème du rang}
+% Durée estimée : 20 min
+
+\contenu{
+
+\question{
+Soit $u$ un endomorphisme d'un espace vectoriel $E$ de dimension $3$, de base $\mathcal{B}$. Discuter la dimension du noyau de $u$ selon la valeur du paramètre réel $\lambda$, lorsque
+\[
+\Mat_{\mathcal{B}}(u)=\begin{pmatrix}-1-\lambda&2&1\\4&1-\lambda&-2\\0&0&3-\lambda\end{pmatrix}.
+\]
+}
+\indication{Calculer le déterminant de la matrice en développant suivant la dernière ligne : il s'annule pour deux valeurs de $\lambda$. Pour chacune, calculer le rang de la matrice et conclure avec le théorème du rang.}
+\reponse{
+Notons $M_\lambda$ cette matrice. En développant suivant la troisième ligne :
+\[
+\det M_\lambda=(3-\lambda)\begin{vmatrix}-1-\lambda&2\\4&1-\lambda\end{vmatrix}
+=(3-\lambda)\bigl((-1-\lambda)(1-\lambda)-8\bigr)
+=(3-\lambda)(\lambda^2-9)
+=-(\lambda-3)^2(\lambda+3).
+\]
+D'après le théorème du rang, $\dim\Ker u=3-\rg(M_\lambda)$.
+\begin{itemize}
+  \item \emph{Si $\lambda\notin\{-3,3\}$} : $\det M_\lambda\neq0$, donc $M_\lambda$ est inversible, $\rg(M_\lambda)=3$ et $\dim\Ker u=0$ ; $u$ est un automorphisme.
+  \item \emph{Si $\lambda=3$} :
+  \[
+  M_3=\begin{pmatrix}-4&2&1\\4&-2&-2\\0&0&0\end{pmatrix}.
+  \]
+  Les deux premières lignes ne sont pas proportionnelles : seule $L_2=-L_1$ serait compatible avec les premiers coefficients, or $L_1+L_2=(0,0,-1)\neq0$. Donc $\rg(M_3)=2$ et $\dim\Ker u=1$. On trouve $\Ker u=\Vect(e)$ où $e$ a pour coordonnées $(1,2,0)$ dans $\mathcal{B}$.
+  \item \emph{Si $\lambda=-3$} :
+  \[
+  M_{-3}=\begin{pmatrix}2&2&1\\4&4&-2\\0&0&6\end{pmatrix}.
+  \]
+  Les deux premières colonnes sont égales et la troisième ne leur est pas proportionnelle : $\rg(M_{-3})=2$ et $\dim\Ker u=1$. On trouve $\Ker u=\Vect(e')$ où $e'$ a pour coordonnées $(1,-1,0)$ dans $\mathcal{B}$.
+\end{itemize}
+En résumé : $\dim\Ker u=1$ si $\lambda\in\{-3,3\}$, et $\dim\Ker u=0$ sinon.
+
+\emph{Remarque.} On a $M_\lambda=M_0-\lambda I_3$ : le noyau est non réduit à $\{0\}$ exactement lorsqu'il existe un vecteur non nul $X$ tel que $M_0X=\lambda X$, c'est-à-dire lorsque $\lambda$ est une valeur propre de $M_0$ (ici $-3$ et $3$). Ce point de vue sera développé au TD~3.
+}
+}

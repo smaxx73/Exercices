@@ -1,0 +1,142 @@
+% Source : feuille « MATH 7 Exercices 3 2026-2027 », exercice 11 (réf. Réduc79).
+% Correction : la source qualifie A de « matrice symétrique » ; la matrice lue (vérifiée
+% deux fois sur l'image, et confirmée par (A+3I)(A-5I) = 0 et Tr A = 9) n'est pas
+% symétrique (a_12 = 8, a_21 = -16). On supprime le mot « symétrique », les données
+% numériques sont inchangées.
+\uuid{GEc1}
+\titre{Diagonalisation d'une matrice d'ordre 5 par un polynôme annulateur}
+\auteur{}
+\datecreate{2026-12-03}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Réduction d'endomorphisme}
+\sousChapitre{Polynôme annulateur}
+\organisation{AMSCC}
+\difficulte{3}
+\theme{polynôme annulateur, rang, trace, noyau et image, diagonalisation}
+% Durée estimée : 45 min
+
+\contenu{
+
+\texte{
+On considère la matrice $A\in\mathcal{M}_5(\R)$ suivante :
+\[
+A=\begin{pmatrix}
+-11 & 8 & -8 & -8 & 16\\
+-16 & 13 & -8 & -8 & 16\\
+8 & -8 & 5 & 8 & -8\\
+-8 & 8 & 0 & -3 & 8\\
+0 & 0 & 0 & 0 & 5
+\end{pmatrix}.
+\]
+}
+
+\begin{enumerate}
+\item \question{Calculer $(A+3I_5)(A-5I_5)$. Justifier que $A$ est diagonalisable.}
+\indication{Écrire les deux matrices et effectuer le produit. Un polynôme annulateur scindé à racines simples entraîne la diagonalisabilité.}
+\reponse{
+\[
+A+3I_5=\begin{pmatrix}
+-8 & 8 & -8 & -8 & 16\\
+-16 & 16 & -8 & -8 & 16\\
+8 & -8 & 8 & 8 & -8\\
+-8 & 8 & 0 & 0 & 8\\
+0 & 0 & 0 & 0 & 8
+\end{pmatrix},
+\qquad
+A-5I_5=\begin{pmatrix}
+-16 & 8 & -8 & -8 & 16\\
+-16 & 8 & -8 & -8 & 16\\
+8 & -8 & 0 & 8 & -8\\
+-8 & 8 & 0 & -8 & 8\\
+0 & 0 & 0 & 0 & 0
+\end{pmatrix}.
+\]
+Par exemple, la première ligne de $A+3I_5$ multipliée par la première colonne de $A-5I_5$ donne $128-128-64+64+0=0$ ; on trouve de même que tous les coefficients du produit sont nuls :
+\[
+(A+3I_5)(A-5I_5)=0 .
+\]
+Le polynôme $(X+3)(X-5)$ annule $A$ ; il est scindé à racines simples, donc $A$ est diagonalisable.
+}
+
+\item \question{Sans calcul, déterminer les valeurs propres de $A$. Quelles sont les expressions possibles de $C_A(X)$, polynôme caractéristique de $A$ ?}
+\indication{Toute valeur propre est racine d'un polynôme annulateur. Pour montrer que $-3$ et $5$ sont toutes deux valeurs propres, raisonner par l'absurde à l'aide de la question 1.}
+\reponse{
+Toute valeur propre de $A$ est racine du polynôme annulateur $(X+3)(X-5)$, donc $\Sp(A)\subset\{-3,5\}$.
+
+Si $-3$ n'était pas valeur propre, $A+3I_5$ serait inversible et la relation de la question 1 donnerait $A-5I_5=0$, ce qui est faux. De même, si $5$ n'était pas valeur propre, on aurait $A+3I_5=0$, ce qui est faux. Donc $\Sp(A)=\{-3,5\}$.
+
+$C_A$ est unitaire de degré $5$ et a pour racines exactement $-3$ et $5$ :
+\[
+C_A(X)=(X+3)^k(X-5)^{5-k}\qquad\text{avec } k\in\{1,2,3,4\}.
+\]
+}
+
+\item \question{Sans calcul, en étudiant les colonnes de la matrice, déterminer le rang de $A+3I_5$. En déduire $\dim\Ker(A+3I_5)$ et $\dim\Ker(A-5I_5)$.}
+\indication{Repérer des colonnes égales ou opposées. Pour la dernière dimension, utiliser la diagonalisabilité de $A$.}
+\reponse{
+Notons $C_1,\dots,C_5$ les colonnes de $A+3I_5$. On a $C_2=-C_1$ et $C_4=C_3$, donc $\rg(A+3I_5)=\rg(C_1,C_3,C_5)$. Or $C_5$ est la seule de ces trois colonnes dont la dernière coordonnée est non nulle, et $C_1=(-8,-16,8,-8,0)$, $C_3=(-8,-8,8,0,0)$ ne sont pas colinéaires : $(C_1,C_3,C_5)$ est libre. Donc
+\[
+\rg(A+3I_5)=3,\qquad \dim\Ker(A+3I_5)=5-3=2
+\]
+par le théorème du rang. Comme $A$ est diagonalisable, $\dim E_{-3}+\dim E_5=5$, d'où $\dim\Ker(A-5I_5)=3$.
+}
+
+\item \question{Sans calcul, préciser $C_A(X)$. Retrouver ce résultat en étudiant la trace de $A$.}
+\indication{Pour une matrice diagonalisable, la multiplicité d'une valeur propre est égale à la dimension du sous-espace propre associé.}
+\reponse{
+$A$ étant diagonalisable, la multiplicité de chaque valeur propre est la dimension du sous-espace propre : $-3$ est double et $5$ est triple, donc
+\[
+C_A(X)=(X+3)^2(X-5)^3 .
+\]
+\emph{Vérification par la trace.} Avec $C_A(X)=(X+3)^k(X-5)^{5-k}$, la somme des valeurs propres vaut $-3k+5(5-k)=25-8k$. Or $\Tr A=-11+13+5-3+5=9$, donc $25-8k=9$, soit $k=2$ : on retrouve $C_A(X)=(X+3)^2(X-5)^3$.
+}
+
+\item \question{En considérant la matrice $A+3I_5$, déterminer une base de $\Ker(A-5I_5)$. De même, en considérant $A-5I_5$, déterminer une base de $\Ker(A+3I_5)$.}
+\indication{Les matrices $A+3I_5$ et $A-5I_5$ commutent ; la question 1 montre que l'image de l'une est contenue dans le noyau de l'autre. Comparer les dimensions.}
+\reponse{
+Les matrices $A+3I_5$ et $A-5I_5$ sont des polynômes en $A$, donc commutent : on a aussi $(A-5I_5)(A+3I_5)=0$.
+
+\emph{Base de $\Ker(A-5I_5)$.} Pour tout $x$, $(A-5I_5)\bigl((A+3I_5)x\bigr)=0$, donc $\Im(A+3I_5)\subset\Ker(A-5I_5)$. Les deux sous-espaces sont de dimension $3$ : ils sont égaux. Une base de $\Im(A+3I_5)$ est $(C_1,C_3,C_5)$ ; en divisant par $\pm8$ :
+\[
+\Ker(A-5I_5)=\Vect\bigl((1,2,-1,1,0),\ (1,1,-1,0,0),\ (2,2,-1,1,1)\bigr).
+\]
+
+\emph{Base de $\Ker(A+3I_5)$.} De même $\Im(A-5I_5)\subset\Ker(A+3I_5)$. Les colonnes $C'_1,\dots,C'_5$ de $A-5I_5$ vérifient $C'_4=-C'_2$, $C'_5=-C'_1$ et $C'_1=C'_3-C'_2$ ; donc $\Im(A-5I_5)=\Vect(C'_2,C'_3)$, avec $C'_2=8\,(1,1,-1,1,0)$ et $C'_3=-8\,(1,1,0,0,0)$ non colinéaires. Ainsi $\rg(A-5I_5)=2=\dim\Ker(A+3I_5)$, et
+\[
+\Ker(A+3I_5)=\Im(A-5I_5)=\Vect\bigl((1,1,0,0,0),\ (0,0,-1,1,0)\bigr),
+\]
+le second vecteur étant $(1,1,-1,1,0)-(1,1,0,0,0)$.
+}
+
+\item \question{Donner une matrice inversible $P$ telle que $D=P^{-1}AP$ soit diagonale. Préciser $D$.}
+\indication{Juxtaposer les bases des deux sous-espaces propres obtenues à la question 5.}
+\reponse{
+$\R^5=E_{-3}\oplus E_5$ ; en juxtaposant les bases trouvées :
+\[
+P=\begin{pmatrix}
+1 & 0 & 1 & 1 & 2\\
+1 & 0 & 2 & 1 & 2\\
+0 & -1 & -1 & -1 & -1\\
+0 & 1 & 1 & 0 & 1\\
+0 & 0 & 0 & 0 & 1
+\end{pmatrix},
+\qquad
+D=P^{-1}AP=\begin{pmatrix}
+-3 & 0 & 0 & 0 & 0\\
+0 & -3 & 0 & 0 & 0\\
+0 & 0 & 5 & 0 & 0\\
+0 & 0 & 0 & 5 & 0\\
+0 & 0 & 0 & 0 & 5
+\end{pmatrix}.
+\]
+$P$ est inversible car ses colonnes forment une base de $\R^5$ (on trouve $\det P=-1$).
+}
+
+\item \question{Sans calcul, justifier que $A$ est inversible.}
+\indication{$0$ est-il valeur propre de $A$ ?}
+\reponse{
+$\Sp(A)=\{-3,5\}$ ne contient pas $0$, donc $\Ker A=\{0\}$ et $A$ est inversible (et $\det A=(-3)^2\cdot5^3=1125\neq0$). Plus précisément, en développant $(A+3I_5)(A-5I_5)=0$ : $A^2-2A-15I_5=0$, donc $A\cdot\frac{1}{15}(A-2I_5)=I_5$ et $A^{-1}=\frac{1}{15}(A-2I_5)$.
+}
+\end{enumerate}
+}

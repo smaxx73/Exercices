@@ -1,0 +1,140 @@
+% Source : feuille « MATH 7 Exercices 2 2026-2027 », exercice 7 (réf. Mat30).
+\uuid{K0bF}
+\titre{Matrice d'un endomorphisme de $\R^4$ dans une base adaptée}
+\auteur{}
+\datecreate{2026-12-03}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Matrice d'une application linéaire}
+\organisation{AMSCC}
+\difficulte{2}
+\theme{noyau, image, somme directe, matrice d'une application linéaire, matrice de passage, projection}
+% Durée estimée : 45 min
+
+\contenu{
+
+\texte{
+Dans tout l'exercice, on munit l'espace vectoriel $E=\R^4$ de sa base canonique $\mathcal{B}=(e_1,e_2,e_3,e_4)$ ; on considère l'application linéaire $f:E\to E$ définie par
+\[
+\begin{aligned}
+f(e_1)=v_1&=-5e_1-2e_2+3e_3,\\
+f(e_2)=v_2&=-12e_1-3e_2+6e_3,\\
+f(e_3)=v_3&=-18e_1-6e_2+10e_3,\\
+f(e_4)=v_4&=e_4 .
+\end{aligned}
+\]
+}
+
+\begin{enumerate}
+\item \question{Soit $u=xe_1+ye_2+ze_3+te_4$ un vecteur de $E$. Calculer $f(u)$.}
+\indication{Par linéarité, $f(u)=xf(e_1)+yf(e_2)+zf(e_3)+tf(e_4)$.}
+\reponse{
+Par linéarité, $f(u)=x\,v_1+y\,v_2+z\,v_3+t\,v_4$, soit
+\[
+f(u)=(-5x-12y-18z)\,e_1+(-2x-3y-6z)\,e_2+(3x+6y+10z)\,e_3+t\,e_4 .
+\]
+}
+
+\item \question{Soit le vecteur $v_0=6e_1+2e_2-3e_3$. Montrer que $f(v_0)=0$ et déterminer $\Ker f$. Quelle est la dimension de $\Im f$ ?}
+\indication{Pour le noyau, résoudre le système $f(u)=0$ par la méthode du pivot ; on doit trouver une seule inconnue libre.}
+\reponse{
+Avec $(x,y,z,t)=(6,2,-3,0)$ :
+\[
+-30-24+54=0,\qquad -12-6+18=0,\qquad 18+12-30=0,\qquad t=0,
+\]
+donc $f(v_0)=0$.
+
+$u\in\Ker f$ si et seulement si
+\[
+\begin{cases}
+-5x-12y-18z=0 & (L_1)\\
+-2x-3y-6z=0 & (L_2)\\
+3x+6y+10z=0 & (L_3)\\
+t=0 .
+\end{cases}
+\]
+La combinaison $L_1-2L_2$ donne $-x-6y-6z=0$, soit $x=-6y-6z$ ; en reportant dans $L_2$ : $12y+12z-3y-6z=0$, soit $9y+6z=0$, c'est-à-dire $z=-\tfrac32y$. Alors $x=-6y+9y=3y$, et l'on vérifie que $L_3$ est satisfaite : $9y+6y-15y=0$. Ainsi
+\[
+\Ker f=\bigl\{(3y,\,y,\,-\tfrac32y,\,0)\;\big|\;y\in\R\bigr\}=\Vect(v_0),
+\]
+car $(3y,y,-\tfrac32 y,0)=\tfrac y2\,(6,2,-3,0)$. Le noyau est de dimension $1$ et, par le théorème du rang, $\dim\Im f=4-1=3$.
+}
+
+\item \question{Montrer que $v_2$, $v_3$, $v_4$ sont linéairement indépendants et qu'ils forment une base de $\Im f$.}
+\indication{$v_4=e_4$ alors que $v_2$ et $v_3$ ont une quatrième coordonnée nulle. Utiliser ensuite $\dim\Im f=3$.}
+\reponse{
+Soient $\alpha,\beta,\gamma$ réels tels que $\alpha v_2+\beta v_3+\gamma v_4=0$. La quatrième coordonnée donne $\gamma=0$. Il reste $\alpha v_2+\beta v_3=0$ ; or $v_2=(-12,-3,6,0)$ et $v_3=(-18,-6,10,0)$ ne sont pas colinéaires, puisque $(-12)(-6)-(-3)(-18)=72-54=18\neq0$. Donc $\alpha=\beta=0$ : la famille $(v_2,v_3,v_4)$ est libre.
+
+Ces trois vecteurs sont des images par $f$, donc appartiennent à $\Im f$. Famille libre de $3$ vecteurs dans un espace de dimension $3$, $(v_2,v_3,v_4)$ est une base de $\Im f$.
+}
+
+\item \question{Calculer $f(v_2)$, $f(v_3)$, $f(v_4)$.}
+\indication{Utiliser la formule de la question 1.}
+\reponse{
+Avec la formule de la question 1 :
+\begin{itemize}
+  \item pour $v_2$, $(x,y,z,t)=(-12,-3,6,0)$ : $f(v_2)=(60+36-108,\;24+9-36,\;-36-18+60,\;0)=(-12,-3,6,0)=v_2$ ;
+  \item pour $v_3$, $(x,y,z,t)=(-18,-6,10,0)$ : $f(v_3)=(90+72-180,\;36+18-60,\;-54-36+100,\;0)=(-18,-6,10,0)=v_3$ ;
+  \item $f(v_4)=f(e_4)=e_4=v_4$.
+\end{itemize}
+}
+
+\item \question{Soit $u$ un vecteur de $\Im f$. Calculer $f(u)$ et en déduire que $\Ker f\cap\Im f=\{0\}$. Que peut-on dire de $\Ker f$ et $\Im f$ ? Montrer que $\mathcal{B}'=(v_0,v_2,v_3,v_4)$ est une base de $E$.}
+\indication{Décomposer $u$ sur la base $(v_2,v_3,v_4)$ de $\Im f$ et utiliser la question 4.}
+\reponse{
+Soit $u\in\Im f$ ; écrivons $u=\alpha v_2+\beta v_3+\gamma v_4$. Par linéarité et d'après la question 4,
+\[
+f(u)=\alpha f(v_2)+\beta f(v_3)+\gamma f(v_4)=\alpha v_2+\beta v_3+\gamma v_4=u .
+\]
+Si de plus $u\in\Ker f$, alors $u=f(u)=0$. Donc $\Ker f\cap\Im f=\{0\}$.
+
+La somme $\Ker f+\Im f$ est donc directe, de dimension $1+3=4=\dim E$ : les sous-espaces $\Ker f$ et $\Im f$ sont supplémentaires dans $E$,
+\[
+E=\Ker f\oplus\Im f .
+\]
+En réunissant la base $(v_0)$ de $\Ker f$ et la base $(v_2,v_3,v_4)$ de $\Im f$, on obtient une base de $E$ : $\mathcal{B}'=(v_0,v_2,v_3,v_4)$ est une base de $E$.
+}
+
+\item \question{Écrire la matrice de $f$ dans la base $\mathcal{B}'$.}
+\reponse{
+On a $f(v_0)=0$, $f(v_2)=v_2$, $f(v_3)=v_3$, $f(v_4)=v_4$. Les colonnes de la matrice sont les coordonnées de ces images dans $\mathcal{B}'$ :
+\[
+\Mat_{\mathcal{B}'}(f)=\begin{pmatrix}0&0&0&0\\0&1&0&0\\0&0&1&0\\0&0&0&1\end{pmatrix}.
+\]
+L'application $f$ est la projection sur $\Im f$ parallèlement à $\Ker f$.
+}
+
+\item \question{Soit la matrice
+\[
+Q=\frac16\begin{pmatrix}6&12&18&0\\-2&6&0&0\\3&0&6&0\\0&0&0&6\end{pmatrix}.
+\]
+Déterminer la matrice de passage $P$ de la base $\mathcal{B}$ à la base $\mathcal{B}'$ et calculer $PQ$. Retrouver par un calcul matriciel le résultat de la question 6.}
+\indication{Les colonnes de $P$ sont les coordonnées de $v_0,v_2,v_3,v_4$ dans $\mathcal{B}$. La formule de changement de base s'écrit $\Mat_{\mathcal{B}'}(f)=P^{-1}\Mat_{\mathcal{B}}(f)\,P$.}
+\reponse{
+Les colonnes de $P=P_{\mathcal{B}}^{\mathcal{B}'}$ sont les coordonnées de $v_0,v_2,v_3,v_4$ dans la base canonique :
+\[
+P=\begin{pmatrix}6&-12&-18&0\\2&-3&-6&0\\-3&6&10&0\\0&0&0&1\end{pmatrix}.
+\]
+Un calcul ligne par colonne donne, par exemple pour le coefficient $(1,1)$ : $\frac16(36+24-54)=1$, et pour le coefficient $(1,2)$ : $\frac16(72-72+0)=0$ ; on obtient
+\[
+PQ=I_4,
+\]
+donc $P$ est inversible et $P^{-1}=Q$.
+
+La matrice de $f$ dans la base canonique est
+\[
+A=\Mat_{\mathcal{B}}(f)=\begin{pmatrix}-5&-12&-18&0\\-2&-3&-6&0\\3&6&10&0\\0&0&0&1\end{pmatrix}.
+\]
+On calcule d'abord $AP$, dont les colonnes sont $f(v_0)=0$, $f(v_2)=v_2$, $f(v_3)=v_3$, $f(v_4)=v_4$ :
+\[
+AP=\begin{pmatrix}0&-12&-18&0\\0&-3&-6&0\\0&6&10&0\\0&0&0&1\end{pmatrix},
+\]
+puis
+\[
+P^{-1}AP=Q\,(AP)=\begin{pmatrix}0&0&0&0\\0&1&0&0\\0&0&1&0\\0&0&0&1\end{pmatrix},
+\]
+ce qui est bien la matrice trouvée à la question 6. En effet, $AP$ n'est autre que $P$ dont la première colonne a été remplacée par une colonne nulle, et $QP=I_4$.
+}
+\end{enumerate}
+}

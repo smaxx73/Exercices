@@ -1,0 +1,62 @@
+% Source : feuille « MATH 7 Exercices 3 2026-2027 », exercice 12 (réf. Réduc91).
+\uuid{t0Sm}
+\titre{Éléments propres d'une matrice de rang 1}
+\auteur{}
+\datecreate{2026-12-03}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Réduction d'endomorphisme}
+\sousChapitre{Diagonalisation}
+\organisation{AMSCC}
+\difficulte{1}
+\theme{rang, théorème du rang, trace, valeur propre nulle}
+% Durée estimée : 15 min
+
+\contenu{
+
+\texte{
+Soit la matrice
+\[
+A=\begin{pmatrix} 1 & 1 & 1\\ -2 & -2 & -2\\ 2 & 2 & 2 \end{pmatrix}.
+\]
+}
+
+\begin{enumerate}
+\item \question{Quel est le rang de $A$ ? En déduire $\dim\Ker A$.}
+\indication{Comparer les colonnes (ou les lignes) de $A$, puis appliquer le théorème du rang.}
+\reponse{
+Les trois colonnes de $A$ sont égales au vecteur non nul $(1,-2,2)$ : $\Im A=\Vect\bigl((1,-2,2)\bigr)$ et $\rg A=1$. D'après le théorème du rang, $\dim\Ker A=3-\rg A=2$.
+}
+
+\item \question{Expliquer pourquoi $0$ est valeur propre de $A$, et préciser la dimension du sous-espace propre associé à $0$.}
+\indication{Le sous-espace propre associé à $0$ est $\Ker A$.}
+\reponse{
+Comme $\dim\Ker A=2>0$, il existe des vecteurs non nuls $x$ tels que $Ax=0=0\cdot x$ : $0$ est valeur propre de $A$, et $E_0=\Ker A$ est de dimension $2$. Explicitement, $\Ker A$ est le plan d'équation $x+y+z=0$ :
+\[
+E_0=\Vect\bigl((1,-1,0),\ (1,0,-1)\bigr).
+\]
+}
+
+\item \question{Sans calculer le polynôme caractéristique, montrer que $A$ admet une deuxième valeur propre que l'on précisera.}
+\indication{La multiplicité de $0$ dans $C_A$ est au moins égale à $\dim E_0$. La somme des valeurs propres, comptées avec multiplicité, est égale à la trace.}
+\reponse{
+La multiplicité de la valeur propre $0$ dans $C_A$ est supérieure ou égale à $\dim E_0=2$, donc $X^2$ divise $C_A(X)$, qui est unitaire de degré $3$ : $C_A(X)=X^2(X-\lambda)$ pour un réel $\lambda$. La somme des racines de $C_A$ (avec multiplicité) est la trace de $A$ :
+\[
+0+0+\lambda=\Tr A=1-2+2=1.
+\]
+Donc $\lambda=1$ : $A$ admet la deuxième valeur propre $1$, et $C_A(X)=X^2(X-1)$.
+
+On le vérifie directement : la colonne $c=(1,-2,2)$ engendre $\Im A$ et $Ac=(1-2+2)\,c=c$.
+}
+
+\item \question{$A$ est-elle diagonalisable ?}
+\indication{Comparer, pour chaque valeur propre, la dimension du sous-espace propre et la multiplicité.}
+\reponse{
+$C_A(X)=X^2(X-1)$ est scindé ; $\dim E_0=2$ est égale à la multiplicité de $0$, et $\dim E_1=1$ (valeur propre simple). Donc $\dim E_0+\dim E_1=3$ : $A$ est diagonalisable. Avec
+\[
+P=\begin{pmatrix} 1 & 1 & 1\\ -1 & 0 & -2\\ 0 & -1 & 2 \end{pmatrix},
+\qquad P^{-1}AP=\begin{pmatrix} 0 & 0 & 0\\ 0 & 0 & 0\\ 0 & 0 & 1 \end{pmatrix}.
+\]
+}
+\end{enumerate}
+}
