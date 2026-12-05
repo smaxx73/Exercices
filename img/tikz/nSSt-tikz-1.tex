@@ -1,0 +1,62 @@
+% Image fixe de l'animation nSSt-boite-minimale, dans son état initial :
+% (x, y) = (2 ; 0,6), donc z = 1/(2xy) = 0,417 et g(x,y) = xy + 1/x + 1/y = 3,367.
+% À gauche : lignes de niveau de g (niveaux de l'animation), le point choisi et le
+% minimum (1 ; 1). À droite : la boîte (perspective de l'animation) et les trois
+% termes de l'aire, sur une échelle de 0 à 4.
+\definecolor{oymbrand}{HTML}{3A8F8F}
+\definecolor{oymaccent}{HTML}{B85D3F}
+\definecolor{oymink}{HTML}{0D3C4D}
+\definecolor{oymmuted}{HTML}{557583}
+\definecolor{oymline}{HTML}{EAD9B8}
+\begin{tikzpicture}
+    % --- Carte de g ---
+    \begin{axis}[
+        width=5.2cm, height=5.2cm,
+        scale only axis=false,
+        view={0}{90},
+        xmin=0.5, xmax=2.2, ymin=0.5, ymax=2.2,
+        xtick={0.5,1,1.5,2}, ytick={0.5,1,1.5,2},
+        xlabel={$x$}, ylabel={$y$},
+        ylabel style={rotate=-90},
+        title={lignes de niveau de $g$},
+                axis on top,
+    ]
+    \addplot3[
+        contour lua={levels={3.05,3.2,3.5,4,4.5,5,6,7,8}, labels=false, draw color=oymbrand!70},
+        samples=80, domain=0.5:2.2, y domain=0.5:2.2, thin,
+    ] {x*y + 1/x + 1/y};
+    \addplot[only marks, mark=*, mark size=2.4pt, color=oymink] coordinates {(1,1)};
+    \node[anchor=south west, inner sep=2pt, color=oymink] at (axis cs:1.02,1.02) {min.\ $(1\,;1)$};
+    \addplot[only marks, mark=*, mark size=3pt, color=oymaccent, mark options={draw=white, line width=0.6pt}] coordinates {(2,0.6)};
+    \node[anchor=south east, inner sep=2pt] at (axis cs:2,0.6) {$(2\,;0{,}6)$};
+    \end{axis}
+
+    % --- La boîte : x = 2, y = 0,6, z = 0,417 (perspective cavalière de l'animation) ---
+    \begin{scope}[shift={(4.75cm,3.45cm)}, x={(1.2cm,0cm)}, y={(0.52cm,0.3cm)}, z={(0cm,1.2cm)},
+                  line join=round, draw=oymink, thick]
+        \def\X{2}\def\Y{0.6}\def\Z{0.4167}
+        \filldraw[fill=oymmuted, fill opacity=0.32] (0,0,0) -- (0,\Y,0) -- (0,\Y,\Z) -- (0,0,\Z) -- cycle;
+        \filldraw[fill=oymaccent, fill opacity=0.32] (0,\Y,0) -- (\X,\Y,0) -- (\X,\Y,\Z) -- (0,\Y,\Z) -- cycle;
+        \filldraw[fill=oymbrand, fill opacity=0.38] (0,0,0) -- (\X,0,0) -- (\X,\Y,0) -- (0,\Y,0) -- cycle;
+        \filldraw[fill=oymmuted, fill opacity=0.16] (\X,0,0) -- (\X,\Y,0) -- (\X,\Y,\Z) -- (\X,0,\Z) -- cycle;
+        \filldraw[fill=oymaccent, fill opacity=0.16] (0,0,0) -- (\X,0,0) -- (\X,0,\Z) -- (0,0,\Z) -- cycle;
+        \node[below, inner sep=4pt] at (\X/2,0,0) {$x=2$ m};
+        \node[anchor=north west, inner sep=3pt] at (\X,\Y/2,0) {$y=0{,}6$ m};
+        \node[anchor=west, inner sep=4pt] at (\X,\Y,\Z/2) {$z=0{,}42$ m};
+    \end{scope}
+
+    % --- Les trois termes de l'aire, sur une échelle de 0 à 4 (barre de 2,4 cm) ---
+    \begin{scope}[shift={(6.55cm,0cm)}]
+        \foreach \lab/\val/\txt/\col [count=\i] in
+            {{fond $xy$}/1.2/{1{,}2}/oymbrand,
+             {$2xz=1/y$}/1.6667/{1{,}67}/oymaccent,
+             {$2yz=1/x$}/0.5/{0{,}5}/oymmuted} {
+            \pgfmathsetmacro{\yy}{2.95-0.6*\i}
+            \node[anchor=east] at (-0.15,\yy) {\lab};
+            \fill[oymline, rounded corners=1.5pt] (0,\yy-0.11) rectangle (2.4,\yy+0.11);
+            \fill[\col, rounded corners=1.5pt] (0,\yy-0.11) rectangle ({0.6*\val},\yy+0.11);
+            \node[anchor=west] at (2.45,\yy) {$\txt$};
+        }
+        \node[anchor=east] at (3.2,0.35) {aire $g(2\,;0{,}6)=\mathbf{3{,}37}\ \mathrm{m}^2\geq 3$};
+    \end{scope}
+\end{tikzpicture}
