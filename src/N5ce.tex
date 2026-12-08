@@ -1,4 +1,4 @@
-% Source : feuille « MATH 7 Exercices 2 2026-2027 », exercice 6 (réf. Applin45).
+% Source : feuille « MATH 7 Exercices 2 2026-2027 », exercice 6 (réf. Applin45). Question 7 (symétrie) ajoutée pour MATH7.
 \uuid{N5ce}
 \titre{Une projection de $\R^3$}
 \auteur{}
@@ -9,8 +9,8 @@
 \sousChapitre{Autre}
 \organisation{AMSCC}
 \difficulte{2}
-\theme{noyau, image, somme directe, projection}
-% Durée estimée : 35 min
+\theme{symétrie, noyau, image, somme directe, projection}
+% Durée estimée : 45 min
 
 \contenu{
 
@@ -78,9 +78,21 @@ Comme $p(u)=u_1\in\Im p$ et que $p(u_1)=u_1$, on obtient $p\circ p(u)=p(u_1)=u_1
 p\circ p=p .
 \]
 }
+
+\item \question{On pose $s=2p-\mathrm{id}_E$. Calculer $s\circ s$. Déterminer $\Ker(s-\mathrm{id}_E)$ et $\Ker(s+\mathrm{id}_E)$, et montrer que $E=\Ker(s-\mathrm{id}_E)\oplus\Ker(s+\mathrm{id}_E)$. Exprimer $s(u)$ en fonction de $u_1$ et $u_2$.}
+\indication{Développer $(2p-\mathrm{id}_E)\circ(2p-\mathrm{id}_E)$ en utilisant $p\circ p=p$. Puis $s-\mathrm{id}_E=2(p-\mathrm{id}_E)$ et $s+\mathrm{id}_E=2p$.}
+\reponse{
+\emph{Carré.} Par linéarité, $s\circ s=4\,p\circ p-2p-2p+\mathrm{id}_E=4p-4p+\mathrm{id}_E=\mathrm{id}_E$.
+
+\emph{Noyaux.} $s(u)=u\iff 2p(u)=2u\iff p(u)=u$. D'après la question 5, $p(u)=u_1$, donc $p(u)=u$ si et seulement si $u_2=0$, c'est-à-dire $u\in\Im p$ : $\Ker(s-\mathrm{id}_E)=\Im p$. De même $s(u)=-u\iff p(u)=0$ : $\Ker(s+\mathrm{id}_E)=\Ker p$. La question 3 donne alors
+\[
+E=\Ker(s-\mathrm{id}_E)\oplus\Ker(s+\mathrm{id}_E).
+\]
+\emph{Expression.} $s(u)=2p(u)-u=2u_1-(u_1+u_2)=u_1-u_2$ : $s$ conserve la composante sur $\Im p$ et change le signe de la composante sur $\Ker p$. Dans la base $(b,c,a)$, sa matrice est $\begin{pmatrix}1&0&0\\0&1&0\\0&0&-1\end{pmatrix}$.
+}
 \end{enumerate}
 
 \texte{
-L'application $p$ est appelée projection sur $E_1=\Im p$ parallèlement à $E_2=\Ker p$ (ou de direction $E_2$).
+L'application $p$ est appelée projection sur $E_1=\Im p$ parallèlement à $E_2=\Ker p$ (ou de direction $E_2$), et $s$ symétrie par rapport à $E_1$ parallèlement à $E_2$.
 }
 }

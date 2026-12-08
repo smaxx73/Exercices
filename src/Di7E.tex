@@ -1,0 +1,65 @@
+% Variante de l'exercice ceUM sans recours au polynôme minimal (questions reformulées avec des polynômes annulateurs). Source de ceUM : feuille « MATH 7 Exercices 3 2026-2027 », exercice 10 (réf. Réduc27).
+\uuid{Di7E}
+\titre{Polynôme annulateur et inverse d'une matrice d'ordre 4}
+\auteur{}
+\datecreate{2026-12-08}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Réduction d'endomorphisme}
+\sousChapitre{Polynôme annulateur}
+\organisation{AMSCC}
+\difficulte{2}
+\theme{rang, trace, diagonalisabilité, polynôme annulateur, inverse}
+% Durée estimée : 30 min
+
+\contenu{
+
+\texte{
+On considère la matrice
+\[
+A=\begin{pmatrix} 5 & 1 & 1 & -1\\ 1 & 5 & 1 & -1\\ 1 & 1 & 5 & -1\\ -1 & -1 & -1 & 5 \end{pmatrix}.
+\]
+}
+
+\begin{enumerate}
+\item \question{Montrer que $A$ est diagonalisable et inversible.}
+\indication{Étudier le rang de $A-4I_4$ pour obtenir une valeur propre et la dimension du sous-espace propre associé, puis utiliser la trace pour trouver la dernière valeur propre.}
+\reponse{
+\emph{Valeur propre $4$.} On a
+\[
+A-4I_4=\begin{pmatrix} 1 & 1 & 1 & -1\\ 1 & 1 & 1 & -1\\ 1 & 1 & 1 & -1\\ -1 & -1 & -1 & 1 \end{pmatrix},
+\]
+dont toutes les lignes sont proportionnelles à $(1,1,1,-1)$ : $\rg(A-4I_4)=1$. Par le théorème du rang, $E_4=\Ker(A-4I_4)$ est de dimension $3$ : c'est l'hyperplan d'équation $x+y+z-t=0$,
+\[
+E_4=\Vect\bigl((1,-1,0,0),\ (1,0,-1,0),\ (1,0,0,1)\bigr).
+\]
+Donc $4$ est valeur propre de multiplicité au moins $3$, et $\chi_A(X)=(X-4)^3(X-\lambda)$ pour un réel $\lambda$.
+
+\emph{Dernière valeur propre.} La somme des valeurs propres comptées avec multiplicité est la trace : $3\times4+\lambda=\Tr A=20$, donc $\lambda=8$. On vérifie avec $v=(1,1,1,-1)$ : $Av=(8,8,8,-8)=8v$, donc $E_8=\Vect(v)$.
+
+\emph{Conclusion.} $\chi_A(X)=(X-4)^3(X-8)$ est scindé et $\dim E_4+\dim E_8=3+1=4$ : $A$ est diagonalisable. Comme $0$ n'est pas valeur propre de $A$, $A$ est inversible (on a d'ailleurs $\det A=4^3\times8=512$).
+
+On pouvait aussi invoquer le fait que $A$ est symétrique réelle, donc diagonalisable.
+}
+
+\item \question{Calculer $(A-4I_4)(A-8I_4)$. En déduire un polynôme annulateur de $A$ de degré $2$.}
+\indication{Poser $J=A-4I_4$ et calculer $J^2$ : tous ses coefficients se déduisent de ceux de $J$.}
+\reponse{
+Notons $J=A-4I_4$. Chaque coefficient de $J^2$ est le produit d'une ligne de $J$ par une colonne de $J$ : il vaut $\pm4$, avec le signe du coefficient correspondant de $J$. Ainsi $J^2=4J$, et
+\[
+(A-4I_4)(A-8I_4)=J(J-4I_4)=J^2-4J=0 .
+\]
+Le polynôme $P(X)=(X-4)(X-8)=X^2-12X+32$ annule donc $A$. (On retrouve, par le critère du polynôme annulateur scindé à racines simples, que $A$ est diagonalisable.)
+}
+
+\item \question{À l'aide de ce polynôme annulateur, calculer $A^{-1}$.}
+\indication{Écrire $P(A)=0$, isoler le terme constant et factoriser par $A$.}
+\reponse{
+De $A^2-12A+32I_4=0$ on tire $A(12I_4-A)=32I_4$, donc
+\[
+A^{-1}=\frac{1}{32}\bigl(12I_4-A\bigr)=\frac{1}{32}\begin{pmatrix} 7 & -1 & -1 & 1\\ -1 & 7 & -1 & 1\\ -1 & -1 & 7 & 1\\ 1 & 1 & 1 & 7 \end{pmatrix}.
+\]
+On vérifie : la première ligne de $A$ multipliée par la première colonne de $32A^{-1}$ donne $35-1-1-1=32$, et par la deuxième colonne $-5+7-1-1=0$.
+}
+\end{enumerate}
+}

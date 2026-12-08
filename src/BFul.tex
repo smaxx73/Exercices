@@ -32,11 +32,11 @@ a_{n+1}=0{,}8\,a_n+0{,}1\,b_n,\qquad b_{n+1}=0{,}2\,a_n+0{,}9\,b_n ,
 ce qui s'écrit matriciellement $U_{n+1}=\begin{pmatrix} 0{,}8 & 0{,}1\\ 0{,}2 & 0{,}9 \end{pmatrix}U_n$. On note que $a_{n+1}+b_{n+1}=a_n+b_n=1$ : aucune souris ne disparaît.
 }
 
-\item \question{Soit $M=\begin{pmatrix} 0{,}8 & 0{,}1\\ 0{,}2 & 0{,}9 \end{pmatrix}$. Calculer $C_M(X)$ et en déduire les valeurs propres de $M$.}
-\indication{Pour une matrice d'ordre $2$, $C_M(X)=X^2-(\Tr M)X+\det M$.}
+\item \question{Soit $M=\begin{pmatrix} 0{,}8 & 0{,}1\\ 0{,}2 & 0{,}9 \end{pmatrix}$. Calculer $\chi_M(X)$ et en déduire les valeurs propres de $M$.}
+\indication{Pour une matrice d'ordre $2$, $\chi_M(X)=X^2-(\Tr M)X+\det M$.}
 \reponse{
 \[
-C_M(X)=\begin{vmatrix} X-0{,}8 & -0{,}1\\ -0{,}2 & X-0{,}9 \end{vmatrix}=(X-0{,}8)(X-0{,}9)-0{,}02=X^2-1{,}7X+0{,}7=(X-1)(X-0{,}7).
+\chi_M(X)=\begin{vmatrix} X-0{,}8 & -0{,}1\\ -0{,}2 & X-0{,}9 \end{vmatrix}=(X-0{,}8)(X-0{,}9)-0{,}02=X^2-1{,}7X+0{,}7=(X-1)(X-0{,}7).
 \]
 Les valeurs propres de $M$ sont $1$ et $0{,}7$.
 }

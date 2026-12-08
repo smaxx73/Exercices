@@ -59,16 +59,16 @@ Par exemple, la première ligne de $A+3I_5$ multipliée par la première colonne
 Le polynôme $(X+3)(X-5)$ annule $A$ ; il est scindé à racines simples, donc $A$ est diagonalisable.
 }
 
-\item \question{Sans calcul, déterminer les valeurs propres de $A$. Quelles sont les expressions possibles de $C_A(X)$, polynôme caractéristique de $A$ ?}
+\item \question{Sans calcul, déterminer les valeurs propres de $A$. Quelles sont les expressions possibles de $\chi_A(X)$, polynôme caractéristique de $A$ ?}
 \indication{Toute valeur propre est racine d'un polynôme annulateur. Pour montrer que $-3$ et $5$ sont toutes deux valeurs propres, raisonner par l'absurde à l'aide de la question 1.}
 \reponse{
 Toute valeur propre de $A$ est racine du polynôme annulateur $(X+3)(X-5)$, donc $\Sp(A)\subset\{-3,5\}$.
 
 Si $-3$ n'était pas valeur propre, $A+3I_5$ serait inversible et la relation de la question 1 donnerait $A-5I_5=0$, ce qui est faux. De même, si $5$ n'était pas valeur propre, on aurait $A+3I_5=0$, ce qui est faux. Donc $\Sp(A)=\{-3,5\}$.
 
-$C_A$ est unitaire de degré $5$ et a pour racines exactement $-3$ et $5$ :
+$\chi_A$ est unitaire de degré $5$ et a pour racines exactement $-3$ et $5$ :
 \[
-C_A(X)=(X+3)^k(X-5)^{5-k}\qquad\text{avec } k\in\{1,2,3,4\}.
+\chi_A(X)=(X+3)^k(X-5)^{5-k}\qquad\text{avec } k\in\{1,2,3,4\}.
 \]
 }
 
@@ -82,14 +82,14 @@ Notons $C_1,\dots,C_5$ les colonnes de $A+3I_5$. On a $C_2=-C_1$ et $C_4=C_3$, d
 par le théorème du rang. Comme $A$ est diagonalisable, $\dim E_{-3}+\dim E_5=5$, d'où $\dim\Ker(A-5I_5)=3$.
 }
 
-\item \question{Sans calcul, préciser $C_A(X)$. Retrouver ce résultat en étudiant la trace de $A$.}
+\item \question{Sans calcul, préciser $\chi_A(X)$. Retrouver ce résultat en étudiant la trace de $A$.}
 \indication{Pour une matrice diagonalisable, la multiplicité d'une valeur propre est égale à la dimension du sous-espace propre associé.}
 \reponse{
 $A$ étant diagonalisable, la multiplicité de chaque valeur propre est la dimension du sous-espace propre : $-3$ est double et $5$ est triple, donc
 \[
-C_A(X)=(X+3)^2(X-5)^3 .
+\chi_A(X)=(X+3)^2(X-5)^3 .
 \]
-\emph{Vérification par la trace.} Avec $C_A(X)=(X+3)^k(X-5)^{5-k}$, la somme des valeurs propres vaut $-3k+5(5-k)=25-8k$. Or $\Tr A=-11+13+5-3+5=9$, donc $25-8k=9$, soit $k=2$ : on retrouve $C_A(X)=(X+3)^2(X-5)^3$.
+\emph{Vérification par la trace.} Avec $\chi_A(X)=(X+3)^k(X-5)^{5-k}$, la somme des valeurs propres vaut $-3k+5(5-k)=25-8k$. Or $\Tr A=-11+13+5-3+5=9$, donc $25-8k=9$, soit $k=2$ : on retrouve $\chi_A(X)=(X+3)^2(X-5)^3$.
 }
 
 \item \question{En considérant la matrice $A+3I_5$, déterminer une base de $\Ker(A-5I_5)$. De même, en considérant $A-5I_5$, déterminer une base de $\Ker(A+3I_5)$.}

@@ -23,25 +23,25 @@ en utilisant le théorème de Cayley-Hamilton.
 }
 
 \begin{enumerate}
-\item \question{Calculer le polynôme caractéristique $C_M(X)$ de $M$.}
+\item \question{Calculer le polynôme caractéristique $\chi_M(X)$ de $M$.}
 \indication{Développer $\det(XI_3-M)$ selon la deuxième ligne, qui contient un zéro.}
 \reponse{
 En développant selon la deuxième ligne :
 \[
-C_M(X)=\begin{vmatrix} X-5 & 1 & -9\\ -3 & X-4 & 0\\ -1 & -1 & X-1 \end{vmatrix}
+\chi_M(X)=\begin{vmatrix} X-5 & 1 & -9\\ -3 & X-4 & 0\\ -1 & -1 & X-1 \end{vmatrix}
 =3\begin{vmatrix}1&-9\\-1&X-1\end{vmatrix}+(X-4)\begin{vmatrix}X-5&-9\\-1&X-1\end{vmatrix}.
 \]
 Or $\begin{vmatrix}1&-9\\-1&X-1\end{vmatrix}=X-10$ et $\begin{vmatrix}X-5&-9\\-1&X-1\end{vmatrix}=X^2-6X-4$, donc
 \[
-C_M(X)=3X-30+X^3-10X^2+20X+16=X^3-10X^2+23X-14=(X-1)(X-2)(X-7).
+\chi_M(X)=3X-30+X^3-10X^2+20X+16=X^3-10X^2+23X-14=(X-1)(X-2)(X-7).
 \]
-On contrôle : $\Tr M=10$ et $\det M=-C_M(0)=14$.
+On contrôle : $\Tr M=10$ et $\det M=-\chi_M(0)=14$.
 }
 
 \item \question{En déduire $M^{-1}$.}
-\indication{Écrire $C_M(M)=0$, isoler le terme constant et mettre $M$ en facteur.}
+\indication{Écrire $\chi_M(M)=0$, isoler le terme constant et mettre $M$ en facteur.}
 \reponse{
-D'après le théorème de Cayley-Hamilton, $C_M(M)=0$ :
+D'après le théorème de Cayley-Hamilton, $\chi_M(M)=0$ :
 \[
 M^3-10M^2+23M-14I_3=0
 \quad\Longleftrightarrow\quad

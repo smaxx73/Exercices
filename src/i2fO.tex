@@ -1,16 +1,16 @@
-% Source : feuille « MATH 7 Exercices 1 2026-2027 », exercice 10 (réf. EspVect16).
+% Source : feuille « MATH 7 Exercices 1 2026-2027 », exercice 10 (réf. EspVect16). Adapté pour la séance 2 : les calculs sont remplacés autant que possible par des arguments de dimension.
 \uuid{i2fO}
-\titre{Deux plans et une droite de $\R^3$}
+\titre{Deux plans et une droite de $\R^3$ : raisonner sur les dimensions}
 \auteur{}
 \datecreate{2026-12-03}
 \niveau{L1}
 \module{Algèbre}
 \chapitre{Espace vectoriel}
-\sousChapitre{Somme directe}
+\sousChapitre{Dimension}
 \organisation{AMSCC}
 \difficulte{2}
-\theme{plans et droites vectoriels, intersection, réunion, sous-espaces supplémentaires}
-% Durée estimée : 30 min
+\theme{dimension, formule de Grassmann, intersection de deux plans, sous-espaces supplémentaires}
+% Durée estimée : 25 min
 
 \contenu{
 
@@ -21,30 +21,46 @@ P_1=\bigl\{(x,y,z)\in\R^3 \;\big|\; x-y+z=0\bigr\},\qquad
 P_2=\bigl\{(x,y,z)\in\R^3 \;\big|\; x+y+z=0\bigr\},
 \]
 \[
-D_3=\bigl\{(u,2u,2u) \;\big|\; u\in\R\bigr\}.
+D_3=\Vect\bigl((1,2,2)\bigr).
 \]
+Dans cet exercice, on cherche à limiter les calculs en s'appuyant sur les dimensions.
 }
 
 \begin{enumerate}
-\item \question{Déterminer les dimensions de $P_1$, $P_2$, $D_3$ et $P_1\cap P_2$, et trouver une base de chacun d'eux.}
-\indication{Exprimer une inconnue en fonction des autres dans chaque équation pour obtenir une famille génératrice, puis vérifier qu'elle est libre. Pour $P_1\cap P_2$, résoudre le système des deux équations.}
+\item \question{Donner une base et la dimension de $P_1$, de $P_2$ et de $D_3$.}
+\indication{Exprimer une inconnue en fonction des deux autres : on obtient deux vecteurs générateurs, dont il reste à vérifier qu'ils ne sont pas colinéaires.}
 \reponse{
-\emph{$P_1$.} $x-y+z=0\iff y=x+z$, donc $P_1=\{(x,x+z,z)\}=\{x(1,1,0)+z(0,1,1)\}$. La famille $\bigl((1,1,0),(0,1,1)\bigr)$ engendre $P_1$ et est libre (deux vecteurs non colinéaires : la première coordonnée du second est nulle, pas celle du premier, et le second n'est pas nul). C'est une base de $P_1$ et $\dim P_1=2$.
+\emph{$P_1$.} $x-y+z=0\iff y=x+z$, donc $P_1=\{x(1,1,0)+z(0,1,1)\mid x,z\in\R\}=\Vect\bigl((1,1,0),(0,1,1)\bigr)$. Ces deux vecteurs ne sont pas colinéaires : ils forment une base de $P_1$ et $\dim P_1=2$.
 
-\emph{$P_2$.} $x+y+z=0\iff x=-y-z$, donc $P_2=\{y(-1,1,0)+z(-1,0,1)\}$. La famille $\bigl((-1,1,0),(-1,0,1)\bigr)$, formée de deux vecteurs non colinéaires, est une base de $P_2$ et $\dim P_2=2$.
+\emph{$P_2$.} $x+y+z=0\iff x=-y-z$, donc $P_2=\Vect\bigl((-1,1,0),(-1,0,1)\bigr)$, deux vecteurs non colinéaires : $\dim P_2=2$.
 
-\emph{$D_3$.} $D_3=\{u(1,2,2)\mid u\in\R\}=\Vect\bigl((1,2,2)\bigr)$ ; le vecteur $(1,2,2)$ est non nul, c'est une base de $D_3$ et $\dim D_3=1$.
+\emph{$D_3$.} Le vecteur $(1,2,2)$ est non nul : il forme une base de $D_3$ et $\dim D_3=1$.
 
-\emph{$P_1\cap P_2$.} On résout
-\[
-\begin{cases} x-y+z=0\\ x+y+z=0\end{cases}
-\iff
-\begin{cases} y=0\\ x+z=0\end{cases}
-\]
-(par différence puis somme des deux équations). Donc $P_1\cap P_2=\{(x,0,-x)\mid x\in\R\}=\Vect\bigl((1,0,-1)\bigr)$, de base $\bigl((1,0,-1)\bigr)$ et de dimension $1$.
+Plus généralement, une équation linéaire non triviale définit dans $\R^3$ un sous-espace de dimension $3-1=2$ : un plan.
 }
 
-\item \question{Écrire le vecteur $(3,2,1)$ comme somme d'un vecteur de $P_1$ et d'un vecteur de $D_3$.}
+\item \question{Sans résoudre de système, montrer que $\dim(P_1\cap P_2)\geq1$. Montrer ensuite que $P_1\neq P_2$ et en déduire que $\dim(P_1\cap P_2)=1$. Donner enfin une base de $P_1\cap P_2$ et déterminer $P_1+P_2$.}
+\indication{Formule de Grassmann, en remarquant que $P_1+P_2\subset\R^3$. Si $\dim(P_1\cap P_2)=2$, comparer $P_1\cap P_2$ à $P_1$ et à $P_2$. Pour la base, il suffit alors de trouver un seul vecteur non nul commun aux deux plans.}
+\reponse{
+\emph{Minoration.} $P_1+P_2$ est un sous-espace de $\R^3$, donc $\dim(P_1+P_2)\leq3$. Par la formule de Grassmann,
+\[
+\dim(P_1\cap P_2)=\dim P_1+\dim P_2-\dim(P_1+P_2)\geq2+2-3=1 .
+\]
+
+\emph{Valeur exacte.} Le vecteur $(1,1,0)$ appartient à $P_1$ mais pas à $P_2$ (car $1+1+0\neq0$) : $P_1\neq P_2$. Si l'on avait $\dim(P_1\cap P_2)=2$, le sous-espace $P_1\cap P_2$, inclus dans $P_1$ et de même dimension, serait égal à $P_1$ ; de même il serait égal à $P_2$, d'où $P_1=P_2$, ce qui est faux. Comme $P_1\cap P_2\subset P_1$ impose $\dim(P_1\cap P_2)\leq2$, on obtient $\dim(P_1\cap P_2)=1$.
+
+\emph{Base.} Le vecteur $(1,0,-1)$ vérifie les deux équations et n'est pas nul. Comme $P_1\cap P_2$ est une droite, $\bigl((1,0,-1)\bigr)$ en est une base.
+
+\emph{Somme.} $\dim(P_1+P_2)=2+2-1=3$, donc $P_1+P_2=\R^3$.
+}
+
+\item \question{Montrer que $\R^3=P_1\oplus D_3$ en n'effectuant qu'une seule vérification.}
+\indication{Comparer $\dim P_1+\dim D_3$ à $\dim\R^3$ : il suffit alors de montrer que l'intersection est réduite à $\{0\}$, ou que $(1,2,2)\notin P_1$.}
+\reponse{
+On a $\dim P_1+\dim D_3=2+1=3=\dim\R^3$. Il suffit donc de vérifier que $P_1\cap D_3=\{0\}$. Comme $D_3$ est une droite, $P_1\cap D_3$ vaut $\{0\}$ ou $D_3$ ; et $(1,2,2)\notin P_1$ car $1-2+2=1\neq0$. Donc $P_1\cap D_3=\{0\}$, la somme est directe et, par égalité des dimensions, $P_1\oplus D_3=\R^3$.
+}
+
+\item \question{Écrire le vecteur $(3,2,1)$ comme somme d'un vecteur de $P_1$ et d'un vecteur de $D_3$. Pourquoi cette écriture est-elle unique ?}
 \indication{Chercher $u\in\R$ tel que $(3,2,1)-u(1,2,2)$ appartienne à $P_1$.}
 \reponse{
 On cherche $u$ tel que $(3-u,\,2-2u,\,1-2u)\in P_1$ :
@@ -53,35 +69,19 @@ On cherche $u$ tel que $(3-u,\,2-2u,\,1-2u)\in P_1$ :
 \]
 D'où
 \[
-(3,2,1)=\underbrace{(1,-2,-3)}_{\in P_1}+\underbrace{(2,4,4)}_{\in D_3},
+(3,2,1)=\underbrace{(1,-2,-3)}_{\in P_1}+\underbrace{(2,4,4)}_{\in D_3}.
 \]
-et l'on vérifie que $1-(-2)+(-3)=0$.
+L'écriture est unique parce que la somme $P_1+D_3$ est directe (question 3) ; on le voit aussi dans le calcul, qui donne une seule valeur de $u$.
 }
 
-\item \question{Montrer que $P_1$ et $D_3$ sont supplémentaires dans $\R^3$, c'est-à-dire que $\R^3=P_1\oplus D_3$.}
-\indication{Calculer $P_1\cap D_3$, puis conclure avec les dimensions (ou reprendre le calcul de la question 2 avec un vecteur quelconque).}
+\item \question{Plus généralement, soit $w=(a,b,c)$ un vecteur non nul et $D=\Vect(w)$. À quelle condition sur $a$, $b$, $c$ a-t-on $\R^3=P_1\oplus D$ ? Le plan $P_2$ admet-il un supplémentaire commun avec $P_1$ ?}
+\indication{Reprendre le raisonnement de la question 3 avec un vecteur quelconque.}
 \reponse{
-Un vecteur $u(1,2,2)$ de $D_3$ appartient à $P_1$ si et seulement si $u-2u+2u=u=0$. Donc $P_1\cap D_3=\{0\}$ et la somme $P_1+D_3$ est directe. Sa dimension vaut alors $\dim P_1+\dim D_3=2+1=3=\dim\R^3$, donc $P_1\oplus D_3=\R^3$.
-
-On peut aussi procéder comme à la question 2 : pour $(x,y,z)\in\R^3$, le vecteur $(x,y,z)-u(1,2,2)$ appartient à $P_1$ si et seulement si $x-y+z-u=0$, soit $u=x-y+z$ ; la décomposition existe et est unique.
-}
-
-\item \question{La réunion $P_1\cup P_2$ est-elle un sous-espace vectoriel de $\R^3$ ?}
-\indication{Chercher un vecteur de $P_1$ et un vecteur de $P_2$ dont la somme n'appartient ni à $P_1$ ni à $P_2$.}
-\reponse{
-Non. Le vecteur $a=(1,1,0)$ appartient à $P_1$ et le vecteur $b=(-1,1,0)$ appartient à $P_2$, donc tous deux appartiennent à $P_1\cup P_2$. Mais $a+b=(0,2,0)$ ne vérifie ni $0-2+0=0$ ni $0+2+0=0$ : $a+b\notin P_1\cup P_2$. La réunion n'est pas stable par addition, ce n'est donc pas un sous-espace vectoriel.
-
-Plus généralement, la réunion de deux sous-espaces vectoriels n'est un sous-espace vectoriel que si l'un est contenu dans l'autre.
-}
-
-\item \question{Déterminer $\Vect(P_1\cup P_2)$.}
-\indication{Le sous-espace engendré par $P_1\cup P_2$ est la somme $P_1+P_2$ ; utiliser la formule de Grassmann.}
-\reponse{
-Le sous-espace engendré par $P_1\cup P_2$ est le plus petit sous-espace contenant $P_1$ et $P_2$, c'est-à-dire $P_1+P_2$. Par la formule de Grassmann et la question 1,
+Comme à la question 3, $\dim P_1+\dim D=3$, donc $\R^3=P_1\oplus D$ si et seulement si $P_1\cap D=\{0\}$, c'est-à-dire $w\notin P_1$ :
 \[
-\dim(P_1+P_2)=\dim P_1+\dim P_2-\dim(P_1\cap P_2)=2+2-1=3.
+\R^3=P_1\oplus D\iff a-b+c\neq0 .
 \]
-Comme $P_1+P_2$ est un sous-espace de $\R^3$ de dimension $3$, on obtient $\Vect(P_1\cup P_2)=\R^3$.
+De même, $\R^3=P_2\oplus D\iff a+b+c\neq0$. Une droite $D=\Vect(w)$ est donc un supplémentaire commun à $P_1$ et $P_2$ dès que $a-b+c\neq0$ et $a+b+c\neq0$ : par exemple $D_3$ ($1-2+2=1$ et $1+2+2=5$), ou $\Vect\bigl((1,0,0)\bigr)$. Un sous-espace admet en général une infinité de supplémentaires.
 }
 \end{enumerate}
 }

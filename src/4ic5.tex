@@ -1,4 +1,4 @@
-% Source : feuille « MATH 7 Exercices 1 2026-2027 », exercice 1 (réf. EspVect03). Reprise de l'exercice Exo7 n° 999 (legall).
+% Source : feuille « MATH 7 Exercices 1 2026-2027 », exercice 1 (réf. EspVect03). Reprise de l'exercice Exo7 n° 999 (legall). Questions 1 et 2 ajoutées pour s'approprier les lois.
 \uuid{4ic5}
 \titre{Une structure d'espace vectoriel inhabituelle sur $\R_+^*\times\R$}
 %\exo7id{999}
@@ -11,7 +11,7 @@
 \organisation{exo7}
 \difficulte{2}
 \theme{axiomes d'espace vectoriel, vecteur nul, colinéarité}
-% Durée estimée : 25 min
+% Durée estimée : 35 min
 
 \contenu{
 
@@ -26,8 +26,42 @@ pour tous $(a,b),(c,d)\in E$ et tout $\lambda\in\R$.
 }
 
 \begin{enumerate}
-\item \question{Vérifier que $(E,\oplus,\odot)$ est un $\R$-espace vectoriel. Quel est son vecteur nul ?}
-\indication{Vérifier d'abord que les deux lois sont bien à valeurs dans $E$. Le vecteur nul $0_E$ est l'élément neutre pour $\oplus$ : ce n'est pas $(0,0)$, qui n'appartient d'ailleurs pas à $E$.}
+\item \question{Pour se familiariser avec ces lois, calculer
+\[
+(2,3)\oplus(5,-1),\qquad 3\odot(2,1),\qquad (-1)\odot(4,5),\qquad 0\odot(7,2).
+\]
+Que remarque-t-on sur le dernier résultat ?}
+\indication{Appliquer les définitions : on multiplie les premières coordonnées et on ajoute les secondes ; la loi externe élève la première coordonnée à la puissance $\lambda$.}
+\reponse{
+\[
+(2,3)\oplus(5,-1)=(2\times5,\;3-1)=(10,2),\qquad 3\odot(2,1)=(2^3,\;3)=(8,3),
+\]
+\[
+(-1)\odot(4,5)=\bigl(4^{-1},\;-5\bigr)=\Bigl(\frac14,-5\Bigr),\qquad 0\odot(7,2)=(7^0,\;0)=(1,0).
+\]
+Le dernier résultat ne dépend pas du vecteur de départ : $0\odot(a,b)=(1,0)$ pour tout $(a,b)\in E$. Dans un espace vectoriel, $0\odot u$ est le vecteur nul : on s'attend donc à ce que $0_E=(1,0)$, et non $(0,0)$, qui n'appartient d'ailleurs pas à $E$.
+}
+
+\item \question{Soient $u=(2,1)$, $v=(3,1)$ et $\lambda=2$. Calculer $\lambda\odot(u\oplus v)$ et $(\lambda\odot u)\oplus(\lambda\odot v)$. Démontrer ensuite que, pour tous $\lambda\in\R$ et $u,v\in E$,
+\[
+\lambda\odot(u\oplus v)=(\lambda\odot u)\oplus(\lambda\odot v).
+\]}
+\indication{Poser $u=(a,b)$ et $v=(c,d)$, calculer séparément les deux membres et comparer coordonnée par coordonnée. Utiliser $(ac)^{\lambda}=a^{\lambda}c^{\lambda}$.}
+\reponse{
+\emph{Sur l'exemple.} $u\oplus v=(6,2)$, donc $2\odot(u\oplus v)=(36,4)$. D'autre part $2\odot u=(4,2)$ et $2\odot v=(9,2)$, d'où $(2\odot u)\oplus(2\odot v)=(36,4)$. Les deux résultats coïncident.
+
+\emph{En général.} Pour $u=(a,b)$, $v=(c,d)$ dans $E$ et $\lambda\in\R$ :
+\[
+\lambda\odot(u\oplus v)=\lambda\odot(ac,\,b+d)=\bigl((ac)^{\lambda},\,\lambda(b+d)\bigr)=\bigl(a^{\lambda}c^{\lambda},\,\lambda b+\lambda d\bigr),
+\]
+\[
+(\lambda\odot u)\oplus(\lambda\odot v)=(a^{\lambda},\lambda b)\oplus(c^{\lambda},\lambda d)=\bigl(a^{\lambda}c^{\lambda},\,\lambda b+\lambda d\bigr).
+\]
+Les deux membres sont égaux : c'est l'axiome de distributivité de la loi externe par rapport à $\oplus$.
+}
+
+\item \question{Vérifier les autres axiomes, et en déduire que $(E,\oplus,\odot)$ est un $\R$-espace vectoriel. Quel est son vecteur nul ?}
+\indication{Vérifier d'abord que les deux lois sont bien à valeurs dans $E$. Le vecteur nul $0_E$ est l'élément neutre pour $\oplus$ : la question 1 suggère sa valeur.}
 \reponse{
 Les lois sont bien définies : si $a,c>0$ alors $ac>0$ et $a^{\lambda}>0$.
 
@@ -38,7 +72,7 @@ Les lois sont bien définies : si $a,c>0$ alors $ac>0$ et $a^{\lambda}>0$.
   \item $1\odot(a,b)=(a^1,b)=(a,b)$ ;
   \item $\lambda\odot\bigl(\mu\odot(a,b)\bigr)=\bigl((a^{\mu})^{\lambda},\lambda\mu b\bigr)=(a^{\lambda\mu},\lambda\mu b)=(\lambda\mu)\odot(a,b)$ ;
   \item $(\lambda+\mu)\odot(a,b)=(a^{\lambda+\mu},(\lambda+\mu)b)=(a^{\lambda}a^{\mu},\lambda b+\mu b)=\bigl(\lambda\odot(a,b)\bigr)\oplus\bigl(\mu\odot(a,b)\bigr)$ ;
-  \item $\lambda\odot\bigl((a,b)\oplus(c,d)\bigr)=\bigl((ac)^{\lambda},\lambda(b+d)\bigr)=(a^{\lambda}c^{\lambda},\lambda b+\lambda d)=\bigl(\lambda\odot(a,b)\bigr)\oplus\bigl(\lambda\odot(c,d)\bigr)$.
+  \item $\lambda\odot\bigl((a,b)\oplus(c,d)\bigr)=\bigl(\lambda\odot(a,b)\bigr)\oplus\bigl(\lambda\odot(c,d)\bigr)$ : démontré à la question 2.
 \end{itemize}
 Ainsi $(E,\oplus,\odot)$ est un $\R$-espace vectoriel, de vecteur nul $0_E=(1,0)$.
 }

@@ -1,4 +1,4 @@
-% Source : feuille « MATH 7 Exercices 3 2026-2027 », exercice 13 (réf. Réduc34).
+% Source : feuille « MATH 7 Exercices 3 2026-2027 », exercice 13 (réf. Réduc34). Dernière assertion (corps de base) ajoutée pour MATH7.
 \uuid{1jgw}
 \titre{Vrai ou faux sur la diagonalisation}
 \auteur{}
@@ -9,8 +9,8 @@
 \sousChapitre{Autre}
 \organisation{AMSCC}
 \difficulte{2}
-\theme{vrai ou faux, diagonalisabilité, matrices semblables, vecteurs propres, contre-exemples}
-% Durée estimée : 30 min
+\theme{vrai ou faux, corps de base, diagonalisabilité, matrices semblables, vecteurs propres, contre-exemples}
+% Durée estimée : 35 min
 
 \contenu{
 
@@ -62,7 +62,7 @@ et $D^2$ est diagonale (de coefficients diagonaux les carrés de ceux de $D$). D
 \item \question{Si $A$ et $B$ sont deux matrices semblables diagonalisables, alors elles ont mêmes valeurs propres et mêmes vecteurs propres.}
 \indication{Deux matrices semblables ont le même polynôme caractéristique. Pour les vecteurs propres, comparer $\operatorname{diag}(1,2)$ et une matrice triangulaire bien choisie.}
 \reponse{
-\textbf{Faux.} Les valeurs propres sont bien les mêmes : si $B=Q^{-1}AQ$, alors $C_B=C_A$. Mais les vecteurs propres changent en général. Par exemple
+\textbf{Faux.} Les valeurs propres sont bien les mêmes : si $B=Q^{-1}AQ$, alors $\chi_B=\chi_A$. Mais les vecteurs propres changent en général. Par exemple
 \[
 A=\begin{pmatrix} 1 & 0\\ 0 & 2 \end{pmatrix}\qquad\text{et}\qquad B=\begin{pmatrix} 1 & 1\\ 0 & 2 \end{pmatrix}
 \]
@@ -74,5 +74,11 @@ sont diagonalisables (deux valeurs propres distinctes $1$ et $2$) et semblables,
 \reponse{
 \textbf{Vrai.} Les vecteurs $v_1,v_2,v_3$ sont non nuls : ce sont des vecteurs propres de $g$ associés aux valeurs propres $0$, $2$ et $4$, qui sont distinctes. Une famille de vecteurs propres associés à des valeurs propres deux à deux distinctes est libre. La famille $(v_1,v_2,v_3)$ est donc libre et formée de $3$ vecteurs de $\R^3$, espace de dimension $3$ : c'est une base de $\R^3$ (et $g$ est diagonalisable).
 }
+\item \question{Toute matrice de $\mathcal{M}_2(\R)$ admet au moins une valeur propre réelle.}
+\indication{Penser à la matrice d'une rotation du plan d'angle $\pi/2$ : quel vecteur non nul pourrait-elle envoyer sur un multiple de lui-même ?}
+\reponse{
+\textbf{Faux.} La matrice $R=\begin{pmatrix}0&-1\\1&0\end{pmatrix}$ de la rotation d'angle $\pi/2$ a pour polynôme caractéristique $\chi_R(X)=X^2+1$, qui n'a pas de racine réelle : $R$ n'a aucune valeur propre réelle, donc n'est pas diagonalisable sur $\R$. Géométriquement, une rotation d'angle $\pi/2$ ne laisse invariante aucune droite. En revanche, sur $\C$, $R$ a deux valeurs propres distinctes $i$ et $-i$ : elle est diagonalisable dans $\mathcal{M}_2(\C)$. Les valeurs propres dépendent donc du corps de base.
+}
+
 \end{enumerate}
 }

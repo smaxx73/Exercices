@@ -1,0 +1,94 @@
+% Reprise partielle de l'exercice Exo7 n° 2608 (delaunay) : trigonalisation par la méthode du cours (choix adapté de V3) ; décomposition de Dunford et exponentielle de matrice retirées.
+\uuid{N21k}
+\titre{Réduire une matrice d'ordre 3, puis résoudre $X'=AX$}
+%\exo7id{2608}
+\auteur{delaunay}
+\datecreate{2026-12-04}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Réduction d'endomorphisme}
+\sousChapitre{Trigonalisation}
+\organisation{exo7}
+\difficulte{2}
+\theme{matrice non diagonalisable, trigonalisation, matrice de passage, système différentiel linéaire}
+% Durée estimée : 30 min
+
+\contenu{
+
+\texte{
+On considère la matrice
+\[
+A=\begin{pmatrix}1&0&0\\1&-1&0\\-1&2&-1\end{pmatrix}.
+\]
+}
+
+\begin{enumerate}
+\item \question{Calculer et factoriser le polynôme caractéristique de $A$.}
+\indication{La matrice est triangulaire inférieure.}
+\reponse{
+$XI_3-A$ est triangulaire inférieure, donc son déterminant est le produit de ses coefficients diagonaux :
+\[
+\chi_A(X)=(X-1)(X+1)^2 .
+\]
+$A$ a pour valeurs propres $1$ (simple) et $-1$ (double).
+}
+
+\item \question{Déterminer les sous-espaces propres $E_1$ et $E_{-1}$. La matrice $A$ est-elle diagonalisable ?}
+\indication{Comparer $\dim E_{-1}$ à la multiplicité de $-1$.}
+\reponse{
+\[
+(x,y,z)\in E_1\iff\begin{cases}x-2y=0\\-x+2y-2z=0\end{cases}\iff\begin{cases}x=2y\\z=0\end{cases},
+\qquad E_1=\Vect\bigl((2,1,0)\bigr).
+\]
+\[
+A+I_3=\begin{pmatrix}2&0&0\\1&0&0\\-1&2&0\end{pmatrix},\qquad
+(x,y,z)\in E_{-1}\iff\begin{cases}2x=0\\x=0\\-x+2y=0\end{cases}\iff x=y=0,
+\qquad E_{-1}=\Vect\bigl((0,0,1)\bigr).
+\]
+$\dim E_{-1}=1<2$, multiplicité de $-1$ : $A$ n'est pas diagonalisable.
+}
+
+\item \question{On pose $V_1=(2,1,0)$ et $V_2=(0,0,2)$. Déterminer un vecteur $V_3$ tel que $(A+I_3)V_3=V_2$, puis montrer que $(V_1,V_2,V_3)$ est une base de $\R^3$.}
+\indication{Résoudre le système $(A+I_3)V_3=V_2$ ; il a une infinité de solutions, en choisir une simple.}
+\reponse{
+Pour $V_3=(x,y,z)$, $(A+I_3)V_3=(2x,\;x,\;-x+2y)$, et l'égalité avec $(0,0,2)$ donne $x=0$ et $y=1$, $z$ quelconque. On choisit $V_3=(0,1,0)$.
+
+La matrice $P$ dont les colonnes sont $V_1$, $V_2$, $V_3$ a pour déterminant
+\[
+\det P=\begin{vmatrix}2&0&0\\1&0&1\\0&2&0\end{vmatrix}=2\begin{vmatrix}0&1\\2&0\end{vmatrix}=-4\neq0,
+\]
+donc $(V_1,V_2,V_3)$ est une base de $\R^3$.
+}
+
+\item \question{Calculer $AV_1$, $AV_2$ et $AV_3$ en fonction de $V_1$, $V_2$, $V_3$. En déduire une matrice $T$ triangulaire supérieure telle que $A=PTP^{-1}$, où $P$ est la matrice de passage de la base canonique à $(V_1,V_2,V_3)$.}
+\indication{$V_1$ et $V_2$ sont des vecteurs propres. Pour $V_3$, la relation $(A+I_3)V_3=V_2$ s'écrit $AV_3=V_2-V_3$.}
+\reponse{
+$AV_1=V_1$ et $AV_2=-V_2$ ($V_1$ et $V_2$ sont des vecteurs propres), et $AV_3=V_2-V_3$. Dans la base $(V_1,V_2,V_3)$, l'endomorphisme associé à $A$ a donc pour matrice
+\[
+T=\begin{pmatrix}1&0&0\\0&-1&1\\0&0&-1\end{pmatrix},
+\qquad
+P=\begin{pmatrix}2&0&0\\1&0&1\\0&2&0\end{pmatrix},
+\qquad A=PTP^{-1}.
+\]
+On peut le vérifier sans calculer $P^{-1}$, en contrôlant que $AP=PT$.
+}
+
+\item \question{On cherche les fonctions dérivables $X:\R\to\R^3$ telles que $X'=AX$. On pose $Y=P^{-1}X=(y_1,y_2,y_3)$. Montrer que $Y'=TY$, résoudre ce système en commençant par la dernière équation, et en déduire les solutions $X$.}
+\indication{Le système $Y'=TY$ est triangulaire. Pour l'équation $y_2'=-y_2+y_3$, chercher la dérivée de $t\mapsto e^{t}y_2(t)$.}
+\reponse{
+Comme $P$ est constante, $Y'=P^{-1}X'=P^{-1}AX=P^{-1}(PTP^{-1})PY=TY$, c'est-à-dire
+\[
+\begin{cases}y_1'=y_1\\y_2'=-y_2+y_3\\y_3'=-y_3.\end{cases}
+\]
+\begin{itemize}
+  \item $y_3(t)=c\,e^{-t}$ et $y_1(t)=a\,e^{t}$, avec $a,c\in\R$.
+  \item $y_2'+y_2=c\,e^{-t}$ équivaut à $\bigl(e^{t}y_2\bigr)'=c$, soit $e^{t}y_2(t)=ct+b$ : $y_2(t)=(b+ct)\,e^{-t}$, $b\in\R$.
+\end{itemize}
+Enfin $X=PY=y_1V_1+y_2V_2+y_3V_3$ :
+\[
+X(t)=\begin{pmatrix}2a\,e^{t}\\a\,e^{t}+c\,e^{-t}\\2(b+ct)\,e^{-t}\end{pmatrix},\qquad a,b,c\in\R .
+\]
+Le terme $t\,e^{-t}$, qui n'apparaît jamais lorsque $A$ est diagonalisable, est la trace de la non-diagonalisabilité.
+}
+\end{enumerate}
+}

@@ -1,0 +1,76 @@
+% Exercice rédigé pour MATH7 : diagonalisation d'une matrice 2x2 par la méthode « Obtenir des valeurs propres sans calculer \chi_A » du polycopié.
+\uuid{ZecC}
+\titre{Diagonaliser à la main une matrice $2\times2$}
+\auteur{}
+\datecreate{2026-12-04}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Réduction d'endomorphisme}
+\sousChapitre{Diagonalisation}
+\organisation{AMSCC}
+\difficulte{1}
+\theme{valeur propre, vecteur propre, somme des lignes, trace, relation entre colonnes, diagonalisation}
+% Durée estimée : 20 min
+
+\contenu{
+
+\texte{
+On considère les matrices
+\[
+A=\begin{pmatrix}1&2\\3&0\end{pmatrix}
+\qquad\text{et}\qquad
+B=\begin{pmatrix}4&-2\\1&1\end{pmatrix}.
+\]
+}
+
+\begin{enumerate}
+\item \question{Calculer $A\begin{pmatrix}1\\1\end{pmatrix}$. En déduire une valeur propre $\lambda_1$ de $A$ et un vecteur propre associé.}
+\indication{Que vaut la somme des coefficients de chaque ligne de $A$ ?}
+\reponse{
+\[
+A\begin{pmatrix}1\\1\end{pmatrix}=\begin{pmatrix}1+2\\3+0\end{pmatrix}=\begin{pmatrix}3\\3\end{pmatrix}=3\begin{pmatrix}1\\1\end{pmatrix}.
+\]
+Le vecteur $V_1=(1,1)$ est non nul : c'est un vecteur propre de $A$ associé à la valeur propre $\lambda_1=3$. Cela se lisait sur la matrice : chaque ligne de $A$ a pour somme $3$.
+}
+
+\item \question{Une matrice $2\times2$ a au plus deux valeurs propres, et lorsqu'elle en a deux, $\lambda_1$ et $\lambda_2$, on a $\Tr A=\lambda_1+\lambda_2$ et $\det A=\lambda_1\lambda_2$. En déduire l'autre valeur propre $\lambda_2$ de $A$, puis contrôler avec le déterminant.}
+\indication{$\Tr A$ est la somme des coefficients diagonaux.}
+\reponse{
+$\Tr A=1+0=1$, donc $\lambda_2=1-3=-2$. Contrôle : $\lambda_1\lambda_2=3\times(-2)=-6=1\times0-2\times3=\det A$.
+}
+
+\item \question{Écrire $A-\lambda_2I_2$ et trouver une relation entre ses colonnes. En déduire un vecteur propre $V_2$ associé à $\lambda_2$.}
+\indication{Si $C_1$ et $C_2$ sont les colonnes d'une matrice $M$, alors $M\begin{pmatrix}x\\y\end{pmatrix}=xC_1+yC_2$.}
+\reponse{
+\[
+A+2I_2=\begin{pmatrix}3&2\\3&2\end{pmatrix}.
+\]
+Ses colonnes vérifient $2C_1-3C_2=0$, donc $(A+2I_2)\begin{pmatrix}2\\-3\end{pmatrix}=2C_1-3C_2=0$. Le vecteur $V_2=(2,-3)$ est un vecteur propre associé à $-2$. Contrôle : $A\begin{pmatrix}2\\-3\end{pmatrix}=\begin{pmatrix}-4\\6\end{pmatrix}=-2\begin{pmatrix}2\\-3\end{pmatrix}$.
+}
+
+\item \question{Justifier que $A$ est diagonalisable, puis donner une matrice $P$ inversible et une matrice $D$ diagonale telles que $A=PDP^{-1}$. Vérifier le résultat en calculant $AP$ et $PD$, sans calculer $P^{-1}$.}
+\indication{Deux vecteurs propres non colinéaires de $\R^2$ forment une base de vecteurs propres.}
+\reponse{
+$V_1=(1,1)$ et $V_2=(2,-3)$ ne sont pas colinéaires : ils forment une base de $\R^2$ constituée de vecteurs propres, donc $A$ est diagonalisable, avec
+\[
+P=\begin{pmatrix}1&2\\1&-3\end{pmatrix},\qquad D=\begin{pmatrix}3&0\\0&-2\end{pmatrix}.
+\]
+Vérification : $AP=\begin{pmatrix}3&-4\\3&6\end{pmatrix}=PD$. Comme $P$ est inversible, $AP=PD$ équivaut à $A=PDP^{-1}$.
+}
+
+\item \question{Diagonaliser $B$ par la même méthode.}
+\indication{Reprendre les trois étapes : somme des lignes, trace, relation entre les colonnes de $B-\lambda_2I_2$.}
+\reponse{
+\emph{Première valeur propre.} Chaque ligne de $B$ a pour somme $2$ : $B\begin{pmatrix}1\\1\end{pmatrix}=2\begin{pmatrix}1\\1\end{pmatrix}$, donc $2$ est valeur propre, de vecteur propre $W_1=(1,1)$.
+
+\emph{Seconde valeur propre.} $\Tr B=5$, donc $\lambda_2=5-2=3$ ; contrôle : $2\times3=6=4+2=\det B$.
+
+\emph{Vecteur propre.} $B-3I_2=\begin{pmatrix}1&-2\\1&-2\end{pmatrix}$ : ses colonnes vérifient $2C_1+C_2=0$, donc $W_2=(2,1)$ est vecteur propre associé à $3$. Contrôle : $B\begin{pmatrix}2\\1\end{pmatrix}=\begin{pmatrix}6\\3\end{pmatrix}=3\begin{pmatrix}2\\1\end{pmatrix}$.
+
+\emph{Conclusion.} $W_1$ et $W_2$ ne sont pas colinéaires, donc $B=QD'Q^{-1}$ avec
+\[
+Q=\begin{pmatrix}1&2\\1&1\end{pmatrix},\qquad D'=\begin{pmatrix}2&0\\0&3\end{pmatrix}.
+\]
+}
+\end{enumerate}
+}

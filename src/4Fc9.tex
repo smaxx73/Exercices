@@ -1,0 +1,67 @@
+% Reprise de l'exercice Exo7 n° 853 (ridde, correction S. Ruette) : résolution guidée par la diagonalisation, rédigée pour MATH7.
+\uuid{4Fc9}
+\titre{Un système différentiel linéaire}
+%\exo7id{853}
+\auteur{ridde}
+\datecreate{2026-12-04}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Réduction d'endomorphisme}
+\sousChapitre{Applications}
+\organisation{exo7}
+\difficulte{2}
+\theme{système différentiel linéaire, diagonalisation, condition initiale}
+% Durée estimée : 25 min
+
+\contenu{
+
+\texte{
+On cherche les fonctions dérivables $x,y:\R\to\R$ telles que
+\[
+\begin{cases}x'(t)=x(t)+y(t)\\y'(t)=3x(t)-y(t)\end{cases}
+\qquad\text{et}\qquad
+\begin{cases}x(0)=2\\y(0)=-2.\end{cases}
+\]
+}
+
+\begin{enumerate}
+\item \question{Écrire le système sous la forme $X'(t)=AX(t)$, en précisant $X(t)$ et la matrice $A$.}
+\reponse{
+$X(t)=\begin{pmatrix}x(t)\\y(t)\end{pmatrix}$ et $A=\begin{pmatrix}1&1\\3&-1\end{pmatrix}$.
+}
+
+\item \question{Diagonaliser $A$ : déterminer une matrice $P$ inversible et une matrice $D$ diagonale telles que $A=PDP^{-1}$.}
+\indication{$\Tr A=0$ et $\det A=-4$ donnent directement le polynôme caractéristique.}
+\reponse{
+$\chi_A(X)=X^2-(\Tr A)X+\det A=X^2-4=(X-2)(X+2)$. Les valeurs propres $2$ et $-2$ sont distinctes, donc $A$ est diagonalisable.
+\begin{itemize}
+  \item $A-2I_2=\begin{pmatrix}-1&1\\3&-3\end{pmatrix}$ : $E_2$ est la droite $y=x$, de base $V_1=(1,1)$.
+  \item $A+2I_2=\begin{pmatrix}3&1\\3&1\end{pmatrix}$ : $E_{-2}$ est la droite $y=-3x$, de base $V_2=(1,-3)$.
+\end{itemize}
+Avec $P=\begin{pmatrix}1&1\\1&-3\end{pmatrix}$ et $D=\begin{pmatrix}2&0\\0&-2\end{pmatrix}$, on a $A=PDP^{-1}$.
+}
+
+\item \question{On pose $Y(t)=P^{-1}X(t)=\begin{pmatrix}u(t)\\v(t)\end{pmatrix}$. Montrer que $Y'=DY$, puis en déduire $u$ et $v$.}
+\indication{$P$ est constante, donc $Y'=P^{-1}X'$. On obtient deux équations scalaires $z'=\lambda z$.}
+\reponse{
+Comme $P$ ne dépend pas de $t$, $Y'=P^{-1}X'=P^{-1}AX=P^{-1}(PDP^{-1})PY=DY$. Ainsi $u'=2u$ et $v'=-2v$, d'où
+\[
+u(t)=c_1e^{2t},\qquad v(t)=c_2e^{-2t},\qquad c_1,c_2\in\R .
+\]
+}
+
+\item \question{En déduire toutes les solutions du système, puis celle qui vérifie la condition initiale.}
+\indication{$X=PY=u\,V_1+v\,V_2$. La condition initiale donne un système linéaire en $c_1$, $c_2$.}
+\reponse{
+$X(t)=PY(t)=c_1e^{2t}\begin{pmatrix}1\\1\end{pmatrix}+c_2e^{-2t}\begin{pmatrix}1\\-3\end{pmatrix}$, c'est-à-dire
+\[
+x(t)=c_1e^{2t}+c_2e^{-2t},\qquad y(t)=c_1e^{2t}-3c_2e^{-2t},\qquad c_1,c_2\in\R .
+\]
+La condition initiale s'écrit $c_1+c_2=2$ et $c_1-3c_2=-2$, d'où $c_2=1$ et $c_1=1$. L'unique solution est
+\[
+x(t)=e^{2t}+e^{-2t},\qquad y(t)=e^{2t}-3e^{-2t}.
+\]
+On vérifie : $x'=2e^{2t}-2e^{-2t}=x+y$ et $y'=2e^{2t}+6e^{-2t}=3x-y$.
+}
+\end{enumerate}
+}

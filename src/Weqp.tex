@@ -1,0 +1,85 @@
+% Reprise partielle de l'exercice Exo7 n° 1094 (legall) : cas n = 3, questions de changement de base ajoutées pour MATH7.
+\uuid{Weqp}
+\titre{Un endomorphisme de $\R_3[X]$ et deux bases}
+%\exo7id{1094}
+\auteur{legall}
+\datecreate{2026-12-04}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Matrice d'une application linéaire}
+\organisation{exo7}
+\difficulte{2}
+\theme{espace de polynômes, matrice d'un endomorphisme, noyau, image, matrice de passage, changement de base}
+% Durée estimée : 30 min
+
+\contenu{
+
+\texte{
+Soit $E=\R_3[X]$, muni de sa base canonique $\mathcal{B}=(1,X,X^2,X^3)$. Pour $P\in E$, on pose
+\[
+f(P)=P(X+1)+P(X-1)-2P(X).
+\]
+}
+
+\begin{enumerate}
+\item \question{Montrer que $f$ est un endomorphisme de $E$.}
+\indication{Vérifier la linéarité, puis que $f(P)$ est encore un polynôme de degré au plus $3$.}
+\reponse{
+Pour $P,Q\in E$ et $\lambda,\mu\in\R$, en évaluant terme à terme,
+\[
+f(\lambda P+\mu Q)=\lambda\bigl(P(X+1)+P(X-1)-2P(X)\bigr)+\mu\bigl(Q(X+1)+Q(X-1)-2Q(X)\bigr)=\lambda f(P)+\mu f(Q).
+\]
+Si $\deg P\le3$, alors $P(X+1)$ et $P(X-1)$ sont aussi de degré au plus $3$, donc $f(P)\in E$. Ainsi $f$ est un endomorphisme de $E$.
+}
+
+\item \question{Calculer $f(1)$, $f(X)$, $f(X^2)$, $f(X^3)$ et en déduire la matrice $A=\Mat_{\mathcal{B}}(f)$.}
+\indication{Développer $(X+1)^k+(X-1)^k$ : les termes de degré de même parité que $k$ se doublent, les autres s'annulent.}
+\reponse{
+\[
+f(1)=1+1-2=0,\qquad f(X)=(X+1)+(X-1)-2X=0,
+\]
+\[
+f(X^2)=(X+1)^2+(X-1)^2-2X^2=2,\qquad f(X^3)=(X+1)^3+(X-1)^3-2X^3=6X.
+\]
+En plaçant en colonnes les coordonnées de ces images dans $\mathcal{B}$ :
+\[
+A=\begin{pmatrix}0&0&2&0\\0&0&0&6\\0&0&0&0\\0&0&0&0\end{pmatrix}.
+\]
+}
+
+\item \question{Déterminer une base de $\Ker f$ et une base de $\Im f$. Que remarque-t-on ? En déduire $f\circ f$.}
+\indication{Lire le rang sur la matrice, puis utiliser le théorème du rang.}
+\reponse{
+Les colonnes non nulles de $A$, $(2,0,0,0)$ et $(0,6,0,0)$, ne sont pas colinéaires : $\rg f=2$, et $\Im f=\Vect(f(X^2),f(X^3))=\Vect(2,6X)=\Vect(1,X)=\R_1[X]$.
+
+Par le théorème du rang, $\dim\Ker f=4-2=2$. Comme $f(1)=f(X)=0$ et que $(1,X)$ est libre, $\Ker f=\Vect(1,X)=\R_1[X]$.
+
+On remarque que $\Ker f=\Im f$. Pour tout $P\in E$, $f(P)\in\Im f=\Ker f$, donc $f(f(P))=0$ : $f\circ f=0$. On le vérifie sur la matrice : $A^2=0$.
+}
+
+\item \question{On considère la famille $\mathcal{B}'=\Bigl(1,\;X,\;\dfrac{X^2}{2},\;\dfrac{X^3}{6}\Bigr)$. Justifier que c'est une base de $E$ et écrire la matrice de passage $P$ de $\mathcal{B}$ à $\mathcal{B}'$.}
+\indication{Les colonnes de $P$ sont les coordonnées des vecteurs de $\mathcal{B}'$ dans $\mathcal{B}$.}
+\reponse{
+Les quatre polynômes sont de degrés échelonnés $0,1,2,3$, donc la famille est libre ; comme elle a $4=\dim E$ éléments, c'est une base de $E$. La matrice de passage est
+\[
+P=\begin{pmatrix}1&0&0&0\\0&1&0&0\\0&0&1/2&0\\0&0&0&1/6\end{pmatrix}.
+\]
+}
+
+\item \question{Calculer $A'=\Mat_{\mathcal{B}'}(f)$ de deux façons : directement, puis par la formule de changement de base.}
+\indication{Directement : calculer l'image de chaque vecteur de $\mathcal{B}'$ et l'exprimer dans $\mathcal{B}'$. Par la formule : $A'=P^{-1}AP$, avec $P$ diagonale donc facile à inverser.}
+\reponse{
+\emph{Directement.} Par linéarité, $f(1)=0$, $f(X)=0$, $f\bigl(\frac{X^2}{2}\bigr)=\frac12\cdot2=1$ et $f\bigl(\frac{X^3}{6}\bigr)=\frac16\cdot6X=X$. Dans la base $\mathcal{B}'$ :
+\[
+A'=\begin{pmatrix}0&0&1&0\\0&0&0&1\\0&0&0&0\\0&0&0&0\end{pmatrix}.
+\]
+\emph{Par la formule.} $P^{-1}=\operatorname{diag}(1,1,2,6)$ et
+\[
+AP=\begin{pmatrix}0&0&1&0\\0&0&0&1\\0&0&0&0\\0&0&0&0\end{pmatrix},\qquad
+P^{-1}AP=\begin{pmatrix}0&0&1&0\\0&0&0&1\\0&0&0&0\\0&0&0&0\end{pmatrix}.
+\]
+Les deux calculs donnent bien la même matrice, plus simple que $A$.
+}
+\end{enumerate}
+}

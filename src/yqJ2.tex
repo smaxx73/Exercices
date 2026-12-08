@@ -1,0 +1,89 @@
+% Variante de l'exercice nvqM sans recours au polynôme minimal (questions reformulées avec des polynômes annulateurs). Source de nvqM : feuille « MATH 7 Exercices 3 2026-2027 », exercice 17 (réf. Réduc94). Reprise de l'exercice Exo7 n° 2586 (delaunay).
+\uuid{yqJ2}
+\titre{Polynôme annulateur et diagonalisabilité selon un paramètre}
+%\exo7id{2586}
+\auteur{delaunay}
+\datecreate{2026-12-08}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Réduction d'endomorphisme}
+\sousChapitre{Polynôme annulateur}
+\organisation{exo7}
+\difficulte{2}
+\theme{polynôme caractéristique, polynôme annulateur, rang, discussion selon un paramètre, diagonalisabilité}
+% Durée estimée : 30 min
+
+\contenu{
+
+\texte{
+Soient $\alpha\in\R$ et la matrice
+\[
+A_\alpha=\begin{pmatrix} -1 & 0 & \alpha+1\\ 1 & -2 & 0\\ -1 & 1 & \alpha \end{pmatrix}.
+\]
+}
+
+\begin{enumerate}
+\item \question{Montrer que le polynôme caractéristique de $A_\alpha$ est $\chi_{A_\alpha}(X)=(X+1)^2(X-\alpha+1)$.}
+\indication{Développer $\det(XI_3-A_\alpha)$ selon la première ligne, puis factoriser par $X+1$.}
+\reponse{
+En développant selon la première ligne :
+\[
+\chi_{A_\alpha}(X)=\begin{vmatrix} X+1 & 0 & -(\alpha+1)\\ -1 & X+2 & 0\\ 1 & -1 & X-\alpha \end{vmatrix}
+=(X+1)(X+2)(X-\alpha)-(\alpha+1)\begin{vmatrix}-1&X+2\\1&-1\end{vmatrix}.
+\]
+Le dernier déterminant vaut $1-(X+2)=-(X+1)$, donc
+\[
+\chi_{A_\alpha}(X)=(X+1)\bigl[(X+2)(X-\alpha)+\alpha+1\bigr]=(X+1)\bigl[X^2+(2-\alpha)X+1-\alpha\bigr].
+\]
+Le trinôme s'annule en $X=-1$ ($1-2+\alpha+1-\alpha=0$) ; le produit de ses racines vaut $1-\alpha$, donc l'autre racine est $\alpha-1$ :
+\[
+\chi_{A_\alpha}(X)=(X+1)^2(X-\alpha+1).
+\]
+}
+
+\item \question{Selon la valeur de $\alpha$, donner le spectre de $A_\alpha$, en précisant la multiplicité des valeurs propres dans le polynôme caractéristique.}
+\indication{Distinguer le cas où $\alpha-1=-1$.}
+\reponse{
+\begin{itemize}
+  \item Si $\alpha\neq0$ : $\Sp(A_\alpha)=\{-1,\ \alpha-1\}$, avec $-1$ valeur propre double et $\alpha-1$ valeur propre simple.
+  \item Si $\alpha=0$ : $\chi_{A_0}(X)=(X+1)^3$ et $\Sp(A_0)=\{-1\}$, valeur propre triple.
+\end{itemize}
+}
+
+\item \question{Calculer $(A_\alpha+I_3)\bigl(A_\alpha+(1-\alpha)I_3\bigr)$.}
+\indication{Écrire les deux matrices puis effectuer le produit ligne par ligne ; mettre $\alpha+1$ en facteur.}
+\reponse{
+\[
+A_\alpha+I_3=\begin{pmatrix} 0 & 0 & \alpha+1\\ 1 & -1 & 0\\ -1 & 1 & \alpha+1 \end{pmatrix},
+\qquad
+A_\alpha+(1-\alpha)I_3=\begin{pmatrix} -\alpha & 0 & \alpha+1\\ 1 & -1-\alpha & 0\\ -1 & 1 & 1 \end{pmatrix}.
+\]
+La première ligne du produit est $(\alpha+1)(-1,1,1)$ ; la deuxième est $(-\alpha-1,\ 1+\alpha,\ \alpha+1)$ ; la troisième est
+$\bigl(\alpha+1-\alpha-1,\ -1-\alpha+\alpha+1,\ -\alpha-1+\alpha+1\bigr)=(0,0,0)$. Ainsi
+\[
+(A_\alpha+I_3)\bigl(A_\alpha+(1-\alpha)I_3\bigr)=(\alpha+1)\begin{pmatrix} -1 & 1 & 1\\ -1 & 1 & 1\\ 0 & 0 & 0 \end{pmatrix}.
+\]
+Ce produit est nul si et seulement si $\alpha=-1$.
+}
+
+\item \question{On suppose $\alpha=-1$. Déduire de la question précédente que $A_{-1}$ est diagonalisable.}
+\indication{La question 3 fournit un polynôme annulateur de $A_{-1}$ : est-il scindé à racines simples ?}
+\reponse{
+Pour $\alpha=-1$, la question 3 donne $(A_{-1}+I_3)(A_{-1}+2I_3)=0$ : le polynôme $(X+1)(X+2)$ annule $A_{-1}$. Il est scindé à racines simples, donc $A_{-1}$ est diagonalisable.
+}
+
+\item \question{On suppose $\alpha\neq-1$. Calculer le rang de $A_\alpha+I_3$ et en déduire la dimension de $E_{-1}$. La matrice $A_\alpha$ est-elle diagonalisable ?}
+\indication{Comparer la troisième ligne de $A_\alpha+I_3$ à la différence des deux premières. Comparer ensuite $\dim E_{-1}$ à la multiplicité de $-1$ (question 2).}
+\reponse{
+\[
+A_\alpha+I_3=\begin{pmatrix} 0 & 0 & \alpha+1\\ 1 & -1 & 0\\ -1 & 1 & \alpha+1 \end{pmatrix}.
+\]
+La troisième ligne est la différence des deux premières, et les deux premières ne sont pas colinéaires car $\alpha+1\neq0$ : $\rg(A_\alpha+I_3)=2$, donc $\dim E_{-1}=3-2=1$.
+\begin{itemize}
+  \item Si $\alpha\notin\{-1,0\}$, $-1$ est valeur propre double et $\dim E_{-1}=1<2$ : $A_\alpha$ n'est pas diagonalisable.
+  \item Si $\alpha=0$, $-1$ est valeur propre triple et $\dim E_{-1}=1<3$ : $A_0$ n'est pas diagonalisable.
+\end{itemize}
+En résumé, $A_\alpha$ est diagonalisable si et seulement si $\alpha=-1$.
+}
+\end{enumerate}
+}

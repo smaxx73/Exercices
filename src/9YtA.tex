@@ -1,0 +1,79 @@
+% Reprise partielle de l'exercice Exo7 n° 927 (cousquer) : huit des trente-deux applications, énoncés reformulés, indications et corrigés rédigés pour MATH7.
+\uuid{9YtA}
+\titre{Applications linéaires ou non}
+%\exo7id{927}
+\auteur{cousquer}
+\datecreate{2026-12-04}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Application linéaire}
+\sousChapitre{Autre}
+\organisation{exo7}
+\difficulte{1}
+\theme{application linéaire, contre-exemple}
+% Durée estimée : 15 min
+
+\contenu{
+
+\texte{
+On note $\mathcal{C}$ l'espace vectoriel des fonctions continues de $[0,1]$ dans $\R$, et $\mathcal{C}^1$ celui des fonctions de classe $C^1$ sur $[0,1]$. Dire si chacune des applications suivantes est linéaire. Justifier par une preuve ou par un contre-exemple.
+}
+
+\begin{enumerate}
+\item \question{$f_1:\R\to\R$, $x\mapsto 4x-3$.}
+\indication{Une application linéaire envoie $0$ sur $0$.}
+\reponse{
+$f_1(0)=-3\neq0$ : $f_1$ n'est pas linéaire (c'est une application affine).
+}
+
+\item \question{$f_2:\R^2\to\R^2$, $(x,y)\mapsto(y,x)$.}
+\indication{Vérifier directement $f(\lambda u+\mu v)=\lambda f(u)+\mu f(v)$, ou reconnaître une application de la forme $X\mapsto AX$.}
+\reponse{
+Pour $u=(x,y)$, $v=(x',y')$ et $\lambda,\mu\in\R$ :
+\[
+f_2(\lambda u+\mu v)=(\lambda y+\mu y',\lambda x+\mu x')=\lambda(y,x)+\mu(y',x')=\lambda f_2(u)+\mu f_2(v).
+\]
+$f_2$ est linéaire : c'est la symétrie par rapport à la droite $y=x$, de matrice $\begin{pmatrix}0&1\\1&0\end{pmatrix}$ dans la base canonique.
+}
+
+\item \question{$f_3:\R^3\to\R^2$, $(x,y,z)\mapsto\bigl(2x-3y+z,\;x-y+\tfrac13z\bigr)$.}
+\indication{Chaque coordonnée de l'image est une combinaison linéaire de $x$, $y$, $z$, sans terme constant.}
+\reponse{
+$f_3(X)=AX$ avec $A=\begin{pmatrix}2&-3&1\\1&-1&1/3\end{pmatrix}$, et $X\mapsto AX$ est linéaire : $A(\lambda X+\mu Y)=\lambda AX+\mu AY$. $f_3$ est linéaire.
+}
+
+\item \question{$f_4:\R^2\to\R$, $(x,y)\mapsto xy$.}
+\indication{Comparer $f_4(2u)$ et $2f_4(u)$.}
+\reponse{
+Pour $u=(1,1)$ : $f_4(2u)=f_4(2,2)=4$, alors que $2f_4(u)=2$. $f_4$ n'est pas linéaire.
+}
+
+\item \question{$f_5:\R^2\to\R$, $(x,y)\mapsto\sqrt{3x^2+5y^2}$.}
+\indication{Comparer $f_5(-u)$ et $-f_5(u)$.}
+\reponse{
+Pour $u=(1,0)$ : $f_5(-u)=\sqrt3$, alors que $-f_5(u)=-\sqrt3$. $f_5$ n'est pas linéaire.
+}
+
+\item \question{$f_6:\mathcal{C}\to\R$, $f\mapsto f(3/4)$.}
+\indication{Revenir à la définition de la somme de deux fonctions et du produit d'une fonction par un réel.}
+\reponse{
+Pour $f,g\in\mathcal{C}$ et $\lambda,\mu\in\R$, par définition des opérations sur les fonctions,
+\[
+f_6(\lambda f+\mu g)=(\lambda f+\mu g)(3/4)=\lambda f(3/4)+\mu g(3/4)=\lambda f_6(f)+\mu f_6(g).
+\]
+$f_6$ est linéaire : c'est une forme linéaire sur $\mathcal{C}$ (l'évaluation en $3/4$).
+}
+
+\item \question{$D:\mathcal{C}^1\to\mathcal{C}$, $f\mapsto f'$.}
+\indication{Utiliser la linéarité de la dérivation.}
+\reponse{
+La dérivée d'une fonction de classe $C^1$ est continue, donc $D$ est bien à valeurs dans $\mathcal{C}$. Pour $f,g\in\mathcal{C}^1$ et $\lambda,\mu\in\R$ : $D(\lambda f+\mu g)=(\lambda f+\mu g)'=\lambda f'+\mu g'=\lambda D(f)+\mu D(g)$. $D$ est linéaire.
+}
+
+\item \question{$M:\mathcal{C}\to\R$, $f\mapsto\max_{t\in[0,1]}f(t)$.}
+\indication{Tester $f$ et $-f$ pour une fonction $f$ simple, par exemple $f(t)=t$.}
+\reponse{
+Pour $f(t)=t$ : $M(f)=1$ et $M(-f)=\max_{t\in[0,1]}(-t)=0$, alors que $-M(f)=-1$. Donc $M(-f)\neq-M(f)$ : $M$ n'est pas linéaire.
+}
+\end{enumerate}
+}

@@ -1,0 +1,71 @@
+% Reprise partielle de l'exercice Exo7 n° 2609 (delaunay) : première question, découpée et guidée pour MATH7.
+\uuid{j6Pp}
+\titre{Diagonalisable ou non selon un paramètre}
+%\exo7id{2609}
+\auteur{delaunay}
+\datecreate{2026-12-04}
+\niveau{L1}
+\module{Algèbre}
+\chapitre{Réduction d'endomorphisme}
+\sousChapitre{Diagonalisation}
+\organisation{exo7}
+\difficulte{2}
+\theme{polynôme caractéristique, sous-espace propre, multiplicité, matrice non diagonalisable, paramètre}
+% Durée estimée : 20 min
+
+\contenu{
+
+\texte{
+Pour $a\in\R$, on considère la matrice
+\[
+A=\begin{pmatrix}0&1&0\\0&a&0\\0&a-2&2\end{pmatrix}.
+\]
+}
+
+\begin{enumerate}
+\item \question{Calculer le polynôme caractéristique de $A$ et donner ses valeurs propres.}
+\indication{Développer $\det(XI_3-A)$ suivant la première colonne, ou suivant la dernière.}
+\reponse{
+En développant suivant la troisième colonne, puis la première :
+\[
+\chi_A(X)=\begin{vmatrix}X&-1&0\\0&X-a&0\\0&2-a&X-2\end{vmatrix}=(X-2)\begin{vmatrix}X&-1\\0&X-a\end{vmatrix}=X(X-a)(X-2).
+\]
+Les valeurs propres de $A$ sont $0$, $a$ et $2$.
+}
+
+\item \question{On suppose $a\notin\{0,2\}$. Montrer sans calcul supplémentaire que $A$ est diagonalisable.}
+\indication{Combien $A$ a-t-elle de valeurs propres distinctes ?}
+\reponse{
+Si $a\notin\{0,2\}$, $A\in\mathcal{M}_3(\R)$ a trois valeurs propres distinctes $0$, $a$, $2$ : elle est diagonalisable. Chaque sous-espace propre est alors une droite.
+}
+
+\item \question{On suppose $a=0$. Déterminer le sous-espace propre $E_0$. La matrice $A$ est-elle diagonalisable ?}
+\indication{$0$ est alors valeur propre double : comparer $\dim E_0$ à sa multiplicité.}
+\reponse{
+Pour $a=0$, $\chi_A(X)=X^2(X-2)$ : $0$ est valeur propre double et $2$ valeur propre simple. On a
+\[
+A=\begin{pmatrix}0&1&0\\0&0&0\\0&-2&2\end{pmatrix},\qquad
+(x,y,z)\in E_0=\Ker A\iff\begin{cases}y=0\\-2y+2z=0\end{cases}\iff y=z=0 .
+\]
+Donc $E_0=\Vect\bigl((1,0,0)\bigr)$ est une droite : $\dim E_0=1<2$, multiplicité de $0$. La matrice $A$ n'est pas diagonalisable. (De façon équivalente : $\dim E_0+\dim E_2=1+1=2<3$, on ne peut pas former une base de $\R^3$ de vecteurs propres.)
+}
+
+\item \question{On suppose $a=2$. Déterminer le sous-espace propre $E_2$. La matrice $A$ est-elle diagonalisable ? Si oui, donner une matrice $P$ inversible et une matrice $D$ diagonale telles que $A=PDP^{-1}$.}
+\indication{$2$ est cette fois valeur propre double : calculer le rang de $A-2I_3$.}
+\reponse{
+Pour $a=2$, $\chi_A(X)=X(X-2)^2$ : $2$ est valeur propre double. On a
+\[
+A-2I_3=\begin{pmatrix}-2&1&0\\0&0&0\\0&0&0\end{pmatrix},
+\]
+de rang $1$, donc $\dim E_2=3-1=2$ : $E_2$ est le plan d'équation $y=2x$, de base $\bigl((1,2,0),(0,0,1)\bigr)$. Par ailleurs $E_0=\Ker A=\Vect\bigl((1,0,0)\bigr)$. Comme $\dim E_0+\dim E_2=3$, $A$ est diagonalisable, avec par exemple
+\[
+P=\begin{pmatrix}1&1&0\\0&2&0\\0&0&1\end{pmatrix},\qquad D=\begin{pmatrix}0&0&0\\0&2&0\\0&0&2\end{pmatrix}.
+\]
+}
+
+\item \question{Conclure : pour quelles valeurs de $a$ la matrice $A$ est-elle diagonalisable ?}
+\reponse{
+$A$ est diagonalisable si et seulement si $a\neq0$. Une valeur propre multiple n'empêche donc pas, à elle seule, la diagonalisation : seule compte la dimension du sous-espace propre.
+}
+\end{enumerate}
+}
