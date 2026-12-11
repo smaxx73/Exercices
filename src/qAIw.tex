@@ -52,4 +52,26 @@ Concevoir un réseau de neurones qui réalise la fonction $\R \to \R$ suivante :
 \end{tikzpicture}	
 \end{center}
 }
+	\reponse{
+		Le graphique représente un créneau de hauteur $3$ entre $2$ et $4$.
+		Les valeurs aux points de saut n'étant pas précisées sur le dessin,
+		on choisit $F(2)=3$ et $F(4)=0$, soit $F(x)=3\mathbf{1}_{[2,4[}(x)$.
+
+		On utilise la fonction seuil $H(t)=1$ si $t\geq 0$ et $H(t)=0$ sinon.
+		Une couche cachée de deux neurones calcule
+		\[
+			h_1(x)=H(x-2),\qquad h_2(x)=H(x-4).
+		\]
+		Les poids d'entrée valent donc $1$ pour les deux neurones et leurs biais
+		sont respectivement $-2$ et $-4$. Un neurone de sortie à activation
+		identité, de poids $(3,-3)$ et de biais nul, donne
+		\[
+			F(x)=3h_1(x)-3h_2(x).
+		\]
+
+		Pour $x<2$, les deux neurones sont inactifs et la sortie vaut $0$.
+		Pour $2\leq x<4$, seul le premier neurone est actif et la sortie vaut $3$.
+		Pour $x\geq4$, les deux neurones sont actifs et leurs contributions
+		se compensent : la sortie vaut $0$.
+	}
 }
