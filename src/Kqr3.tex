@@ -36,9 +36,11 @@ Vrai ou faux ? Justifier chaque réponse en une phrase (par un argument ou par u
 \reponse{Vrai : la famille $(u,v,w)$ est libre et génératrice de $E$, c'est donc une base de $E$, qui a trois éléments.}
 
 \item \question{On a $\Vect(u_1,\dots,u_p)=\Vect(u_1,\dots,u_{p-1})$ si et seulement si le vecteur $u_p$ est combinaison linéaire de $u_1,\dots,u_{p-1}$.}
+\indication{Examiner séparément les deux sens de l'équivalence.}
 \reponse{Vrai. Si $u_p\in\Vect(u_1,\dots,u_{p-1})$, ce sous-espace contient $u_1,\dots,u_p$, donc aussi $\Vect(u_1,\dots,u_p)$, et l'inclusion inverse est toujours vraie. Réciproquement, si les deux sous-espaces sont égaux, $u_p\in\Vect(u_1,\dots,u_p)=\Vect(u_1,\dots,u_{p-1})$.}
 
 \item \question{On considère dans $\R^n$ une famille libre de $4$ vecteurs $(e_1,e_2,e_3,e_4)$. La famille $(2e_1+e_2,\;e_1-3e_2,\;e_4,\;e_2-e_1)$ est-elle libre ?}
+\indication{Combien de ces vecteurs appartiennent à $\Vect(e_1,e_2)$, et quelle est la dimension de ce sous-espace ?}
 \reponse{Non : les trois vecteurs $2e_1+e_2$, $e_1-3e_2$ et $e_2-e_1$ appartiennent à $\Vect(e_1,e_2)$, qui est de dimension $2$, donc ils sont liés. Explicitement,
 \[
 2(2e_1+e_2)+3(e_1-3e_2)+7(e_2-e_1)=0,
@@ -46,6 +48,7 @@ Vrai ou faux ? Justifier chaque réponse en une phrase (par un argument ou par u
 relation non triviale (avec le coefficient $0$ devant $e_4$) : la famille est liée.}
 
 \item \question{Soient $u$, $v$ et $w$ trois vecteurs d'un espace vectoriel $E$ deux à deux non colinéaires. Alors la famille $(u,v,w)$ est libre.}
+\indication{Chercher un contre-exemple avec trois vecteurs du plan.}
 \reponse{Faux : dans $\R^2$, les vecteurs $u=(1,0)$, $v=(0,1)$ et $w=(1,1)$ sont deux à deux non colinéaires, mais $w=u+v$, donc $(u,v,w)$ est liée (trois vecteurs dans un espace de dimension $2$ sont toujours liés).}
 \end{enumerate}
 }

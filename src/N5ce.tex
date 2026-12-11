@@ -39,6 +39,7 @@ et ces deux vecteurs ne sont pas colinéaires : $\dim\Im p=2$ (en accord avec le
 }
 
 \item \question{Soient $a=(0,1,1)$, $b=(1,1,1)$ et $c=(0,2,1)$. Que représentent ces vecteurs pour $\Ker p$ et $\Im p$ ?}
+\indication{Comparer ces vecteurs aux résultats de la question 1 (équations ou générateurs de $\Ker p$ et de $\Im p$).}
 \reponse{
 D'après la question 1, $(a)$ est une base de $\Ker p$ et $(b,c)$ est une base de $\Im p$.
 }
@@ -67,11 +68,13 @@ u_1=(x,\;x+2y-2z,\;x+y-z),\qquad u_2=(0,\;2z-x-y,\;2z-x-y).
 }
 
 \item \question{Exprimer $p(u)$ en fonction de $u_1$ et $u_2$.}
+\indication{Utiliser la linéarité de $p$, puis $u_2\in\Ker p$ ; calculer $p(u_1)$ pour $u_1\in\Im p$.}
 \reponse{
 On reconnaît $u_1=p(u)$ : $p(u)=u_1$. Autrement dit, $p$ conserve la composante de $u$ sur $\Im p$ et annule sa composante sur $\Ker p$. On le retrouve par linéarité : $p(u)=p(u_1)+p(u_2)=p(u_1)$ car $u_2\in\Ker p$, et $p(u_1)=u_1$ (calcul direct : pour $u_1=(x_1,y_1,z_1)$ vérifiant $x_1+y_1-2z_1=0$, on a $x_1+2y_1-2z_1=y_1$ et $x_1+y_1-z_1=z_1$).
 }
 
 \item \question{Bonus : que peut-on dire de $p\circ p(u)$ ?}
+\indication{Appliquer la question 5 au vecteur $p(u)$, qui appartient à $\Im p$.}
 \reponse{
 Comme $p(u)=u_1\in\Im p$ et que $p(u_1)=u_1$, on obtient $p\circ p(u)=p(u_1)=u_1=p(u)$ pour tout $u\in\R^3$ :
 \[
