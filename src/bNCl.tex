@@ -16,38 +16,38 @@
 
 Le notebook programme la propagation avant, la perte, la rétropropagation et la descente de gradient, puis compare des méthodes d'apprentissage.
 
-Complétez toutes les cellules marquées « À COMPLÉTER » : tant qu'un test échoue, l'implémentation est fausse. Les graines aléatoires sont fixées : les valeurs demandées ci-dessous sont celles que doit afficher votre notebook, avec les arrondis indiqués. L'écart de vérification des gradients peut varier selon l'environnement numérique ; il doit rester inférieur au seuil du test. Certaines se lisent dans la cellule « Fiche de résultats », qui demande une quinzaine de secondes ; d'autres demandent de refaire une expérience en modifiant le notebook. Rédigez vos réponses sur une feuille.}
+Complétez toutes les cellules marquées « À COMPLÉTER » : tant qu'un test échoue, l'implémentation est fausse. Les graines aléatoires sont fixées (générateur \texttt{np.random.RandomState}, dont les tirages ne dépendent pas de la version de NumPy) : les valeurs demandées ci-dessous sont celles que doit afficher votre notebook, avec les arrondis indiqués. L'écart de vérification des gradients peut varier selon l'environnement numérique ; il doit rester inférieur au seuil du test. Certaines se lisent dans la cellule « Fiche de résultats », qui demande une quinzaine de secondes ; d'autres demandent de refaire une expérience en modifiant le notebook. Rédigez vos réponses sur une feuille.}
 \begin{enumerate}
 \item \question{Quel écart relatif maximal renvoie \texttt{verifier\_gradient} pour le réseau $[3,4,2]$ à activations sigmoïdes de la fiche de résultats ? Quel ordre de grandeur doit-on attendre, et qu'indiquerait un écart de l'ordre de $10^{-2}$ ?}
-\reponse{On obtient typiquement un écart de l'ordre de $10^{-9}$ à $10^{-8}$ (par exemple $4{,}9\cdot 10^{-9}$ ou $2{,}5\cdot 10^{-8}$ selon l'environnement numérique), dû aux erreurs d'approximation et d'arrondi des différences finies centrées. On attend un écart inférieur à $10^{-5}$, sans exiger une valeur exacte. Un écart de l'ordre de $10^{-2}$ révélerait une erreur dans \texttt{arriere} (indices, facteur $1/m$, dérivée de l'activation).}
+\reponse{On obtient un écart de l'ordre de $10^{-8}$ à $10^{-7}$ (par exemple $9{,}6\cdot 10^{-8}$ ; la valeur exacte peut varier selon l'environnement numérique), dû aux erreurs d'approximation et d'arrondi des différences finies centrées. On attend un écart inférieur à $10^{-5}$, sans exiger une valeur exacte. Un écart de l'ordre de $10^{-2}$ révélerait une erreur dans \texttt{arriere} (indices, facteur $1/m$, dérivée de l'activation).}
 \item \question{On entraîne le réseau $[2,3,1]$ (activations sigmoïdes) sur le XOR avec $\eta=2$ pendant $3000$ époques, avec la graine $0$. Quelle est la perte finale, et quelles sont les quatre sorties arrondies à $10^{-2}$ ?}
-\reponse{La perte finale est $0{,}0006$ et les sorties valent $0{,}02,\ 0{,}96,\ 0{,}96,\ 0{,}05$ pour les entrées $(0,0),(1,0),(0,1),(1,1)$.}
+\reponse{La perte finale est $0{,}0016$ et les sorties valent $0{,}03,\ 0{,}94,\ 0{,}95,\ 0{,}07$ pour les entrées $(0,0),(1,0),(0,1),(1,1)$.}
 \item \question{Entraînez le réseau $[2,2,1]$ dans les mêmes conditions pour les graines $0,1,\dots,5$. Pour quelles graines la perte finale dépasse-t-elle $0{,}05$ ? Même question avec $[2,3,1]$. Que peut-on en conclure sur le rôle de l'initialisation et du nombre de neurones cachés ?}
-\reponse{Avec $[2,2,1]$, les graines $1$ et $4$ restent bloquées (pertes finales $0{,}063$ et $0{,}084$), les quatre autres atteignent $0{,}001$. Avec $[2,3,1]$, les six graines convergent (perte $0{,}001$). Avec deux neurones cachés, juste le minimum nécessaire pour le XOR, le résultat dépend de l'initialisation : la descente peut rester sur un plateau. Un neurone caché supplémentaire rend l'apprentissage fiable.}
+\reponse{Avec $[2,2,1]$, les graines $0$, $1$, $2$ et $3$ restent bloquées (pertes finales $0{,}063$, $0{,}063$, $0{,}063$ et $0{,}084$), les graines $4$ et $5$ atteignent $0{,}001$. Avec $[2,3,1]$, seule la graine $1$ reste bloquée (perte $0{,}063$) ; les cinq autres convergent (perte au plus $0{,}002$). Avec deux neurones cachés, juste le minimum nécessaire pour le XOR, le résultat dépend fortement de l'initialisation : la descente peut rester sur un plateau. Un neurone caché supplémentaire rend l'apprentissage nettement plus fiable ($5$ graines sur $6$ au lieu de $2$), sans le garantir : en pratique, on relance l'apprentissage depuis plusieurs initialisations.}
 \item \question{On considère un neurone caché ReLU suivi d'une sortie linéaire sans biais, $h=\mathrm{ReLU}(wx+b)$ et $F=v\,h$, une seule donnée $(x,t)=(1,2)$ et la perte $\tfrac12(F-t)^2$ (section « ReLU morte » du notebook). On part de $A=(w,b,v)=(-1,0,1)$ puis de $B=(1,0,1)$, avec le pas $\eta=0{,}1$. Quelle est la perte après $200$ itérations depuis $A$, puis depuis $B$ ? Quelle est alors la valeur de $w$ depuis $B$, à $10^{-2}$ près ?}
 \reponse{Depuis $A$, la perte reste égale à $2{,}000$ : aucun paramètre ne bouge, car la ReLU est inactive et tous les gradients sont nuls. Depuis $B$, elle tombe à $0{,}000$ (moins de $10^{-3}$) et $w\approx 1{,}27$.}
 \item \question{Sur les deux lunes, avec un réseau $[2,16,1]$ entraîné pendant $300$ époques, donnez la perte d'entraînement finale (à $10^{-4}$ près) et la précision de test (à $10^{-3}$ près) pour : le lot complet ($\eta=0{,}5$), les mini-lots de $32$ ($\eta=0{,}5$), et un exemple à la fois ($\eta=0{,}05$).}
 \reponse{\begin{center}
 \begin{tabular}{l|ccc}
 méthode & lot complet & mini-lots de $32$ & un exemple\\\hline
-perte d'entraînement & $0{,}0363$ & $0{,}0130$ & $0{,}0105$\\
-précision de test & $0{,}910$ & $0{,}945$ & $0{,}953$
+perte d'entraînement & $0{,}0458$ & $0{,}0123$ & $0{,}0097$\\
+précision de test & $0{,}877$ & $0{,}970$ & $0{,}968$
 \end{tabular}
 \end{center}
 À nombre d'époques égal, plus on met à jour souvent (1, 13 puis 400 mises à jour par époque), plus la perte baisse vite.}
 \item \question{Entraînez le même réseau en mini-lots de $8$ ($\eta=0{,}5$, $300$ époques, graine $0$). Combien de mises à jour par époque cela représente-t-il ? Quelle est la perte d'entraînement finale et la précision de test ? Situez le résultat par rapport aux mini-lots de $32$.}
-\reponse{Pour $400$ exemples, il y a $50$ mises à jour par époque. La perte finale est $0{,}0101$ et la précision de test $0{,}955$ : c'est un peu meilleur que les mini-lots de $32$ ($0{,}0130$ et $0{,}945$), et proche de la méthode à un exemple, pour un coût de calcul intermédiaire.}
+\reponse{Pour $400$ exemples, il y a $50$ mises à jour par époque. La perte finale est $0{,}0093$ et la précision de test $0{,}965$. La perte d'entraînement est plus basse qu'avec les mini-lots de $32$ ($0{,}0123$), mais la précision de test reste la même à un demi-point près ($0{,}970$) : mettre à jour plus souvent fait baisser plus vite la perte d'entraînement, sans gain visible en test, pour un coût de calcul intermédiaire entre les mini-lots de $32$ et la méthode à un exemple.}
 \item \question{Pour le réseau $[2,64,64,1]$ entraîné sur $30$ points bruités (voir le notebook), après combien d'époques la perte de validation est-elle minimale ? Quelle est sa valeur, et que vaut-elle après $2000$ époques ? Comparez les précisions de validation avec l'arrêt précoce et à la fin de l'entraînement.}
-\reponse{La perte de validation est minimale après $37$ époques (indice $36$ dans l'historique Python) : elle vaut $0{,}0620$, puis remonte à $0{,}0852$ à la fin des $2000$ époques, alors que la perte d'entraînement baisse globalement, avec de petites fluctuations : c'est du sur-apprentissage. La précision de validation est de $0{,}825$ avec l'arrêt précoce, contre $0{,}757$ à la fin.}
+\reponse{La perte de validation est minimale après $29$ époques (indice $28$ dans l'historique Python) : elle vaut $0{,}0703$, puis remonte à $0{,}1323$ à la fin des $2000$ époques, alors que la perte d'entraînement baisse globalement, avec de petites fluctuations : c'est du sur-apprentissage. La précision de validation est de $0{,}802$ avec l'arrêt précoce, contre $0{,}705$ à la fin.}
 \item \question{Pour $\lambda\in\{0;\,10^{-3};\,3\cdot10^{-3};\,10^{-2};\,3\cdot10^{-2}\}$, donnez la perte de validation et la précision de validation après $2000$ époques. Quelle valeur de $\lambda$ est la meilleure ? Que se passe-t-il pour $\lambda=3\cdot 10^{-2}$ ?}
 \reponse{\begin{center}
 \begin{tabular}{l|ccccc}
 $\lambda$ & $0$ & $10^{-3}$ & $3\cdot10^{-3}$ & $10^{-2}$ & $3\cdot10^{-2}$\\\hline
-perte de validation & $0{,}0852$ & $0{,}0738$ & $\mathbf{0{,}0680}$ & $0{,}0739$ & $0{,}1250$\\
-précision de validation & $0{,}757$ & $0{,}800$ & $\mathbf{0{,}813}$ & $0{,}798$ & $0{,}500$
+perte de validation & $0{,}1323$ & $0{,}1169$ & $0{,}0913$ & $\mathbf{0{,}0785}$ & $0{,}1250$\\
+précision de validation & $0{,}705$ & $0{,}725$ & $0{,}725$ & $\mathbf{0{,}803}$ & $0{,}500$
 \end{tabular}
 \end{center}
-La meilleure valeur est $\lambda=3\cdot10^{-3}$. Pour $\lambda=3\cdot10^{-2}$, la pénalisation est trop forte : les poids sont écrasés, le réseau répond $\tfrac12$ partout (perte $0{,}125$, précision $0{,}5$) : c'est du sous-apprentissage.
+La meilleure valeur est $\lambda=10^{-2}$, pour la perte comme pour la précision : la perte de validation diminue quand $\lambda$ augmente jusqu'à $10^{-2}$. Pour $\lambda=3\cdot10^{-2}$, la pénalisation est trop forte : les poids sont écrasés, le réseau répond $\tfrac12$ partout (perte $0{,}125$, précision $0{,}5$) : c'est du sous-apprentissage.
 
 Notebook corrigé : \insertnotebook{bNCl-solutions}.}
 \end{enumerate}
