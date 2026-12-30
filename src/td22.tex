@@ -6,6 +6,7 @@
 \sousChapitre{Tests d'hypothèses, intervalle de confiance}
 \theme{}
 \auteur{}
+\ia{Claude Opus 5.6 (Anthropic) ; correction (question 3 rédigée, intervalle de la question 2 rectifié) ; 2026-12-29}
 \datecreate{2025-03-20}
 \organisation{}
 
@@ -46,10 +47,15 @@ Si nous choisissons $g(\lambda) = 2\sqrt{\lambda}$, nous obtenons :
 \end{equation}
 D'où un nouvel intervalle de confiance asymptotique à 95\% :
 \begin{equation}
-    \left[ 2\sqrt{\hat{\lambda}_n} - \frac{q}{\sqrt{n}}, 2\sqrt{\hat{\lambda}_n} + \frac{q}{\sqrt{n}} \right]^2.
+    \left[ \left(\sqrt{\hat{\lambda}_n} - \frac{q}{2\sqrt{n}}\right)^2, \left(\sqrt{\hat{\lambda}_n} + \frac{q}{2\sqrt{n}}\right)^2 \right].
 \end{equation}
 }
     \item \question{Vérifier que les deux résultats sont équivalents.}
+    \reponse{
+     On reprend l'intervalle de la question 2, où $\lambda$ désigne le paramètre $\theta$, et on développe ses bornes :
+     $$\left(\sqrt{\hat{\theta}_n} \pm \frac{q}{2\sqrt{n}}\right)^2 = \hat{\theta}_n \pm q\frac{\sqrt{\hat{\theta}_n}}{\sqrt{n}}+\frac{q^2}{4n}.$$
+     On retrouve les bornes du premier intervalle, décalées toutes les deux de $\frac{q^2}{4n}$. Les deux intervalles ont donc la même longueur $2q\frac{\sqrt{\hat{\theta}_n}}{\sqrt{n}}$, d'ordre $\frac{1}{\sqrt{n}}$, et leur décalage, d'ordre $\frac1n$, est négligeable devant cette longueur quand $n \to +\infty$. Les deux résultats sont asymptotiquement équivalents.
+    }
 \end{enumerate}
 
 }

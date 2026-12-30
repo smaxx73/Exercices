@@ -7,6 +7,7 @@
 \titre{ Puissance d'une matrice à paramètres }
 \theme{calcul matriciel}
 \auteur{}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \datecreate{2024-01-31}
 \organisation{AMSCC}
 
@@ -20,9 +21,38 @@ Soit la matrice de  $M_{\alpha,\beta} = \begin{pmatrix} \alpha & 0 & -1  \\
     }
     \begin{enumerate}
     \item \question{ Montrer que pour tout $\alpha,\beta$ on a $\det(M_{\alpha,\beta})=P(\alpha)$ où $P$ est un polynôme de degré 3 à préciser, ne dépendant pas de $\beta$.  }
+    \reponse{
+     On développe par rapport à la première ligne :
+     \begin{align*}
+     \det(M_{\alpha,\beta}) &= \alpha \begin{vmatrix} \alpha & \beta \\ -1 & \alpha \end{vmatrix} - 0 + (-1) \begin{vmatrix} 2 & \alpha \\ -3-\beta & -1 \end{vmatrix} \\
+     &= \alpha(\alpha^2+\beta) - \left(-2 + \alpha(3+\beta)\right) \\
+     &= \alpha^3 + \alpha\beta + 2 - 3\alpha - \alpha\beta \\
+     &= \alpha^3 - 3\alpha + 2.
+     \end{align*}
+     Donc $\det(M_{\alpha,\beta}) = P(\alpha)$ avec $P(X) = X^3-3X+2$, de degré $3$ et indépendant de $\beta$.
+    }
     \item \question{ Vérifier que $1$ est racine de $P$.  }
+    \reponse{
+     On a $P(1) = 1 - 3 + 2 = 0$, donc $1$ est racine de $P$.
+    }
     \item \question{ Déterminer l'ensemble des valeurs de $\alpha,\beta$ pour lesquelles la matrice $M_{\alpha,\beta}$ n'est pas inversible.  }
+    \reponse{
+     La matrice $M_{\alpha,\beta}$ n'est pas inversible si et seulement si $P(\alpha) = 0$. On factorise $P$ par $X-1$ :
+     $$P(X) = (X-1)(X^2+X-2) = (X-1)^2(X+2).$$
+     Donc $M_{\alpha,\beta}$ n'est pas inversible si et seulement si $\alpha \in \{-2, 1\}$, avec $\beta \in \mathbb{R}$ quelconque.
+    }
     \item \question{ Démontrer que $M_{1,\beta}=M_{\alpha,\beta}-(\alpha-1)I_3$ o\`u $I_{3}$ est la matrice identité de $\mathcal{M}_{3}(\R)$. }
+    \reponse{
+     Retrancher $(\alpha-1)I_3$ à $M_{\alpha,\beta}$ ne modifie que les coefficients diagonaux, qui deviennent $\alpha - (\alpha-1) = 1$ :
+     $$M_{\alpha,\beta} - (\alpha-1)I_3 = \begin{pmatrix} 1 & 0 & -1 \\ 2 & 1 & \beta \\ -3-\beta & -1 & 1 \end{pmatrix} = M_{1,\beta}.$$
+    }
     \item \question{ Démontrer que pour tout $\beta \in \R,\,(M_{1,\beta})^{3}=3(M_{1,\beta})^{2}.$  }
+    \reponse{
+     On calcule d'abord
+     $$(M_{1,\beta})^2 = \begin{pmatrix} 4+\beta & 1 & -2 \\ 4-3\beta-\beta^2 & 1-\beta & 2\beta-2 \\ -8-2\beta & -2 & 4 \end{pmatrix},$$
+     puis, en multipliant à droite par $M_{1,\beta}$,
+     $$(M_{1,\beta})^3 = \begin{pmatrix} 12+3\beta & 3 & -6 \\ 12-9\beta-3\beta^2 & 3-3\beta & 6\beta-6 \\ -24-6\beta & -6 & 12 \end{pmatrix} = 3\,(M_{1,\beta})^2.$$
+     Par exemple, le premier coefficient de $(M_{1,\beta})^3$ est $(4+\beta) \times 1 + 1 \times 2 + (-2) \times (-3-\beta) = 12 + 3\beta$.
+    }
     \end{enumerate}
     }

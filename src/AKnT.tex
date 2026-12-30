@@ -6,6 +6,7 @@
 \titre{ Classification linéaire par un perceptron }
 \theme{réseaux de neurones}
 \auteur{ Maxime NGUYEN }
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \datecreate{2024-11-17}
 \organisation{ AMSCC }
 
@@ -46,4 +47,13 @@
 		
 	\end{tikzpicture}
 \end{center} }
+	\reponse{
+	 La frontière passe par les points $(-4,4)$ et $(4,0)$ : c'est la droite d'équation $y = 2-\frac{x}{2}$, soit $x+2y-4=0$. La zone bleue, au-dessus de la droite, est l'ensemble des points tels que $x+2y-4 \geq 0$.
+
+	 On choisit donc un perceptron à deux entrées $x$ et $y$, de poids $1$ et $2$, de biais $-4$, et dont la fonction d'activation est la fonction de Heaviside $H$ (avec $H(s)=1$ si $s \geq 0$ et $H(s)=0$ sinon) :
+	 $$F(x,y) = H(x+2y-4).$$
+	 On vérifie sur deux points du graphique : pour le point bleu $(1\,;\,1{,}8)$, $1+3{,}6-4 = 0{,}6 \geq 0$ donc $F=1$ ; pour le point rouge $(1\,;\,-2)$, $1-4-4 = -7<0$ donc $F=0$.
+
+	 Ce choix n'est pas unique : on peut multiplier les poids et le biais par un même réel strictement positif, ou choisir une autre droite séparant les deux nuages de points.
+	}
 }

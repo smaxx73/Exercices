@@ -7,6 +7,7 @@
 \cpge{mpsi-mp2i.procedes-sommatoires-discrets.b, pcsi.series-numeriques.b, ptsi.series-numeriques.b, bcpst2.series-reelles}
 \theme{Séries}
 \auteur{ Quentin Liard }
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \datecreate{ 2025-05-17 }
 \organisation{AMSCC}
 
@@ -18,8 +19,23 @@
 	
 	\begin{enumerate}
 	\item \question{ Si pour tout $n \in \N$, $u_n>0$ et   $\displaystyle \sum_{n \geq 0} u_n$ converge alors la série $\displaystyle \sum_{n \geq 0} \frac{u_n}{1+n^2u_n}$ converge. }
+	\reponse{
+	 \textbf{Vrai.} Pour tout $n \in \mathbb{N}$, $1+n^2u_n \geq 1$, donc
+	 $$0 < \frac{u_n}{1+n^2u_n} \leq u_n.$$
+	 Comme $\sum u_n$ converge, la série $\sum \frac{u_n}{1+n^2u_n}$ converge par comparaison de séries à termes positifs.
+	}
 \item 	\question{ Si pour tout $n \in \N^*$, $u_n = \frac{1}{n^2}$ alors la série $\displaystyle \sum_{n \geq 1} u_n$ converge et sa somme vaut $\frac{5}{4}$. }
+\reponse{
+ \textbf{Faux.} La série converge bien, car c'est une série de Riemann d'exposant $2>1$. En revanche, ses termes sont strictement positifs, donc sa somme est strictement supérieure à toutes ses sommes partielles, et
+ $$u_1 + u_2 + u_3 = 1 + \frac{1}{4} + \frac{1}{9} > \frac{5}{4}.$$
+ La somme ne vaut donc pas $\frac{5}{4}$. On peut montrer qu'elle vaut $\frac{\pi^2}{6} \approx 1{,}64$.
+}
 				\item \question{Si pour tout $n \in \N^*$, $u_n = \big(\ln\left(1+\frac{1}{n}\right)\big)^{\frac{1}{n}}$ alors la série $\displaystyle \sum_{n \geq 1} u_n$ converge. }
+				\reponse{
+				 \textbf{Faux.} On écrit $u_n = \exp\left(\frac{1}{n}\ln\left(\ln\left(1+\frac{1}{n}\right)\right)\right)$. Quand $n \to +\infty$, $\ln\left(1+\frac{1}{n}\right) = \frac{1}{n}\left(1+o(1)\right)$, donc
+				 $$\frac{1}{n}\ln\left(\ln\left(1+\frac{1}{n}\right)\right) = \frac{-\ln n + o(1)}{n} \xrightarrow[n \to +\infty]{} 0.$$
+				 Ainsi $u_n \to e^0 = 1$. Le terme général ne tend pas vers $0$ : la série diverge grossièrement.
+				}
 				
 				
 	\end{enumerate}

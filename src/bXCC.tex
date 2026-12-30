@@ -6,6 +6,7 @@
 \titre{\'Etude des zéros d'une fonction non linéaire}
 \theme{méthodes numériques}
 \auteur{Alizée GEERAERT}
+\ia{Claude Opus 5.6 (Anthropic) ; correction (algorithme rédigé, constante de Lipschitz rectifiée) ; 2026-12-29}
 \datecreate{2024-04-29}
 \organisation{AMSCC}
 \difficulte{2}
@@ -123,21 +124,30 @@ $$ }
 		\reponse{
 			On remarque que
 			$$
-			\varphi_2'(x)\leq \frac{1+e^x}{(1+e^x)^2}\leq \frac{1}{1+e^x},
+			\varphi_2'(x)\leq \frac{1+e^x}{(1+e^x)^2}= \frac{1}{1+e^x},
 			$$
 			et donc
 			$$
-			0\leq \varphi_2'(x)\leq \frac{1}{1+e}<1.
+			0\leq \varphi_2'(x)\leq \frac{1}{1+e^0}=\frac{1}{2}<1.
 			$$
 			La fonction $\varphi_2$ est donc $L$-Lipschitz sur $[0,1]$ avec 
 			$$
-			L=\frac{1}{1+e}.
+			L=\frac{1}{2}.
 			$$
 		}
 		
 		\item \question{ En d\'eduire que la suite $(x_n)$ tend vers $\ell$.}
 		\reponse{ Les propriétés (b) et (c) assure que $\varphi_2$ admet un unique point fixe et que la suite $(x_n)_n$ tend vers cet unique point fixe quelque soit $x_0$. La propriété (a) assure que cet unique point fixe est $l$.} 
 		\item \question{ Ecrire un algorithme qui donne une approximation de $\ell$ à $2^{-20}$ près. Combien faut-il d'itérations pour atteindre cette précision ?}
+		\reponse{
+		 D'après les questions précédentes, $\varphi_2$ est $\frac12$-lipschitzienne sur $[0,1]$, intervalle stable qui contient $\ell$. Pour tout $n$, $|x_{n+1}-\ell| = |\varphi_2(x_n)-\varphi_2(\ell)| \leq \frac12|x_n-\ell|$, donc par récurrence
+		 $$|x_n-\ell| \leq \frac{1}{2^n}|x_0-\ell| \leq \frac{1}{2^n}.$$
+		 Il suffit donc de $20$ itérations pour garantir une erreur inférieure à $2^{-20}$, quel que soit $x_0 \in [0,1]$ :
+		 \begin{center}\pythoncode{bXCC-point-fixe.py}\end{center}
+		 On obtient $\ell \approx 0{,}659046$.
+
+		 Cette majoration n'est pas optimale : $\varphi_2' = \varphi_2(1-\varphi_2) \leq \frac14$, donc l'erreur est même majorée par $4^{-n}$ et $10$ itérations suffisent.
+		}
 		
 	\end{enumerate}
 \end{enumerate}

@@ -7,6 +7,7 @@
 \cpge{bcpst2.variables-aleatoires-densite.a, bcpst2.variables-aleatoires-densite.c, bcpst2.theoremes-limites.b}
 \theme{Probabilité}
 \auteur{Quentin Liard}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{AMSCC}
 
 \difficulte{}
@@ -19,8 +20,23 @@ où $\theta$ est un nombre réel positif donné.
 }
 \begin{enumerate}
 \item \question{Vérifier que $f$ est bien une densité de probabilité.}
+\reponse{
+ La fonction $f$ est continue et strictement positive sur $\mathbb{R}$. On remarque que $f(x) = e^{-(x-\theta)}e^{-e^{-(x-\theta)}}$ est la dérivée de $F \colon x \mapsto e^{-e^{-(x-\theta)}}$. Donc
+ $$\int_{-\infty}^{+\infty} f(x)\,dx = \lim_{x \to +\infty} F(x)-\lim_{x \to -\infty} F(x) = 1-0 = 1,$$
+ et $f$ est une densité de probabilité.
+}
 \item \question{On pose la v.a. $Y=e^{-(X-\theta)}$. Déterminer sa loi et donner son espérance et sa variance.}
+\reponse{
+ La variable $Y$ prend des valeurs strictement positives. Pour tout $y>0$, comme la fonction $x \mapsto e^{-(x-\theta)}$ est strictement décroissante :
+ $$\mathbb{P}(Y \leq y) = \mathbb{P}\left(e^{-(X-\theta)} \leq y\right) = \mathbb{P}(X \geq \theta-\ln y) = 1-F(\theta-\ln y) = 1-e^{-e^{\ln y}} = 1-e^{-y}.$$
+ On reconnaît la fonction de répartition de la loi exponentielle de paramètre $1$. Donc $Y \sim \mathcal{E}(1)$, $\mathbb{E}(Y)=1$ et $V(Y)=1$.
+}
 \item \question{Déterminer, en justifiant, une approximation de loi de la variable aléatoire $$T_n:=\frac{1}{n}\displaystyle\sum_{i=1}^{n}e^{-(X_i-\theta)}$$.}
+\reponse{
+ Les variables $Y_i = e^{-(X_i-\theta)}$ sont indépendantes, de même loi $\mathcal{E}(1)$, d'espérance $1$ et de variance $1$. $T_n$ est leur moyenne empirique, donc $\mathbb{E}(T_n)=1$ et $V(T_n)=\frac1n$. D'après le théorème central limite,
+ $$\sqrt{n}\,(T_n-1) \xrightarrow[n \to +\infty]{\text{loi}} \mathcal{N}(0,1).$$
+ Pour $n$ grand, la loi de $T_n$ est donc approchée par la loi normale d'espérance $1$ et de variance $\frac1n$.
+}
 \end{enumerate}
 
 

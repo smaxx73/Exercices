@@ -7,6 +7,7 @@
 \titre{Etude d'une fonction}
 \theme{optimisation, fonctions de plusieurs variables}
 \auteur{}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \datecreate{2023-07-10}
 \organisation{AMSCC}
 
@@ -52,10 +53,40 @@ où $\mathcal{D} = \{ (x,y) \in \R^2 \, , \max(|x|,|y|) \leq 2\}$. }
 		\draw (0,-1.2) node[below]{$\mathcal{D}_3$} ;
 	\end{tikzpicture}
 	
+	\reponse{
+	 On a $\max(|x|,|y|) \leq 2$ si et seulement si $-2 \leq x \leq 2$ et $-2 \leq y \leq 2$. Donc $\mathcal{D} = [-2;2] \times [-2;2]$ est un carré plein, de côtés parallèles aux axes. Seul $\mathcal{D}_2$ peut représenter $\mathcal{D}$ (à l'échelle près).
+	}
 	\item \question{  L'ensemble $\mathcal{D}$ est-il ouvert dans $\R^2$ ? fermé dans $\R^2$ ? Justifier très brièvement. }
+	\reponse{
+	 L'ensemble $\mathcal{D}$ n'est pas ouvert : le point $(2,0)$ appartient à $\mathcal{D}$, mais toute boule centrée en ce point contient des points d'abscisse strictement supérieure à $2$, donc hors de $\mathcal{D}$.
+
+	 L'ensemble $\mathcal{D}$ est fermé, comme image réciproque du fermé $]-\infty;2]$ par la fonction continue $(x,y) \mapsto \max(|x|,|y|)$.
+	}
 	
 	\item\question{  Vérifier que $(0,0)$ et $(1,1)$ sont les deux seuls points critiques de $f$ dans l'intérieur du domaine  $\mathcal{D}$.  }
+	\reponse{
+	 La fonction $f$ est polynomiale, donc de classe $\mathcal{C}^1$, et
+	 $$\frac{\partial f}{\partial x}(x,y) = 3x^2 - 3y, \qquad \frac{\partial f}{\partial y}(x,y) = 3y^2 - 3x.$$
+	 Les points critiques vérifient $y = x^2$ et $x = y^2$, donc $x = x^4$, soit $x(x^3-1)=0$. Les solutions réelles sont $x=0$, qui donne $y=0$, et $x=1$, qui donne $y=1$. Les points $(0,0)$ et $(1,1)$ sont bien dans l'intérieur de $\mathcal{D}$ : ce sont les deux seuls points critiques.
+	}
 	\item \question{ La fonction $f$ admet-elle un extremum local sur l'intérieur de $\mathcal{D}$ ? }
+	\reponse{
+	 Un extremum local sur l'intérieur de $\mathcal{D}$, qui est ouvert, est nécessairement atteint en un point critique. La matrice hessienne de $f$ est
+	 $$H_f(x,y) = \begin{pmatrix} 6x & -3 \\ -3 & 6y \end{pmatrix}.$$
+	 \begin{itemize}
+	  \item En $(0,0)$ : $\det H_f(0,0) = -9 < 0$, donc $(0,0)$ est un point selle et non un extremum.
+	  \item En $(1,1)$ : $\det H_f(1,1) = 36-9 = 27 > 0$ et $6 > 0$, donc $f$ admet en $(1,1)$ un minimum local, de valeur $f(1,1) = -1$.
+	 \end{itemize}
+	 La fonction $f$ admet donc un unique extremum local sur l'intérieur de $\mathcal{D}$ : un minimum local en $(1,1)$.
+	}
 	\item \question{ Justifier que $f$ admet un maximum global sur $\mathcal{D}$ et le calculer.  }
+	\reponse{
+	 La fonction $f$ est continue sur $\mathcal{D}$, qui est fermé et borné. Elle y admet donc un maximum global. D'après la question précédente, ce maximum n'est pas atteint à l'intérieur de $\mathcal{D}$ : il est atteint sur le bord. Comme $f(x,y)=f(y,x)$, il suffit d'étudier les côtés $x=2$ et $x=-2$.
+	 \begin{itemize}
+	  \item Sur le côté $x=2$ : $\varphi(y) = f(2,y) = y^3 - 6y + 8$ et $\varphi'(y) = 3(y^2-2)$. La fonction $\varphi$ est croissante sur $[-2;-\sqrt{2}]$, décroissante sur $[-\sqrt{2};\sqrt{2}]$ et croissante sur $[\sqrt{2};2]$. Son maximum est le plus grand des nombres $\varphi(-\sqrt{2}) = 8 + 4\sqrt{2}$ et $\varphi(2) = 4$, soit $8+4\sqrt{2}$.
+	  \item Sur le côté $x=-2$ : $\psi(y) = f(-2,y) = y^3 + 6y - 8$ est croissante, de maximum $\psi(2) = 12$.
+	 \end{itemize}
+	 Comme $8+4\sqrt{2} \approx 13{,}66 > 12$, le maximum global de $f$ sur $\mathcal{D}$ vaut $8+4\sqrt{2}$. Il est atteint en $(2,-\sqrt{2})$ et, par symétrie, en $(-\sqrt{2},2)$.
+	}
 \end{enumerate}
 }

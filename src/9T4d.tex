@@ -8,6 +8,7 @@
 \cpge{mp-mpi.reduction-endomorphismes.b, pc.reduction.a, psi.reduction-endomorphismes.a, pt.reduction-endomorphismes.a, mp-mpi.reduction-endomorphismes.c, pc.reduction.b, psi.reduction-endomorphismes.b, pt.reduction-endomorphismes.b, mp-mpi.reduction-endomorphismes.g, bcpst2.valeurs-propres-vecteurs-propres.a, bcpst2.valeurs-propres-vecteurs-propres.b}
 \theme{}
 \auteur{Quentin Liard}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \datecreate{ 2026-03-05}
 \organisation{AMSCC}
 \difficulte{1}
@@ -34,12 +35,30 @@ A=
 \begin{enumerate}
 
 \item \question{Calculer le polynôme caractéristique de $A$.}
+\reponse{
+ La matrice $X I_3 - A$ est triangulaire supérieure, donc $\chi_A(X) = (X-4)^3$.
+}
 
 \item \question{Déterminer les sous-espaces propres de $A$.}
+\reponse{
+ La seule valeur propre est $4$. On a
+ $$A - 4I_3 = \begin{pmatrix} 0 & 0 & 0\\ 0 & 0 & 1\\ 0 & 0 & 0 \end{pmatrix},$$
+ donc $(x,y,z)$ appartient à $E_4 = \ker(A-4I_3)$ si et seulement si $z=0$. Ainsi $E_4 = \mathrm{Vect}\left((1,0,0),(0,1,0)\right)$, de dimension $2$.
+}
 
 \item \question{$A$ est-elle diagonalisable ?}
+\reponse{
+ La valeur propre $4$ est de multiplicité $3$, mais $\dim E_4 = 2 < 3$. Donc $A$ n'est pas diagonalisable.
+
+ Autre argument : si $A$ était diagonalisable, elle serait semblable à $4I_3$, donc égale à $4I_3$, ce qui est faux.
+}
 
 \item \question{Déterminer le polynôme minimal de $A$.}
+\reponse{
+ Le polynôme minimal divise $(X-4)^3$, il est donc de la forme $(X-4)^k$ avec $k \in \{1,2,3\}$. Or $A - 4I_3 \neq 0$ et
+ $$(A-4I_3)^2 = \begin{pmatrix} 0 & 0 & 0\\ 0 & 0 & 1\\ 0 & 0 & 0 \end{pmatrix}^2 = 0.$$
+ Le polynôme minimal de $A$ est donc $(X-4)^2$. Il n'est pas à racines simples, ce qui confirme que $A$ n'est pas diagonalisable.
+}
 
 \end{enumerate}
 

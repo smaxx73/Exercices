@@ -7,6 +7,7 @@
 \titre{Urnes, boules et indépendance}
 \theme{probabilités}
 \auteur{}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \datecreate{2023-01-24}
 \organisation{AMSCC}
 \difficulte{}
@@ -20,4 +21,10 @@ On choisit une urne au hasard et on tire successivement deux boules, avec remise
 	\item $B2$ : \og on obtient une boule blanche au second tirage\fg{}
 \end{itemize} }
 
-\question{ Les événements $B1$ et $B2$ sont-ils indépendants ? }}
+\question{ Les événements $B1$ et $B2$ sont-ils indépendants ? }
+\reponse{
+ On note $U_1$ et $U_2$ les événements « choisir la première urne » et « choisir la seconde urne », de probabilité $\frac12$ chacun. Les tirages se font avec remise dans une même urne, donc $B1$ et $B2$ sont indépendants \emph{sachant l'urne choisie}. D'après la formule des probabilités totales :
+ $$\mathbb{P}(B1) = \mathbb{P}(B2) = \frac12 \times \frac{7}{10} + \frac12 \times \frac{5}{10} = \frac35,$$
+ $$\mathbb{P}(B1 \cap B2) = \frac12 \times \left(\frac{7}{10}\right)^2 + \frac12 \times \left(\frac{5}{10}\right)^2 = \frac{37}{100}.$$
+ Or $\mathbb{P}(B1) \times \mathbb{P}(B2) = \frac{9}{25} = \frac{36}{100} \neq \frac{37}{100}$. Les événements $B1$ et $B2$ ne sont donc pas indépendants : obtenir une boule blanche au premier tirage rend plus probable le choix de la première urne.
+}}

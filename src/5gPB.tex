@@ -6,6 +6,7 @@
 \titre{\'Etude d'un schéma numérique}
 \theme{méthodes numériques, équations différentielles}
 \auteur{}
+\ia{Claude Opus 5.6 (Anthropic) ; correction de la question 3 ; 2026-12-29}
 \datecreate{2024-04-29}
 \organisation{AMSCC}
 \difficulte{}
@@ -44,6 +45,17 @@ avec $(\xi, \eta)$ un point situé sur le segment reliant les points $(x_0, y_0)
 	\item \question{ Donne le développement de Taylor-Lagrange à l'ordre $1$ de $f(t_n + \frac{h}{2}, y(t_n) + \frac{h}{2} f(t_n, y(t_n)))$ au voisinage de $(t_n,y(t_n))$. }
 	\reponse{ $$f(t_n + \frac{h}{2}, y(t_n) + \frac{h}{2} f(t_n, y(t_n))) = f(t_n, y(t_n)) + \frac{h}{2} \left( \frac{\partial f}{\partial t}(t_n, y(t_n)) + f(t_n, y(t_n)) \frac{\partial f}{\partial y}(t_n, y(t_n)) \right) + \mathcal{O}(h^2)$$ }
 	\item \question{ En déduire que le schéma de Leapfrogest consistant d'ordre au moins $1$. }
+	\reponse{
+	 On calcule l'erreur de consistance, en remplaçant $y_n$ par la solution exacte $y(t_n)$ dans le schéma :
+	 $$h\,e_n(h) = y(t_{n+1})-y(t_n)-h\,f\left(t_n+\frac{h}{2},y(t_n)+\frac{h}{2}f(t_n,y(t_n))\right).$$
+	 En dérivant $y'(t) = f(t,y(t))$, on obtient $y''(t_n) = \frac{\partial f}{\partial t}(t_n,y(t_n))+f(t_n,y(t_n))\frac{\partial f}{\partial y}(t_n,y(t_n))$. La question 2 s'écrit donc
+	 $$f\left(t_n+\frac{h}{2},y(t_n)+\frac{h}{2}f(t_n,y(t_n))\right) = f(t_n,y(t_n))+\frac{h}{2}y''(t_n)+O(h^2).$$
+	 Avec la question 1, les termes $h\,f(t_n,y(t_n))$ se compensent et il reste
+	 $$h\,e_n(h) = \frac{h^2}{2}\left(y''(\xi_n)-y''(t_n)\right)+O(h^3).$$
+	 Comme $y''$ est bornée sur $[0,T]$, on a $e_n(h) = O(h)$ : le schéma est consistant d'ordre au moins $1$.
+
+	 On peut préciser : $f$ étant de classe $\mathcal{C}^2$, $y$ est de classe $\mathcal{C}^3$, donc $y''(\xi_n)-y''(t_n) = O(h)$ et $e_n(h) = O(h^2)$. Le schéma est en fait consistant d'ordre $2$.
+	}
 \end{enumerate}
 }
 

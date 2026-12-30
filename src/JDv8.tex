@@ -7,6 +7,7 @@
 \titre{ Résolution d'un système linéaire }
 \theme{systèmes linéaires}
 \auteur{}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \datecreate{2024-01-31}
 \organisation{AMSCC}
 
@@ -25,7 +26,32 @@ avec $m,a,b,c \in \R$.
     }
 \begin{enumerate}
     \item \question{ Supposons que $m=0$. Résoudre le système en fonction des valeurs possibles de $a,b,c$. }
+    \reponse{
+     Pour $m=0$, le système s'écrit
+     $$\left\{\begin{aligned} 0 & = a \\ x+z & = b \\ x+y & = c \end{aligned}\right.$$
+     \begin{itemize}
+      \item Si $a \neq 0$, le système n'a pas de solution.
+      \item Si $a=0$, on prend $x$ comme paramètre : l'ensemble des solutions est $\{(x, c-x, b-x) \mid x \in \mathbb{R}\}$.
+     \end{itemize}
+    }
     \item \question{ Supposons que $m = 1$. \`A quelles conditions sur $a,b,c$ le système admet-il au moins une solution ? Dans ce cas, résoudre le système. }
+    \reponse{
+     Pour $m=1$, les trois équations ont le même premier membre $x+y+z$. Le système admet au moins une solution si et seulement si $a=b=c$.
+
+     Dans ce cas, il se réduit à l'équation $x+y+z=a$ et l'ensemble des solutions est $\{(a-y-z,y,z) \mid y,z \in \mathbb{R}\}$.
+    }
     \item \question{ Supposons que $m \neq 0$ et $m \neq 1$. Justifier que le système admet une unique solution quelles que soient les valeurs de $a,b,c$. Déterminer cette solution pour $a=1$, $b=2$, $c=3$ puis pour $a,b,c$ quelconques. }
+    \reponse{
+     On calcule le déterminant de la matrice du système, en retranchant la première colonne aux deux autres :
+     $$\begin{vmatrix} m & m & m\\ 1 & m & 1\\ 1 & 1 & m \end{vmatrix} = \begin{vmatrix} m & 0 & 0\\ 1 & m-1 & 0\\ 1 & 0 & m-1 \end{vmatrix} = m(m-1)^2.$$
+     Si $m \neq 0$ et $m \neq 1$, ce déterminant est non nul : le système est de Cramer et admet une unique solution quels que soient $a,b,c$.
+
+     \textbf{Cas général.} En divisant la première équation par $m$, on obtient $x+y+z = \frac{a}{m}$. On retranche cette égalité aux deux autres équations :
+     $$(m-1)y = b - \frac{a}{m} \quad \text{et} \quad (m-1)z = c - \frac{a}{m},$$
+     d'où
+     $$y = \frac{mb-a}{m(m-1)}, \qquad z = \frac{mc-a}{m(m-1)}, \qquad x = \frac{a}{m} - y - z = \frac{(m+1)a - m(b+c)}{m(m-1)}.$$
+     \textbf{Cas $a=1$, $b=2$, $c=3$.} On remplace :
+     $$x = \frac{1-4m}{m(m-1)}, \qquad y = \frac{2m-1}{m(m-1)}, \qquad z = \frac{3m-1}{m(m-1)}.$$
+    }
 \end{enumerate}
 }

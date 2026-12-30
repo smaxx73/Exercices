@@ -7,6 +7,7 @@
 \titre{Fonction de deux variables et surface représentative}
 \theme{fonctions de plusieurs variables}
 \auteur{}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \datecreate{2023-02-23}
 \organisation{AMSCC}
 \difficulte{2}
@@ -48,5 +49,17 @@
 	\begin{minipage}{0.5\textwidth}
 		\includegraphics[]{\exercisespath img/pdf/mH1D-tikz-6}
 \end{minipage}
+	}
+	\reponse{
+	 On utilise le signe, les symétries et les points où chaque fonction s'annule.
+	 \begin{itemize}
+	  \item $f(x,y) = |x|+|y|$ : surface $A$. Elle est formée de quatre morceaux de plans et présente un unique minimum, une pointe en $(0,0)$.
+	  \item $f(x,y) = |xy|$ : surface $F$. La fonction est nulle sur les deux axes $x=0$ et $y=0$ et strictement positive ailleurs, avec des arêtes le long des axes.
+	  \item $f(x,y) = \frac{1}{1+x^2+y^2}$ : surface $B$. C'est une surface de révolution autour de l'axe vertical, avec un maximum égal à $1$ en $(0,0)$.
+	  \item $f(x,y) = (x^2-y^2)^2$ : surface $C$. La fonction est positive et nulle sur les deux diagonales $y=x$ et $y=-x$.
+	  \item $f(x,y) = (x-y)^2$ : surface $D$. La fonction est nulle sur la seule droite $y=x$ et constante le long des droites parallèles à celle-ci : on obtient une gouttière parabolique.
+	  \item $f(x,y) = \sin(|x|+|y|)$ : surface $E$. C'est la seule fonction qui oscille et qui prend des valeurs négatives.
+	 \end{itemize}
+	 Donc $1 \leftrightarrow A$, $2 \leftrightarrow F$, $3 \leftrightarrow B$, $4 \leftrightarrow C$, $5 \leftrightarrow D$ et $6 \leftrightarrow E$.
 	}
 }

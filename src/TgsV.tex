@@ -7,6 +7,7 @@
 \titre{Probabilités conditionnelles et indépendance}
 \theme{probabilités conditionnelles}
 \auteur{}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \datecreate{2023-01-24}
 \organisation{AMSCC}
 \difficulte{}
@@ -27,5 +28,14 @@
 		%	\item Construire un arbre pondéré décrivant la situation ;
 		%	\item Calculer $\PP(D)$.
 		\item \question{ Sachant qu'une carte prélevée est défectueuse, quelle est la probabilité qu'elle provienne de l'atelier A ? }
+		\reponse{
+		 L'énoncé donne $\mathbb{P}(A) = \frac{900}{1500} = 0{,}6$, $\mathbb{P}(B) = 0{,}4$, $\mathbb{P}_A(D) = 0{,}02$ et $\mathbb{P}_B(D) = 0{,}01$. D'après la formule des probabilités totales :
+		 $$\mathbb{P}(D) = \mathbb{P}(A)\mathbb{P}_A(D)+\mathbb{P}(B)\mathbb{P}_B(D) = 0{,}6 \times 0{,}02+0{,}4 \times 0{,}01 = 0{,}016.$$
+		 D'après la formule de Bayes :
+		 $$\mathbb{P}_D(A) = \frac{\mathbb{P}(A)\mathbb{P}_A(D)}{\mathbb{P}(D)} = \frac{0{,}012}{0{,}016} = 0{,}75.$$
+		}
 		\item \question{ Les événements $A$ et $D$ sont-ils indépendants ? }
+		\reponse{
+		 Non : $\mathbb{P}_D(A) = 0{,}75 \neq \mathbb{P}(A) = 0{,}6$. Savoir que la carte est défectueuse augmente la probabilité qu'elle provienne de l'atelier A.
+		}
 	\end{enumerate}}

@@ -7,6 +7,7 @@
 \cpge{mpsi-mp2i.probabilites-univers-fini.d, pcsi.probabilites-variables-aleatoires.d, ptsi.probabilites-variables-aleatoires.d, mpsi-mp2i.probabilites-univers-fini.f, pcsi.probabilites-variables-aleatoires.f, ptsi.probabilites-variables-aleatoires.f, mpsi-mp2i.esperance-variance.a, pcsi.esperance-variance.a, ptsi.esperance-variance.a, bcpst1.variable-aleatoire-univers-fini.b, bcpst2.couples-variables-discretes.a, bcpst2.variables-aleatoires-discretes.c}
 \theme{Loi jointe, loi marginale, espérance, variance, indépendance}
 \auteur{}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \datecreate{2025-09-24}
 \organisation{}
 \difficulte{4}
@@ -30,9 +31,24 @@
 	}
 	\begin{enumerate}
 		\item \question{Déterminer la valeur de \(a\).}
+		\reponse{
+		 La somme des probabilités du tableau vaut $1$, donc $4a=1$ et $a = \frac14$.
+		}
 		\item \question{Quelles sont les lois marginales du couple \((X, Y)\) ?}
+		\reponse{
+		 On somme le tableau par lignes pour la loi de $X$ et par colonnes pour la loi de $Y$. On obtient deux fois la même loi :
+		 $$\mathbb{P}(X=-1) = \frac14, \quad \mathbb{P}(X=0) = \frac12, \quad \mathbb{P}(X=1) = \frac14,$$
+		 $$\mathbb{P}(Y=-1) = \frac14, \quad \mathbb{P}(Y=0) = \frac12, \quad \mathbb{P}(Y=1) = \frac14.$$
+		}
 		\item \question{Calculer l'espérance et la variance de la variable aléatoire \(X\).}
+		\reponse{
+		 $$\mathbb{E}(X) = -1 \times \frac14 + 0 \times \frac12 + 1 \times \frac14 = 0, \qquad \mathbb{E}(X^2) = 1 \times \frac14 + 0 \times \frac12 + 1 \times \frac14 = \frac12,$$
+		 donc $V(X) = \mathbb{E}(X^2) - \mathbb{E}(X)^2 = \frac12$.
+		}
 		\item \question{Les variables aléatoires \(X\) et \(Y\) sont-elles indépendantes ?}
+		\reponse{
+		 Non : $\mathbb{P}(X=0,Y=0) = 0$ alors que $\mathbb{P}(X=0) \times \mathbb{P}(Y=0) = \frac14 \neq 0$.
+		}
 	\end{enumerate}
 	\texte{
 		On pose \(U = X + Y\) et \(V = X - Y\).
@@ -40,8 +56,35 @@
 	\begin{enumerate}
 		\setcounter{enumi}{4}
 		\item \question{Donner la loi jointe du couple \((U, V)\).}
+		\reponse{
+		 Le couple $(X,Y)$ prend quatre valeurs, chacune avec la probabilité $\frac14$. On calcule $(U,V) = (X+Y,X-Y)$ pour chacune :
+		 \begin{itemize}
+		  \item $(X,Y) = (-1,0)$ donne $(U,V) = (-1,-1)$ ;
+		  \item $(X,Y) = (0,-1)$ donne $(U,V) = (-1,1)$ ;
+		  \item $(X,Y) = (0,1)$ donne $(U,V) = (1,-1)$ ;
+		  \item $(X,Y) = (1,0)$ donne $(U,V) = (1,1)$.
+		 \end{itemize}
+		 La loi jointe de $(U,V)$ est donc :
+		 \begin{center}
+		  \begin{tabular}{|c|c|c|}
+		   \hline
+		   $U \backslash V$ & $-1$ & $1$ \\
+		   \hline
+		   $-1$ & $\frac14$ & $\frac14$ \\
+		   \hline
+		   $1$ & $\frac14$ & $\frac14$ \\
+		   \hline
+		  \end{tabular}
+		 \end{center}
+		}
 		\item \question{En déduire les lois marginales du couple \((U, V)\).}
+		\reponse{
+		 En sommant par lignes et par colonnes : $\mathbb{P}(U=-1) = \mathbb{P}(U=1) = \frac12$ et $\mathbb{P}(V=-1) = \mathbb{P}(V=1) = \frac12$.
+		}
 		\item \question{Les variables \(U\) et \(V\) sont-elles indépendantes ?}
+		\reponse{
+		 Pour tous $u,v \in \{-1,1\}$, $\mathbb{P}(U=u,V=v) = \frac14 = \frac12 \times \frac12 = \mathbb{P}(U=u) \times \mathbb{P}(V=v)$. Donc $U$ et $V$ sont indépendantes, alors que $X$ et $Y$ ne le sont pas.
+		}
 	\end{enumerate}
 }
 

@@ -11,6 +11,7 @@
 \cpge{mpsi-mp2i.changements-bases.c, mp-mpi.reduction-endomorphismes.b, pc.reduction.a, psi.reduction-endomorphismes.a, pt.reduction-endomorphismes.a, mp-mpi.reduction-endomorphismes.c, pc.reduction.b, psi.reduction-endomorphismes.b, pt.reduction-endomorphismes.b, bcpst2.valeurs-propres-vecteurs-propres.a, bcpst2.valeurs-propres-vecteurs-propres.b}
 \theme{}
 \auteur{Quentin Liard}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \datecreate{ 2026-03-18}
 \organisation{}
 \difficulte{}
@@ -35,16 +36,47 @@ A=
 \begin{enumerate}
 
 \item \question{Calculer le polynôme caractéristique de $A$.}
+\reponse{
+ On développe par rapport à la dernière ligne :
+ $$\begin{aligned}
+ \chi_A(X) &= \begin{vmatrix} X-2 & -1 & 0\\ -1 & X-2 & 0\\ 0 & 0 & X-3 \end{vmatrix} = (X-3)\left((X-2)^2-1\right) \\
+  &= (X-3)(X-1)(X-3) = (X-1)(X-3)^2.
+ \end{aligned}$$
+}
 
 \item \question{Déterminer les valeurs propres de $A$.}
+\reponse{
+ Les valeurs propres de $A$ sont les racines de $\chi_A$ : $1$, de multiplicité $1$, et $3$, de multiplicité $2$.
+}
 
 \item \question{Déterminer une base de chaque sous-espace propre.}
+\reponse{
+ On résout $AX = \lambda X$ avec $X = \begin{pmatrix} x \\ y \\ z \end{pmatrix}$.
+ \begin{itemize}
+  \item Pour $\lambda = 1$ : le système équivaut à $x+y=0$ et $2z=0$. Une base de $E_1$ est $\left((1,-1,0)\right)$.
+  \item Pour $\lambda = 3$ : le système équivaut à $-x+y=0$, avec $z$ quelconque. Une base de $E_3$ est $\left((1,1,0),(0,0,1)\right)$.
+ \end{itemize}
+}
 
 \item \question{Montrer que $A$ est diagonalisable.}
+\reponse{
+ On a $\dim E_1 + \dim E_3 = 1+2 = 3$, qui est la dimension de $\mathbb{R}^3$. Donc $A$ est diagonalisable.
+}
 
 \item \question{Déterminer une matrice diagonale $D$ semblable à $A$ ainsi qu’une matrice de passage $P$.}
+\reponse{
+ On place les vecteurs propres en colonnes dans $P$ et les valeurs propres correspondantes, dans le même ordre, sur la diagonale de $D$ :
+ $$P = \begin{pmatrix} 1 & 1 & 0\\ -1 & 1 & 0\\ 0 & 0 & 1 \end{pmatrix}, \qquad D = \begin{pmatrix} 1 & 0 & 0\\ 0 & 3 & 0\\ 0 & 0 & 3 \end{pmatrix}, \qquad A = PDP^{-1}.$$
+}
 
 \item \question{En déduire l’expression de $A^n$ pour tout $n\in\mathbb{N}$.}
+\reponse{
+ De $A = PDP^{-1}$, on déduit par récurrence que $A^n = PD^nP^{-1}$ pour tout $n \in \mathbb{N}$. On calcule
+ $$P^{-1} = \begin{pmatrix} \frac12 & -\frac12 & 0\\ \frac12 & \frac12 & 0\\ 0 & 0 & 1 \end{pmatrix},$$
+ puis
+ $$A^n = \begin{pmatrix} 1 & 1 & 0\\ -1 & 1 & 0\\ 0 & 0 & 1 \end{pmatrix} \begin{pmatrix} 1 & 0 & 0\\ 0 & 3^n & 0\\ 0 & 0 & 3^n \end{pmatrix} \begin{pmatrix} \frac12 & -\frac12 & 0\\ \frac12 & \frac12 & 0\\ 0 & 0 & 1 \end{pmatrix} = \begin{pmatrix} \frac{3^n+1}{2} & \frac{3^n-1}{2} & 0\\ \frac{3^n-1}{2} & \frac{3^n+1}{2} & 0\\ 0 & 0 & 3^n \end{pmatrix}.$$
+ On vérifie que l'on retrouve $I_3$ pour $n=0$ et $A$ pour $n=1$.
+}
 
 \end{enumerate}
 

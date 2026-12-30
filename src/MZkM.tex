@@ -6,6 +6,7 @@
 \titre{ Classification linéaire par un perceptron }
 \theme{réseaux de neurones}
 \auteur{ Maxime NGUYEN }
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \datecreate{2024-11-17}
 \organisation{ AMSCC }
 
@@ -68,4 +69,24 @@
 		
 	\end{tikzpicture} 
 \end{center}  }
+\reponse{
+ On note $H$ la fonction de Heaviside : $H(s)=1$ si $s \geq 0$ et $H(s)=0$ sinon. Les quatre neurones de la première couche calculent, de haut en bas :
+ \begin{itemize}
+  \item $H(x-1)$, qui vaut $1$ si et seulement si $x \geq 1$ ;
+  \item $H\left(-\frac{x}{3}+1\right)$, qui vaut $1$ si et seulement si $x \leq 3$ ;
+  \item $H\left(-\frac{x}{5}+1\right)$, qui vaut $1$ si et seulement si $x \leq 5$ ;
+  \item $H\left(\frac{x}{4}-1\right)$, qui vaut $1$ si et seulement si $x \geq 4$.
+ \end{itemize}
+ Le neurone de sortie, d'activation identité, calcule
+ $$F(x) = H(x-1)+H\left(-\frac{x}{3}+1\right)+2H\left(-\frac{x}{5}+1\right)+2H\left(\frac{x}{4}-1\right)-3.$$
+ On distingue les cas :
+ \begin{itemize}
+  \item si $x<1$ : $F(x) = 0+1+2+0-3 = 0$ ;
+  \item si $1 \leq x \leq 3$ : $F(x) = 1+1+2+0-3 = 1$ ;
+  \item si $3<x<4$ : $F(x) = 1+0+2+0-3 = 0$ ;
+  \item si $4 \leq x \leq 5$ : $F(x) = 1+0+2+2-3 = 2$ ;
+  \item si $x>5$ : $F(x) = 1+0+0+2-3 = 0$.
+ \end{itemize}
+ Ce réseau réalise donc la fonction en escalier qui vaut $1$ sur $[1;3]$, $2$ sur $[4;5]$ et $0$ ailleurs.
+}
 }

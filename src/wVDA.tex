@@ -6,6 +6,7 @@
 \niveau{L3}
 \theme{analyse numérique}
 \auteur{}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \datecreate{2023-04-21}
 \organisation{AMSCC}
 \difficulte{}
@@ -19,6 +20,16 @@
 	\begin{enumerate}
 	\item 	
 \question{ Démontrer que : $$\frac{||\delta X||}{||X||}\leq \text{cond}(A) \frac{||\delta b||}{||b||}$$ }
+\reponse{
+ On suppose que la norme matricielle est subordonnée à la norme vectorielle, et on rappelle que $\mathrm{cond}(A) = ||A||\,||A^{-1}||$. Comme $b \neq 0$, on a $X \neq 0$.
+
+ Par différence des deux systèmes, $A\,\delta X = \delta b$, donc $\delta X = A^{-1}\delta b$ et $||\delta X|| \leq ||A^{-1}||\,||\delta b||$.
+
+ Par ailleurs, $b=AX$ donne $||b|| \leq ||A||\,||X||$, soit $\frac{1}{||X||} \leq \frac{||A||}{||b||}$.
+
+ On multiplie ces deux inégalités entre termes positifs :
+ $$\frac{||\delta X||}{||X||} \leq ||A||\,||A^{-1}||\,\frac{||\delta b||}{||b||} = \mathrm{cond}(A)\,\frac{||\delta b||}{||b||}.$$
+}
 		\item \question{ En déduire l'encadrement 
 		$$
 		\frac{1}{\text{cond}(A)} \frac{||\delta b||}{||b||}
@@ -26,4 +37,9 @@
 		\frac{||\delta X||}{||X||}
 		\leq 
 		\mathrm{cond}(A) \frac{||\delta b||}{||b||}$$ }
+		\reponse{
+		 La majoration est celle de la question 1. Pour la minoration, on échange les rôles de $A$ et $A^{-1}$ : $\delta b = A\,\delta X$ donne $||\delta b|| \leq ||A||\,||\delta X||$, et $X=A^{-1}b$ donne $||X|| \leq ||A^{-1}||\,||b||$, soit $\frac{1}{||b||} \leq \frac{||A^{-1}||}{||X||}$. En multipliant :
+		 $$\frac{||\delta b||}{||b||} \leq \mathrm{cond}(A)\,\frac{||\delta X||}{||X||},$$
+		 et il reste à diviser par $\mathrm{cond}(A)>0$.
+		}
 	\end{enumerate}}

@@ -9,6 +9,7 @@
 \cpge{mpsi-mp2i.probabilites-univers-fini.c, pcsi.probabilites-variables-aleatoires.c, ptsi.probabilites-variables-aleatoires.c, bcpst1.concepts-base-probabilites.b}
 \theme{Probabilité conditionnelle, théorème de Bayes, décision}
 \auteur{}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \datecreate{2025-09-24}
 \organisation{}
 \difficulte{3}
@@ -24,8 +25,24 @@
 	}
 	\begin{enumerate}
 		\item \question{Donner les probabilités \(\mathbb{P}(C)\), \(\mathbb{P}(\bar{C})\), \(\mathbb{P}(V \mid C)\) et \(\mathbb{P}(V \mid \bar{C})\).}
+		\reponse{
+		 D'après l'énoncé, $\mathbb{P}(C) = 0{,}8$ et $\mathbb{P}(\bar{C}) = 0{,}2$. La vigie a raison $90\%$ du temps, donc $\mathbb{P}(V \mid C) = 0{,}9$. Elle se trompe $10\%$ du temps, donc $\mathbb{P}(V \mid \bar{C}) = 0{,}1$.
+		}
 		\item \question{Calculer la probabilité \(\mathbb{P}(C \mid V)\) et l'interpréter.}
+		\reponse{
+		 D'après la formule de Bayes :
+		 $$\mathbb{P}(C \mid V) = \frac{\mathbb{P}(V \mid C)\mathbb{P}(C)}{\mathbb{P}(V \mid C)\mathbb{P}(C)+\mathbb{P}(V \mid \bar{C})\mathbb{P}(\bar{C})} = \frac{0{,}9 \times 0{,}8}{0{,}9 \times 0{,}8+0{,}1 \times 0{,}2} = \frac{0{,}72}{0{,}74} \approx 0{,}973.$$
+		 Quand la vigie signale un troll, la créature est effectivement un troll dans environ $97\%$ des cas.
+		}
 		\item \question{En déduire \(\mathbb{P}(\bar{C} \mid V)\).}
+		\reponse{
+		 On passe à l'événement contraire, la probabilité conditionnelle étant une probabilité : $\mathbb{P}(\bar{C} \mid V) = 1-\mathbb{P}(C \mid V) = \frac{0{,}02}{0{,}74} \approx 0{,}027$.
+		}
 		\item \question{Que doit faire le mage ?}
+		\reponse{
+		 Dans la situation du mage, la vigie signale un Leprechaun : c'est l'événement $\bar{V}$ qui est réalisé. On calcule donc
+		 $$\mathbb{P}(\bar{C} \mid \bar{V}) = \frac{\mathbb{P}(\bar{V} \mid \bar{C})\mathbb{P}(\bar{C})}{\mathbb{P}(\bar{V} \mid \bar{C})\mathbb{P}(\bar{C})+\mathbb{P}(\bar{V} \mid C)\mathbb{P}(C)} = \frac{0{,}9 \times 0{,}2}{0{,}9 \times 0{,}2+0{,}1 \times 0{,}8} = \frac{0{,}18}{0{,}26} \approx 0{,}69.$$
+		 La créature est un Leprechaun avec une probabilité d'environ $69\%$ : le mage a intérêt à préparer le sort contre les Leprechauns. Il se trompera tout de même dans environ $31\%$ des cas, car les trolls sont bien plus nombreux dans le marais.
+		}
 	\end{enumerate}
 }

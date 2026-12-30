@@ -7,6 +7,7 @@
 \cpge{bcpst2.variables-aleatoires-densite.a, bcpst2.variables-aleatoires-densite.d, bcpst2.theoremes-limites.b}
 \theme{Probabilités, Statistiques, Fonctions de répartition}
 \auteur{}
+\ia{Claude Opus 5.6 (Anthropic) ; correction de la question 6 ; 2026-12-29}
 \datecreate{2025-06-08}
 \organisation{}
 \difficulte{}
@@ -51,6 +52,13 @@
 		Ainsi, \( \lim_{n\to\infty} g_n(x) = e^{-x} e^{-e^{-x}} = g(x) \).}
 	
 	\item \question{ Les suites de variables aléatoire $(M_n)$ et $(Z_n)$ convergent-elles en loi ?}
+	\reponse{
+	 \textbf{Suite $(M_n)$.} Pour $x<0$, $F_{M_n}(x)=0$. Pour $x \geq 0$, $0 \leq 1-e^{-x}<1$ donc $F_{M_n}(x) = (1-e^{-x})^n \to 0$. La suite $(F_{M_n})$ converge simplement vers la fonction nulle, qui n'est pas une fonction de répartition. Donc $(M_n)$ ne converge pas en loi : le maximum tend vers $+\infty$.
+
+	 \textbf{Suite $(Z_n)$.} Soit $x \in \mathbb{R}$. Dès que $n \geq e^{-x}$, on a $x \geq -\ln(n)$ et
+	 $$F_{Z_n}(x) = \left(1-\frac{e^{-x}}{n}\right)^n \xrightarrow[n \to +\infty]{} e^{-e^{-x}} = G(x).$$
+	 Donc $(Z_n)$ converge en loi vers une variable qui suit la loi de Gumbel.
+	}
 	
 \end{enumerate}
 }

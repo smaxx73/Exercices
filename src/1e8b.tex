@@ -7,6 +7,7 @@
 \titre{Solution d'une EDP}
 \theme{EDP d'ordre 2}
 \auteur{Quentin Liard}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \datecreate{2026-12-14}
 \organisation{AMSCC}
 \difficulte{3}
@@ -35,12 +36,42 @@ $$f(x,y)=g\left(\frac{y}{x}\right)+x\,h\left(\frac{y}{x}\right).$$}
 
 \begin{enumerate}
 \item \question{Justifier que $f$ est de classe $\mathcal{C}^2$ sur $\mathbb{R}^{+,*} \times \mathbb{R}$.}
+\reponse{
+ Sur $\mathbb{R}^{+,*} \times \mathbb{R}$, la fonction $(x,y) \mapsto \frac{y}{x}$ est de classe $\mathcal{C}^2$, car c'est une fraction rationnelle dont le dénominateur ne s'annule pas. Comme $g$ et $h$ sont de classe $\mathcal{C}^2$ sur $\mathbb{R}$, les fonctions $(x,y) \mapsto g\left(\frac{y}{x}\right)$ et $(x,y) \mapsto h\left(\frac{y}{x}\right)$ sont de classe $\mathcal{C}^2$ par composition. Enfin, $f$ est de classe $\mathcal{C}^2$ comme somme et produit de fonctions de classe $\mathcal{C}^2$.
+}
 \item \question{Calculer les dérivées partielles d'ordre $1$ de $f$ au point $(x,y) \in \mathbb{R}^{+,*} \times \mathbb{R}$, c'est-à-dire $\frac{\partial f}{\partial x}(x,y)$ et $\frac{\partial f}{\partial y}(x,y)$.}
+\reponse{
+ On utilise $\frac{\partial}{\partial x}\left(\frac{y}{x}\right) = -\frac{y}{x^2}$ et $\frac{\partial}{\partial y}\left(\frac{y}{x}\right) = \frac{1}{x}$ :
+ \begin{align*}
+ \frac{\partial f}{\partial x}(x,y) &= -\frac{y}{x^2}\, g'\left(\frac{y}{x}\right) + h\left(\frac{y}{x}\right) - \frac{y}{x}\, h'\left(\frac{y}{x}\right), \\
+ \frac{\partial f}{\partial y}(x,y) &= \frac{1}{x}\, g'\left(\frac{y}{x}\right) + h'\left(\frac{y}{x}\right).
+ \end{align*}
+}
 \item \question{Montrer les égalités suivantes pour tout $(x,y) \in \mathbb{R}^{+,*} \times \mathbb{R}:$
 $$\frac{\partial^2 f}{\partial x^2}(x,y)=\frac{2y}{x^3}g'\left(\frac{y}{x}\right)+\frac{y^2}{x^4}g''\left(\frac{y}{x}\right)+\frac{y^2}{x^3}h''\left(\frac{y}{x}\right),$$
 $$\frac{\partial^2 f}{\partial y^2}(x,y)=\frac{1}{x^2}g''\left(\frac{y}{x}\right)+\frac{1}{x}h''\left(\frac{y}{x}\right).$$}
+\reponse{
+ On dérive $\frac{\partial f}{\partial x}$ par rapport à $x$ :
+ \begin{align*}
+ \frac{\partial^2 f}{\partial x^2}(x,y) &= \frac{2y}{x^3}\, g'\left(\frac{y}{x}\right) + \frac{y^2}{x^4}\, g''\left(\frac{y}{x}\right) - \frac{y}{x^2}\, h'\left(\frac{y}{x}\right) + \frac{y}{x^2}\, h'\left(\frac{y}{x}\right) + \frac{y^2}{x^3}\, h''\left(\frac{y}{x}\right) \\
+ &= \frac{2y}{x^3}\, g'\left(\frac{y}{x}\right) + \frac{y^2}{x^4}\, g''\left(\frac{y}{x}\right) + \frac{y^2}{x^3}\, h''\left(\frac{y}{x}\right).
+ \end{align*}
+ On dérive $\frac{\partial f}{\partial y}$ par rapport à $y$ :
+ $$\frac{\partial^2 f}{\partial y^2}(x,y) = \frac{1}{x^2}\, g''\left(\frac{y}{x}\right) + \frac{1}{x}\, h''\left(\frac{y}{x}\right).$$
+}
 \item \question{En déduire que $f$ satisfait l'EDP suivante pour tout $(x,y) \in \mathbb{R}^{+,*} \times \mathbb{R}$:
 $$x^2\frac{\partial^2 f}{\partial x^2}(x,y)+2xy\frac{\partial^2 f}{\partial x\partial y}(x,y)+y^2\frac{\partial^2 f}{\partial y^2}(x,y)=0.$$}
+\reponse{
+ Il reste à calculer la dérivée croisée, en dérivant $\frac{\partial f}{\partial y}$ par rapport à $x$ (l'ordre de dérivation est indifférent d'après le théorème de Schwarz, car $f$ est de classe $\mathcal{C}^2$) :
+ $$\frac{\partial^2 f}{\partial x \partial y}(x,y) = -\frac{1}{x^2}\, g'\left(\frac{y}{x}\right) - \frac{y}{x^3}\, g''\left(\frac{y}{x}\right) - \frac{y}{x^2}\, h''\left(\frac{y}{x}\right).$$
+ En notant $g'$, $g''$ et $h''$ les valeurs de ces fonctions en $\frac{y}{x}$, on a donc :
+ \begin{align*}
+ x^2 \frac{\partial^2 f}{\partial x^2}(x,y) &= \frac{2y}{x}\, g' + \frac{y^2}{x^2}\, g'' + \frac{y^2}{x}\, h'', \\
+ 2xy \frac{\partial^2 f}{\partial x \partial y}(x,y) &= -\frac{2y}{x}\, g' - \frac{2y^2}{x^2}\, g'' - \frac{2y^2}{x}\, h'', \\
+ y^2 \frac{\partial^2 f}{\partial y^2}(x,y) &= \frac{y^2}{x^2}\, g'' + \frac{y^2}{x}\, h''.
+ \end{align*}
+ En sommant ces trois lignes, tous les termes se compensent et on obtient $0$ : la fonction $f$ satisfait l'EDP.
+}
 \end{enumerate}
 
 }

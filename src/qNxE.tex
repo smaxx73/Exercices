@@ -7,6 +7,7 @@
 \titre{Simulation de loi : Rademacher, Laplace, Géométrique}
 \theme{variables aléatoires à densité, simulation de loi}
 \auteur{}
+\ia{Claude Opus 5.6 (Anthropic) ; correction de la question 4 ; 2026-12-29}
 \datecreate{2022-11-15}
 \organisation{AMSCC}
 \difficulte{}
@@ -45,6 +46,11 @@
 			$$F_U(t) =   \begin{cases} 1-\frac{1}{2} e^{-\lambda t} \text{ si } t>0 \\ \frac{1}{2} e^{\lambda t} \text{ sinon}\end{cases} $$ }
 		\item \question{ En déduire que $U$ suit une loi de Laplace $\mathcal{L}(\lambda)$. }
 		\reponse{ On dérive la fonction de répartition pour obtenir la densité : $F_U'(t) = \begin{cases} \frac{1}{2} \lambda e^{-\lambda t} \text{ si } t>0 \\ \frac{1}{2} \lambda e^{\lambda t} \text{ sinon}\end{cases} = \frac{1}{2} \lambda e^{-\lambda |t|}$. On reconnaît la fonction densité d'une loi de Laplace de paramètre $\lambda$. }
-		\item \question{A partir de la fonction \texttt{rand()} qui permet de simuler une loi uniforme sur $[0;1]$ et en utilisant les résultats des questions précédentes, écrire un programme qui permet de simuler une loi de Laplace 
-	\end{enumerate}}
+		\item \question{A partir de la fonction \texttt{rand()} qui permet de simuler une loi uniforme sur $[0;1]$ et en utilisant les résultats des questions précédentes, écrire un programme qui permet de simuler une loi de Laplace. }
+		\reponse{
+		 D'après la question 3, il suffit de simuler $X$ de loi $\mathcal{R}\left(\frac12\right)$ et $Y$ de loi uniforme sur $[0;1]$, indépendantes, puis de calculer $U = \frac{1}{\lambda}X\ln(Y)$. On obtient $X$ en comparant un premier appel de \texttt{rand()} à $\frac12$, et $Y$ avec un second appel, indépendant du premier :
+		 \begin{center}\pythoncode{qNxE-laplace.py}\end{center}
+		 On utilise \texttt{1 - rand()}, qui suit la même loi que \texttt{rand()} mais ne prend jamais la valeur $0$, pour laquelle le logarithme n'est pas défini.
+		}
+	\end{enumerate}
 }

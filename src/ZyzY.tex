@@ -7,6 +7,7 @@
 \titre{ Factorisation d'un polynôme }
 \theme{polynômes}
 \auteur{}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \datecreate{2024-01-31}
 \organisation{AMSCC}
 
@@ -17,9 +18,38 @@
     }
 \begin{enumerate}
     \item \question{ Donner le degré des polynômes $P$ et $Q$. }
+    \reponse{
+     On ordonne $P$ en regroupant les termes de même degré : $P(X) = X^4 - 5X^3 + 4X^2 + 3X + 9$. Donc $\deg(P) = 4$ et $\deg(Q) = 2$.
+    }
     \item \question{ Montrer que $3$ est une racine double de $P$. }
+    \reponse{
+     On a $P'(X) = 4X^3 - 15X^2 + 8X + 3$ et $P''(X) = 12X^2 - 30X + 8$. On calcule :
+     \begin{align*}
+     P(3) &= 81 - 135 + 36 + 9 + 9 = 0, \\
+     P'(3) &= 108 - 135 + 24 + 3 = 0, \\
+     P''(3) &= 108 - 90 + 8 = 26 \neq 0.
+     \end{align*}
+     Donc $3$ est une racine de $P$ de multiplicité exactement $2$ : c'est une racine double.
+    }
     \item \question{ Déterminer l'ensemble des racines réelles de $Q$ puis l'ensemble des racines complexes de $Q$. En déduire une factorisation de $Q$ en polynômes irréductibles dans $\mathbb{C}[X]$. }
+    \reponse{
+     Le discriminant de $Q$ est $\Delta = 1 - 4 = -3 < 0$. Donc $Q$ n'a pas de racine réelle et ses racines complexes sont
+     $$j = \frac{-1 + i\sqrt{3}}{2} \quad \text{et} \quad \bar{j} = \frac{-1 - i\sqrt{3}}{2}.$$
+     Le coefficient dominant de $Q$ étant $1$, on en déduit que $Q(X) = (X-j)(X-\bar{j})$ dans $\mathbb{C}[X]$.
+    }
     \item \question{ Effectuer la division euclidienne de $P$ par $Q$. }
+    \reponse{
+     On effectue la division :
+     \begin{align*}
+     P(X) - X^2 Q(X) &= -6X^3 + 3X^2 + 3X + 9, \\
+     P(X) - (X^2 - 6X) Q(X) &= 9X^2 + 9X + 9 = 9Q(X).
+     \end{align*}
+     Donc $P(X) = (X^2 - 6X + 9)\,Q(X)$ : le quotient est $X^2-6X+9$ et le reste est nul.
+    }
     \item \question{ En déduire une factorisation de $P$ en polynômes irréductibles dans $\mathbb{C}[X]$. }
+    \reponse{
+     On reconnaît $X^2 - 6X + 9 = (X-3)^2$, ce qui est cohérent avec la question 2. D'après la question 3 :
+     $$P(X) = (X-3)^2 (X-j)(X-\bar{j}) = (X-3)^2 \left(X + \frac{1 - i\sqrt{3}}{2}\right)\left(X + \frac{1 + i\sqrt{3}}{2}\right).$$
+    }
 \end{enumerate}
 }

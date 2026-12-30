@@ -7,6 +7,7 @@
 \titre{Lois usuelles}
 \theme{variables aléatoires discrètes, loi géométrique}
 \auteur{}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \datecreate{2023-02-07}
 \organisation{AMSCC}
 \difficulte{}
@@ -15,6 +16,17 @@
 \texte{ 	Un standard téléphonique est, en moyenne, occupé 6 fois sur 10. Soit $X$ le nombre de tentatives nécessaires pour obtenir le standard. }
 	\begin{enumerate}
 		\item \question{ Déterminer la loi de $X$. }
+		\reponse{
+		 À chaque tentative, le standard est libre avec la probabilité $1-0{,}6 = 0{,}4$. On suppose les tentatives indépendantes. $X$ est le rang du premier succès, donc $X$ suit la loi géométrique de paramètre $p=0{,}4$ : pour tout $k \in \mathbb{N}^*$, $\mathbb{P}(X=k) = 0{,}6^{k-1} \times 0{,}4$.
+		}
 		\item \question{ Combien d'essais sont nécessaires en moyenne pour obtenir le standard ? }
+		\reponse{
+		 $\mathbb{E}(X) = \frac{1}{p} = \frac{1}{0{,}4} = 2{,}5$. Il faut en moyenne $2{,}5$ essais.
+		}
 		\item \question{ Quelle est la probabilité d'obtenir le standard en moins de 3 essais ? }
+		\reponse{
+		 Moins de $3$ essais signifie un ou deux essais :
+		 $$\mathbb{P}(X<3) = \mathbb{P}(X=1)+\mathbb{P}(X=2) = 0{,}4+0{,}6 \times 0{,}4 = 0{,}64.$$
+		 Si l'on comprend « en $3$ essais au plus », on obtient $\mathbb{P}(X \leq 3) = 1-0{,}6^3 = 0{,}784$.
+		}
 	\end{enumerate}}

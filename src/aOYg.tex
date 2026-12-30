@@ -6,6 +6,7 @@
 \titre{Etude d'une matrice pentadiagonale}
 \theme{analyse numérique}
 \auteur{}
+\ia{Claude Opus 5.6 (Anthropic) ; correction des questions 4, 6 et 7 ; 2026-12-29}
 \datecreate{2023-03-02}
 \organisation{AMSCC}
 \difficulte{}
@@ -39,8 +40,32 @@ et on s'intéresse au système $A_\varepsilon x = b$ où $x,b \in \mathbb{R}^n$.
 	\reponse{On reconnaît le calcul du rayon spectral de la matrice.}
 	\item \question{ Ecrire une fonction Python qui génère la matrice $b_{\varepsilon} = A_\varepsilon\overline{x}$ où $\overline{x} = (1,...,1) \in \mathbb{R}^n$.}
 	\begin{center}\pythoncode{aOYg-epsb.py}\end{center}
+	\reponse{
+	 On multiplie la matrice $A_\varepsilon$, obtenue avec la fonction de la question 1, par le vecteur dont toutes les composantes valent $1$ :
+	 \begin{center}\pythoncode{aOYg-epsb-solution.py}\end{center}
+	}
 	\item \question{ La méthode de Jacobi est-elle convergente pour $n=10$ et $\varepsilon = 0.2$ ? Si oui, résoudre le système $A_\varepsilon x = b_{\varepsilon}$ par cette méthode et donner le nombre d'itérations nécessaire pour une erreur de $10^{-8}$ et un vecteur initial $x_0 = 0$.  }
 	\reponse{La matrice est à diagonale strictement dominante pour cette valeur de $\varepsilon$. La résolution demande $26$ itérations.}
 	\item \question{ Soit $B$ la matrice d'itération associée à la méthode de Jacobi pour la matrice $A_\varepsilon$. Pour $n=20$ fixé, représenter graphiquement le rayon spectral de $B$ en fonction de $\varepsilon \in [0;1]$.  }
+	\reponse{
+	 La diagonale de $A_\varepsilon$ est formée de $1$. La décomposition de Jacobi est donc $A_\varepsilon = M-N$ avec $M=I_n$, et la matrice d'itération est $B = M^{-1}N = I_n-A_\varepsilon$. On calcule son rayon spectral avec la fonction \texttt{rs} pour une centaine de valeurs de $\varepsilon$ :
+	 \begin{center}\pythoncode{aOYg-rayons.py}\end{center}
+	 Le rayon spectral croît avec $\varepsilon$ : il vaut $0$ pour $\varepsilon=0$, environ $0{,}47$ pour $\varepsilon=0{,}2$ et environ $3{,}89$ pour $\varepsilon=1$. Il atteint $1$ pour $\varepsilon \approx 0{,}372$. La méthode de Jacobi converge donc si et seulement si $\varepsilon$ est inférieur à cette valeur, qui est légèrement supérieure à $\frac{\sqrt3-1}{2} \approx 0{,}366$ : la condition de diagonale strictement dominante est suffisante, mais pas nécessaire.
+	}
 	\item \question{ Faire de même pour la méthode de Gauss-Seidel. }
+	\reponse{
+	 Pour la méthode de Gauss-Seidel, $M$ est la partie triangulaire inférieure de $A_\varepsilon$, diagonale comprise, et la matrice d'itération est $M^{-1}(M-A_\varepsilon)$. C'est la seconde courbe tracée par le programme de la question précédente. Quelques valeurs pour $n=20$ :
+	 \begin{center}
+	  \begin{tabular}{|c|c|c|c|c|c|c|}
+	   \hline
+	   $\varepsilon$ & 0{,}1 & 0{,}2 & 0{,}3 & 0{,}4 & 0{,}6 & 0{,}8 \\
+	   \hline
+	   Jacobi & 0{,}22 & 0{,}47 & 0{,}77 & 1{,}10 & 1{,}88 & 2{,}81 \\
+	   \hline
+	   Gauss-Seidel & 0{,}03 & 0{,}11 & 0{,}24 & 0{,}41 & 0{,}92 & 1{,}89 \\
+	   \hline
+	  \end{tabular}
+	 \end{center}
+	 Pour ces valeurs de $\varepsilon$, le rayon spectral de Gauss-Seidel est plus petit que celui de Jacobi, donc la convergence est plus rapide. Il n'atteint $1$ que pour $\varepsilon \approx 0{,}62$ : la méthode de Gauss-Seidel converge pour une plage de valeurs de $\varepsilon$ plus large.
+	}
 \end{enumerate}}

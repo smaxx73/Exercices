@@ -6,6 +6,7 @@
 \sousChapitre{Estimation}
 \theme{}
 \auteur{}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \datecreate{2025-03-20}
 \organisation{}
 
@@ -20,10 +21,37 @@ Un statisticien observe chaque jour, pendant $n$ jours, le nombre d’ampoules d
     \item \question{Dans un premier temps, il compte le nombre $N_n$ de jours où aucune défaillance n’a été observée. Il propose d’estimer $P(X_1 = 0)$ par $p_{b1} = \frac{N_n}{n}$. \\
     (a) Montrer, en supposant juste les $X_i$ i.i.d., que $p_{b1}$ est un estimateur sans biais de $P(X_1 = 0)$. Calculer son risque quadratique et donner sa loi limite. \\
     (b) Donner des intervalles de confiance pour $P(X_1 = 0)$ de niveau $(1-\alpha)$.}
+    \reponse{
+     On note $p = P(X_1=0)$.
+
+     (a) On écrit $N_n = \sum_{i=1}^n\mathbf{1}_{\{X_i=0\}}$. Les variables $\mathbf{1}_{\{X_i=0\}}$ sont indépendantes, de loi de Bernoulli de paramètre $p$, donc $N_n \sim \mathcal{B}(n,p)$. Ainsi $\mathbb{E}(p_{b1}) = \frac{np}{n} = p$ : l'estimateur est sans biais. Son risque quadratique est donc sa variance :
+     $$R(p_{b1}) = V\left(\frac{N_n}{n}\right) = \frac{p(1-p)}{n}.$$
+     D'après le théorème central limite, $\sqrt{n}\,(p_{b1}-p) \xrightarrow[n \to +\infty]{\text{loi}} \mathcal{N}(0,p(1-p))$.
+
+     (b) On note $z$ le quantile d'ordre $1-\frac{\alpha}{2}$ de la loi $\mathcal{N}(0,1)$. Comme $p_{b1}$ converge vers $p$, on peut remplacer $p$ par $p_{b1}$ dans la variance limite (lemme de Slutsky). On obtient un intervalle de confiance asymptotique de niveau $1-\alpha$ :
+     $$\left[p_{b1}-z\sqrt{\frac{p_{b1}(1-p_{b1})}{n}}\ ;\ p_{b1}+z\sqrt{\frac{p_{b1}(1-p_{b1})}{n}}\right].$$
+     On peut aussi utiliser l'inégalité de Bienaymé-Tchebychev et la majoration $p(1-p) \leq \frac14$. L'intervalle suivant, plus large, est de niveau au moins $1-\alpha$ pour tout $n$ :
+     $$\left[p_{b1}-\frac{1}{2\sqrt{n\alpha}}\ ;\ p_{b1}+\frac{1}{2\sqrt{n\alpha}}\right].$$
+    }
     \item \question{Le statisticien suppose de plus que $X_1 \sim P(\lambda)$. Il propose d’estimer $P(X_1 = 0) = \exp(-\lambda)$ par $p_{b2} = e^{-\bar{X}_n}$.\\
      (a) Préliminaire : soient $Y_1 \sim P(\lambda_1)$ et $Y_2 \sim P(\lambda_2)$, deux v.a. indépendantes. Rappeler la loi de $Y_1 + Y_2$. \\
      (b) Expliquer sa démarche. Montrer que $p_{b2}$ est biaisé. Calculer sa variance et son biais. Déterminer des équivalents asymptotiques des quantités précédentes. \\
       (c) Lequel de $p_{b1}$ ou $p_{b2}$ choisiriez-vous pour estimer $e^{-\lambda}$ ?}
+    \reponse{
+     (a) $Y_1+Y_2$ suit la loi de Poisson de paramètre $\lambda_1+\lambda_2$. Par récurrence, $S_n = \sum_{i=1}^n X_i$ suit la loi de Poisson de paramètre $n\lambda$.
+
+     (b) \textbf{Démarche.} La moyenne $\bar{X}_n$ est l'estimateur naturel de $\lambda = \mathbb{E}(X_1)$. Elle converge vers $\lambda$, donc par continuité $e^{-\bar{X}_n}$ converge vers $e^{-\lambda}$.
+
+     \textbf{Espérance et variance.} Pour $S \sim \mathcal{P}(\mu)$ et $s \in \mathbb{R}$, $\mathbb{E}(e^{-sS}) = \sum_{k \geq 0}e^{-\mu}\frac{(\mu e^{-s})^k}{k!} = e^{-\mu(1-e^{-s})}$. Avec $\mu=n\lambda$ et $s=\frac1n$, puis $s=\frac2n$ :
+     $$\mathbb{E}(p_{b2}) = e^{-n\lambda\left(1-e^{-1/n}\right)}, \qquad \mathbb{E}(p_{b2}^2) = e^{-n\lambda\left(1-e^{-2/n}\right)}.$$
+     Pour tout $u>0$, $1-e^{-u}<u$, donc $n\left(1-e^{-1/n}\right)<1$ et $\mathbb{E}(p_{b2})>e^{-\lambda}$ : l'estimateur est biaisé. Son biais et sa variance sont
+     $$b_n = e^{-n\lambda\left(1-e^{-1/n}\right)}-e^{-\lambda}, \qquad V(p_{b2}) = e^{-n\lambda\left(1-e^{-2/n}\right)}-e^{-2n\lambda\left(1-e^{-1/n}\right)}.$$
+     \textbf{Équivalents.} On a $n\left(1-e^{-1/n}\right) = 1-\frac{1}{2n}+o\left(\frac1n\right)$ et $n\left(1-e^{-2/n}\right) = 2-\frac2n+o\left(\frac1n\right)$, donc
+     $$b_n = e^{-\lambda}\left(e^{\frac{\lambda}{2n}+o\left(\frac1n\right)}-1\right) \sim \frac{\lambda e^{-\lambda}}{2n}, \qquad V(p_{b2}) = e^{-2\lambda}\left(e^{\frac{2\lambda}{n}+o\left(\frac1n\right)}-e^{\frac{\lambda}{n}+o\left(\frac1n\right)}\right) \sim \frac{\lambda e^{-2\lambda}}{n}.$$
+     (c) Le carré du biais de $p_{b2}$ est d'ordre $\frac{1}{n^2}$, donc son risque quadratique est équivalent à sa variance. On compare
+     $$R(p_{b1}) = \frac{e^{-\lambda}(1-e^{-\lambda})}{n} \quad \text{et} \quad R(p_{b2}) \sim \frac{\lambda e^{-2\lambda}}{n}.$$
+     Leur quotient tend vers $\frac{e^\lambda-1}{\lambda}>1$, car $e^\lambda>1+\lambda$. Si le modèle de Poisson est justifié, on choisit donc $p_{b2}$, plus précis pour $n$ grand. Si ce modèle est douteux, $p_{b1}$ est préférable, car il reste sans biais et convergent quelle que soit la loi des $X_i$.
+    }
 \end{enumerate}
 
 }

@@ -1,63 +1,55 @@
+% Modifié le 22 décembre 2026 pour le TD CAUCHY (EMIA NG), chapitre 5, séance 14 : objectif annoncé, \mathrm{e}, indice k, indications des questions 3 et 4, indice de départ corrigé dans le corrigé de la question 4. Questions et résultats inchangés.
 \uuid{yp7e}
 \chapitre{Série numérique}
 \niveau{L1}
 \module{Analyse}
-\sousChapitre{Autre}
+\sousChapitre{Séries géométriques et exponentielles}
 \cpge{mpsi-mp2i.procedes-sommatoires-discrets.a, pcsi.series-numeriques.a, ptsi.series-numeriques.a}
 \titre{Calcul de sommes}
-\theme{séries}
+\theme{série exponentielle, changement d'indice, calcul de sommes}
 \auteur{Maxime Nguyen}
 \datecreate{2023-05-17}
 \organisation{AMSCC}
 \difficulte{3}
 \contenu{
-
-\texte{ On admet que $\displaystyle e=\sum_{n=0}^{+\infty} \frac{1}{n!}$. }
-
+\texte{On admet que $\displaystyle \mathrm{e}=\sum_{n=0}^{+\infty} \frac{1}{n!}$. Le but de l'exercice est de calculer exactement les sommes suivantes en se ramenant, par un décalage d'indice, à cette série exponentielle.}
 \begin{enumerate}
-	\item \question{ En déduire la somme : $\displaystyle \sum_{n=1}^{+\infty} \frac{1}{(n-1)!}$. }
-	\indication{Faire un changement d'indice dans la somme pour faire apparaître la somme connue.}
+	\item \question{En déduire la somme : $\displaystyle \sum_{n=1}^{+\infty} \frac{1}{(n-1)!}$.}
+	\indication{Faire un changement d'indice $k=n-1$ dans la somme pour faire apparaître la somme connue.}
 	\reponse{
-		\begin{align*}
-		\sum_{n=1}^{+\infty} \frac{1}{(n-1)!} &= \sum_{n'=0}^{+\infty} \frac{1}{n'!} \\
-		                                      &= e
-		\end{align*}
-}
+		Avec $k=n-1$, l'indice $k$ part de $0$ lorsque $n$ part de $1$ :
+		\[
+		\sum_{n=1}^{+\infty} \frac{1}{(n-1)!} = \sum_{k=0}^{+\infty} \frac{1}{k!} = \mathrm{e}.
+		\]
+	}
 	\item \question{Calculer la somme : $\displaystyle \sum_{n=0}^{+\infty} \frac{n+1}{n!}$}
 	\indication{On peut décomposer en deux sommes et utiliser le résultat de la question précédente.}
-	\reponse{ On décompose la somme en deux sommes :
-		\begin{align*}
-			\sum_{n=0}^{+\infty} \frac{n+1}{n!} &= \sum_{n=0}^{+\infty} \frac{n}{n!} + \sum_{n=0}^{+\infty} \frac{1}{n!} \\
-			&= \sum_{n=1}^{+\infty} \frac{1}{(n-1)!} + \sum_{n=0}^{+\infty} \frac{1}{n!} \\
-			&= \sum_{n=0}^{+\infty} \frac{1}{n!} + \sum_{n=0}^{+\infty} \frac{1}{n!} \\
-			&= 2e
-		\end{align*}
+	\reponse{On décompose la somme en deux sommes. Le terme d'indice $0$ de $\dfrac{n}{n!}$ est nul, et $\dfrac n{n!}=\dfrac1{(n-1)!}$ pour $n\geq1$ :
+		\[
+		\sum_{n=0}^{+\infty} \frac{n+1}{n!} = \sum_{n=1}^{+\infty} \frac{1}{(n-1)!} + \sum_{n=0}^{+\infty} \frac{1}{n!} = \mathrm{e}+\mathrm{e} = 2\mathrm{e}.
+		\]
 	}
-	
 	\item \question{Calculer la somme : $\displaystyle \sum_{n=0}^{+\infty} \frac{n^2-2}{n!}$}
-	\reponse{ On décompose la somme en deux sommes :
-		\begin{align*}
-			\sum_{n\geq0} \frac{n^2-2}{n!} &= \sum_{n\geq0} \frac{n^2}{n!} - 2\sum_{n\geq0} \frac{1}{n!} \\
-			&= \sum_{n\geq1} \frac{n}{(n-1)!} - 2\sum_{n\geq0} \frac{1}{n!} \\
-			&= \sum_{n\geq1} \frac{n-1+1}{(n-1)!} - 2\sum_{n\geq0} \frac{1}{n!} \\
-			&= \sum_{n\geq2} \frac{1}{(n-2)!} + \sum_{n\geq 1} \frac{1}{(n-1)!} - 2\sum_{n\geq0} \frac{1}{n!} \\
-			&= \sum_{n\geq0} \frac{1}{n!} + \sum_{n\geq 0} \frac{1}{n!} - 2\sum_{n\geq0} \frac{1}{n!} \\
-			&= 0
-		\end{align*}
+	\indication{Pour $n\geq1$, écrire $\dfrac{n^2}{n!}=\dfrac{n}{(n-1)!}$, puis $n=(n-1)+1$.}
+	\reponse{On décompose la somme en deux sommes. Le terme d'indice $0$ de $\dfrac{n^2}{n!}$ est nul, donc
+		\[
+		\sum_{n=0}^{+\infty} \frac{n^2}{n!} = \sum_{n=1}^{+\infty} \frac{n}{(n-1)!} = \sum_{k=0}^{+\infty} \frac{k+1}{k!} = 2\mathrm{e},
+		\]
+		d'après la question 2 (avec $k=n-1$). Ainsi
+		\[
+		\sum_{n=0}^{+\infty} \frac{n^2-2}{n!} = 2\mathrm{e} - 2\,\mathrm{e} = 0.
+		\]
 	}
-	
 	\item \question{Calculer la somme : $\displaystyle \sum_{n=0}^{+\infty} \frac{n^3}{n!}$}
-	\reponse{ On simplifie :
-		\begin{align*}
-			\sum_{n\geq0} \frac{n^3}{n!} &= \sum_{n\geq0} \frac{n^2}{(n-1)!} \\
-			&= \sum_{n\geq1} \frac{n(n-1)+n-1+1}{(n-1)!} \\
-			&= \sum_{n\geq1} \frac{n(n-1)}{(n-1)!} + \sum_{n\geq1} \frac{n-1}{(n-1)!} + \sum_{n\geq1} \frac{1}{(n-1)!} \\
-			&= \sum_{n\geq2} \frac{n}{(n-2)!} + \sum_{n\geq2} \frac{1}{(n-2)!} + \sum_{n\geq1} \frac{1}{(n-1)!} \\
-			&= \sum_{n\geq2} \frac{n-2+2}{(n-2)!} + \sum_{n\geq2} \frac{1}{(n-2)!} + \sum_{n\geq1} \frac{1}{(n-1)!} \\
-			&= \sum_{n\geq3} \frac{1}{(n-3)!} + \sum_{n\geq2} \frac{2}{(n-2)!} + \sum_{n\geq2} \frac{1}{(n-2)!} + \sum_{n\geq1} \frac{1}{(n-1)!} \\
-			&= \sum_{n\geq0} \frac{1}{n!} + 2\sum_{n\geq0} \frac{1}{n!} + \sum_{n\geq0} \frac{1}{n!} + \sum_{n\geq0} \frac{1}{n!} \\
-			&= 5e
-		\end{align*}
+	\indication{Pour $n\geq1$, écrire $\dfrac{n^3}{n!}=\dfrac{n^2}{(n-1)!}$, puis décaler l'indice et utiliser $(k+1)^2=k^2+2k+1$.}
+	\reponse{Le terme d'indice $0$ est nul. Avec $k=n-1$ :
+		\[
+		\sum_{n=0}^{+\infty} \frac{n^3}{n!} = \sum_{n=1}^{+\infty} \frac{n^2}{(n-1)!} = \sum_{k=0}^{+\infty} \frac{(k+1)^2}{k!} = \sum_{k=0}^{+\infty} \frac{k^2}{k!} + 2\sum_{k=0}^{+\infty} \frac{k}{k!} + \sum_{k=0}^{+\infty} \frac{1}{k!}.
+		\]
+		D'après la question 3, la première somme vaut $2\mathrm{e}$ ; la deuxième vaut $\displaystyle\sum_{k=1}^{+\infty}\frac1{(k-1)!}=\mathrm{e}$ ; la troisième vaut $\mathrm{e}$. Ainsi
+		\[
+		\sum_{n=0}^{+\infty} \frac{n^3}{n!} = 2\mathrm{e}+2\mathrm{e}+\mathrm{e} = 5\mathrm{e}.
+		\]
 	}
 \end{enumerate}
 

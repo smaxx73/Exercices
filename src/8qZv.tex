@@ -6,6 +6,7 @@
 \titre{Contrôle qualité}
 \theme{statistiques, tests d'hypothèses}
 \auteur{}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \datecreate{2022-09-28}
 \organisation{AMSCC}
 \difficulte{}
@@ -19,10 +20,31 @@
 		
 	\begin{enumerate}
 		\item \question{ Donner une estimation ponctuelle de la moyenne du temps de parcours $\mu$ et de son écart-type $s$ en rappelant les estimateurs utilisé et leurs propriétés. }
+		\reponse{
+		 On utilise la moyenne empirique $\overline{X} = \frac1n\sum_{i=1}^n X_i$, estimateur sans biais et convergent de $\mu$, et la variance empirique corrigée $S^2 = \frac{1}{n-1}\sum_{i=1}^n(X_i-\overline{X})^2$, estimateur sans biais et convergent de la variance. L'écart-type est estimé par $S=\sqrt{S^2}$, qui est convergent mais légèrement biaisé.
+
+		 Avec $n=13$, $\sum x_i = 367$ et $\sum x_i^2 = 11\,519$, on obtient
+		 $$\overline{x} = \frac{367}{13} \approx 28{,}23 \text{ minutes}, \qquad s = \sqrt{\frac{1}{12}\left(11\,519-\frac{367^2}{13}\right)} \approx 9{,}82 \text{ minutes}.$$
+		}
 		\item \texte{ Le pharmacien affirme qu'il faut en moyenne 25 minutes pour faire le trajet, alors que le grossiste, quant à lui, pense qu'il faut en moyenne 30 minutes. }
 		\begin{enumerate}
 			\item \question{ On cherche à tester $H_0 \colon \mu = 25$ contre $H_1 \colon \mu = 30$. Préciser la variable de décision et sa loi sous $H_0$. }
+			\reponse{
+			 L'échantillon est gaussien et la variance est inconnue. La variable de décision est
+			 $$T = \frac{\overline{X}-25}{S/\sqrt{13}},$$
+			 qui suit sous $H_0$ la loi de Student à $12$ degrés de liberté.
+			}
 			\item \question{ Déterminer la région critique pour un seuil $\alpha=5\%$. }
+			\reponse{
+			 L'alternative $\mu=30$ est supérieure à $25$ : on rejette $H_0$ pour les grandes valeurs de $T$. Le quantile d'ordre $0{,}95$ de la loi $St(12)$ vaut environ $1{,}782$, donc la région critique est
+			 $$W = \left\{T>1{,}782\right\} = \left\{\overline{X}>25+1{,}782\,\frac{S}{\sqrt{13}}\right\}.$$
+			 Avec la valeur observée de $S$, on rejette $H_0$ si la moyenne observée dépasse environ $29{,}86$ minutes.
+			}
 			\item \question{ Avec un risque de première espèce $\alpha=5\%$, peut-on accepter $H_0$ à partir de ces données ? }
+			\reponse{
+			 On calcule
+			 $$t_{\mathrm{obs}} = \frac{28{,}23-25}{9{,}82/\sqrt{13}} \approx 1{,}19<1{,}782.$$
+			 On ne rejette pas $H_0$ au risque de $5\%$ : les données sont compatibles avec un temps moyen de $25$ minutes. Cela ne prouve pas que $\mu=25$, car le risque de deuxième espèce n'est pas contrôlé.
+			}
 		\end{enumerate}
 	\end{enumerate}}

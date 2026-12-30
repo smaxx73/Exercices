@@ -7,10 +7,17 @@
 \cpge{mpsi-mp2i.integration.d, pcsi.integration.c, ptsi.integration.c, mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b}
 \theme{somme de Riemann, limite}
 \auteur{Erwan L'Haridon}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \datecreate{2026-02-10}
 \organisation{AMSCC}
 \difficulte{3}
 
 \contenu{
     \question{En utilisant les sommes de Riemann, déterminer \( \lim_{n \to +\infty} \sum_{k=1}^{2n} \frac{k}{k^2 + n^2} \).}
+    \reponse{
+     On met $n^2$ en facteur au dénominateur pour faire apparaître une somme de Riemann :
+     $$\sum_{k=1}^{2n} \frac{k}{k^2+n^2} = \frac{1}{n}\sum_{k=1}^{2n} \frac{\frac{k}{n}}{1+\left(\frac{k}{n}\right)^2} = \frac{1}{n}\sum_{k=1}^{2n} f\left(\frac{k}{n}\right) \quad \text{avec} \quad f(x) = \frac{x}{1+x^2}.$$
+     Quand $k$ varie de $1$ à $2n$, les points $\frac{k}{n}$ subdivisent l'intervalle $[0;2]$ avec un pas $\frac{1}{n}$. Comme $f$ est continue sur $[0;2]$,
+     $$\lim_{n \to +\infty} \sum_{k=1}^{2n} \frac{k}{k^2+n^2} = \int_0^2 \frac{x}{1+x^2}\, dx = \left[\frac{1}{2}\ln(1+x^2)\right]_0^2 = \frac{\ln 5}{2}.$$
+    }
 }

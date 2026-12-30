@@ -8,6 +8,7 @@
 \cpge{mpsi-mp2i.fonctions-deux-variables.a, pcsi.fonctions-deux-variables.a, ptsi.fonctions-deux-variables.a, bcpst1.fonctions-deux-variables.a, bcpst2.revisions-fonctions-deux-variables}
 \theme{}
 \auteur{Quentin Liard}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \datecreate{ 2026-03-18}
 \organisation{}
 \difficulte{}
@@ -96,5 +97,15 @@ On donne ci-dessous quatre représentations de familles de courbes de niveau, no
 }
 
 \question{Associer à chaque fonction la bonne famille de courbes de niveau. Justifier soigneusement chaque réponse.}
+\reponse{
+ On cherche, pour chaque fonction, la nature des ensembles $\{f_i(x,y) = k\}$.
+ \begin{itemize}
+  \item $f_1(x,y) = xy = k$ : pour $k \neq 0$, c'est l'hyperbole d'équation $y = \frac{k}{x}$, dont les asymptotes sont les axes. C'est la famille \textbf{(C)}, où $k$ prend des valeurs positives et négatives.
+  \item $f_2(x,y) = \frac{y}{x} = k$ : c'est la droite d'équation $y = kx$ passant par l'origine, privée de l'origine car $f_2$ n'est pas définie pour $x=0$. C'est la famille \textbf{(A)}.
+  \item $f_3(x,y) = x^2+y^2 = k$ : pour $k>0$, c'est le cercle de centre l'origine et de rayon $\sqrt{k}$. C'est la famille \textbf{(B)}.
+  \item $f_4(x,y) = x^2 - y = k$ : c'est la parabole d'équation $y = x^2 - k$, translatée verticalement de la parabole $y=x^2$. C'est la famille \textbf{(D)}.
+ \end{itemize}
+ Donc $f_1 \leftrightarrow$ (C), $f_2 \leftrightarrow$ (A), $f_3 \leftrightarrow$ (B) et $f_4 \leftrightarrow$ (D).
+}
 
 }

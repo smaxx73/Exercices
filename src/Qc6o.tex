@@ -7,6 +7,7 @@
 \cpge{mpsi-mp2i.polynomes-fractions-rationnelles.i, pcsi.polynomes.f, ptsi.polynomes.f, mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a, bcpst1.derivees-primitives-integrales.c, bcpst1.integration-segment.d}
 \theme{fonction rationnelle, décomposition en éléments simples}
 \auteur{Erwan L'Haridon}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \datecreate{2026-02-10}
 \organisation{AMSCC}
 \difficulte{4}
@@ -15,6 +16,16 @@
     \texte{L'objectif de cet exercice est de trouver l'expression explicite des primitives de \( x \to \frac{1}{(x^2 + 1)^2} \). On pose \( I_1 = \int \frac{1}{x^2 + 1} dx \) et \( I_2 = \int \frac{1}{(x^2 + 1)^2} dx \).}
     \begin{enumerate}
         \item \question{En intégrant \( I_1 \) par parties, donner une relation entre \( I_2 \) et \( I_1 \). On pourra écrire \( \frac{x^2}{(1 + x^2)^2} = \frac{a}{1 + x^2} + \frac{b}{(1 + x^2)^2} \), où \( a \) et \( b \) sont deux réels à préciser.}
+        \reponse{
+         On intègre $I_1$ par parties, en dérivant $x \mapsto \frac{1}{1+x^2}$ et en primitivant la constante $1$ :
+         $$I_1 = \int 1 \times \frac{1}{1+x^2}\, dx = \frac{x}{1+x^2} + 2\int \frac{x^2}{(1+x^2)^2}\, dx.$$
+         Or $\frac{x^2}{(1+x^2)^2} = \frac{(1+x^2)-1}{(1+x^2)^2} = \frac{1}{1+x^2} - \frac{1}{(1+x^2)^2}$, donc $a=1$ et $b=-1$. On obtient, à une constante additive près :
+         $$I_1 = \frac{x}{1+x^2} + 2I_1 - 2I_2.$$
+        }
         \item \question{En déduire l'expression de \( I_2 \).}
+        \reponse{
+         On isole $I_2$ dans la relation précédente : $2I_2 = I_1 + \frac{x}{1+x^2}$. Comme $I_1 = \arctan(x) + c$, les primitives cherchées sont
+         $$I_2 = \frac{1}{2}\left(\arctan(x) + \frac{x}{1+x^2}\right) + C, \qquad C \in \mathbb{R}.$$
+        }
     \end{enumerate}
 }

@@ -6,6 +6,7 @@
 \sousChapitre{Tests d'hypothèses, intervalle de confiance}
 \theme{Statistique}
 \auteur{Erwan L'Haridon}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{AMSCC}
 \datecreate{2023-03-20}
 \difficulte{2}
@@ -25,4 +26,25 @@ L’observation de 1883 familles de 7 enfants donne les résultats suivants :
 \end{center}
 }
 \question{ Peut-on admettre au risque d’erreur de 5\% que le nombre de garçons suit une loi binomiale de paramètre \( p \) ? Si non, donner une estimation de \( p \).}
+\reponse{
+ On teste d'abord le modèle naturel où garçons et filles sont équiprobables. $H_0$ : « le nombre de garçons suit la loi $\mathcal{B}\left(7,\frac12\right)$ ». Les effectifs théoriques sont $1883 \times \binom{7}{k}\frac{1}{2^7}$ :
+ \begin{center}
+  \begin{tabular}{|c|c|c|c|c|c|c|c|c|}
+   \hline
+   $k$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 \\
+   \hline
+   Observés & 27 & 111 & 287 & 480 & 529 & 304 & 126 & 19 \\
+   \hline
+   Théoriques & 14{,}7 & 103{,}0 & 308{,}9 & 514{,}9 & 514{,}9 & 308{,}9 & 103{,}0 & 14{,}7 \\
+   \hline
+  \end{tabular}
+ \end{center}
+ La distance du $\chi^2$ vaut $d \approx 21{,}67$, à comparer au quantile d'ordre $0{,}95$ de la loi $\chi^2(7)$, qui est $14{,}07$. On rejette $H_0$ au risque de $5\%$.
+
+ \textbf{Estimation de $p$.} On estime $p$ par la proportion de garçons parmi tous les enfants :
+ $$\hat{p} = \frac{\sum k\,n_k}{7 \times 1883} = \frac{6650}{13181} \approx 0{,}5045.$$
+ On reprend le test avec la loi $\mathcal{B}(7,\hat{p})$. Un paramètre ayant été estimé, il reste $8-1-1=6$ degrés de liberté. On trouve $d \approx 21{,}17$, supérieur à la valeur critique $12{,}59$ : on rejette encore l'hypothèse.
+
+ Modifier $p$ ne suffit donc pas : c'est la forme binomiale elle-même qui est mise en défaut. Les familles ayant uniquement des enfants du même sexe sont plus nombreuses que prévu ($27$ observées contre environ $14$ attendues pour $k=0$), ce qui suggère que $p$ varie d'une famille à l'autre ou que les naissances d'une même famille ne sont pas indépendantes.
+}
 }

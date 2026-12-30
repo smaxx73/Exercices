@@ -7,6 +7,7 @@
 \titre{Marche aléatoire}
 \theme{probabilités conditionnelles}
 \auteur{}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \datecreate{2023-01-24}
 \organisation{AMSCC}
 \difficulte{}
@@ -23,7 +24,37 @@ Pour tout $n \in \N$, et tout $K \in \mathcal{E}$, on note $K_n$ l’événement
 
 \begin{enumerate}
 	\item \question{ Calculer $\PP(K_2)$ pour tout  $K \in \mathcal{E}$. }
+	\reponse{
+	 Depuis un sommet du carré, la puce peut atteindre trois points : les deux sommets adjacents et $O$, avec la probabilité $\frac13$ chacun. Depuis $O$, elle peut atteindre les quatre sommets, avec la probabilité $\frac14$ chacun.
+
+	 Après un saut depuis $A$ : $\mathbb{P}(B_1) = \mathbb{P}(D_1) = \mathbb{P}(O_1) = \frac13$. On applique ensuite la formule des probabilités totales :
+	 \begin{align*}
+	 \mathbb{P}(A_2) &= \mathbb{P}(C_2) = \frac13 \times \frac13+\frac13 \times \frac13+\frac13 \times \frac14 = \frac{11}{36}, \\
+	 \mathbb{P}(B_2) &= \mathbb{P}(D_2) = \frac13 \times \frac14 = \frac{1}{12}, \\
+	 \mathbb{P}(O_2) &= \frac13 \times \frac13+\frac13 \times \frac13 = \frac29.
+	 \end{align*}
+	 En effet, $A$ et $C$ sont accessibles depuis $B$, $D$ et $O$ ; $B$ et $D$ ne le sont ici que depuis $O$. La somme vaut bien $\frac{22}{36}+\frac{6}{36}+\frac{8}{36} = 1$.
+	}
 	\item \question{ Démontrer que pour tout $n \geq 1$, $p_{n+1}=\frac{1}{3}(1-p_n)$ et en déduire une expression de $p_n$ en fonction de $n$. }
+	\reponse{
+	 Soit $n \geq 1$. Si la puce est en $O$ après $n$ sauts, elle ne peut pas y être après le saut suivant. Si elle est sur un sommet, elle rejoint $O$ avec la probabilité $\frac13$. D'après la formule des probabilités totales :
+	 $$p_{n+1} = 0 \times p_n+\frac13(1-p_n) = \frac13(1-p_n).$$
+	 On cherche le point fixe : $c = \frac13(1-c)$ donne $c=\frac14$. Alors $p_{n+1}-\frac14 = -\frac13\left(p_n-\frac14\right)$ : la suite $\left(p_n-\frac14\right)$ est géométrique de raison $-\frac13$. La relation est aussi vraie pour $n=0$, car $p_0=0$ et $p_1=\frac13$. Donc, pour tout $n \in \mathbb{N}$,
+	 $$p_n = \frac14+\left(p_0-\frac14\right)\left(-\frac13\right)^n = \frac14\left(1-\left(-\frac13\right)^n\right).$$
+	}
 	\item \question{ En utilisant les symétries du problème, calculer $\PP_{B_2}(O_3)$. }
+	\reponse{
+	 Les quatre sommets jouent le même rôle vis-à-vis de $O$ : depuis n'importe lequel d'entre eux, la puce rejoint $O$ au saut suivant avec la même probabilité qu'au départ depuis $A$. Donc $\mathbb{P}_{B_2}(O_3) = \mathbb{P}(O_1) = \frac13$.
+	}
 	\item \question{ Sachant que la puce est en $O$ après 3 sauts, quelle est la probabilité qu'elle soit passée par $B$ ? }
+	\reponse{
+	 On cherche $\mathbb{P}_{O_3}(B_1 \cup B_2)$. Les événements $B_1$ et $B_2$ sont incompatibles, car la puce ne reste pas deux fois de suite au même endroit.
+	 \begin{itemize}
+	  \item $\mathbb{P}(O_3) = p_3 = \frac14\left(1+\frac{1}{27}\right) = \frac{7}{27}$.
+	  \item Par symétrie, aller de $B$ à $O$ en deux sauts a la même probabilité qu'aller de $A$ à $O$ en deux sauts, soit $p_2 = \frac29$. Donc $\mathbb{P}(B_1 \cap O_3) = \frac13 \times \frac29 = \frac{2}{27}$.
+	  \item $\mathbb{P}(B_2 \cap O_3) = \frac{1}{12} \times \frac13 = \frac{1}{36}$.
+	 \end{itemize}
+	 Donc
+	 $$\mathbb{P}_{O_3}(B_1 \cup B_2) = \frac{\frac{2}{27}+\frac{1}{36}}{\frac{7}{27}} = \frac{\frac{11}{108}}{\frac{28}{108}} = \frac{11}{28} \approx 0{,}39.$$
+	}
 \end{enumerate}}

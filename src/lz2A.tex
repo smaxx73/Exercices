@@ -8,6 +8,7 @@
 \cpge{mp-mpi.series-entieres.a, pc.series-entieres.a, psi.series-entieres.a, pt.series-entieres.a, mp-mpi.series-entieres.d, pc.series-entieres.c, psi.series-entieres.c, pt.series-entieres.c}
 \theme{Séries entières}
 \auteur{}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \datecreate{2025-05-17} % Remplacez par la date de création YYYY-MM-DD
 \organisation{}
 
@@ -21,9 +22,27 @@ Soit la fonction d'une variable réelle $f \colon x \mapsto \ln(2+x-x^2)$.
 }
 \begin{enumerate}
 \item \question{Déterminer l'ensemble de définition de $f$.}
+\reponse{
+ $f(x)$ est défini si et seulement si $2+x-x^2 > 0$. Ce trinôme a pour racines $-1$ et $2$ et son coefficient dominant est négatif : il est strictement positif entre ses racines. L'ensemble de définition de $f$ est donc $]-1;2[$.
+}
 \item \question{
 Déterminer des réels $\alpha$ et $\beta$ tels que $f(x) = \ln(\alpha-x) + \ln(\beta+x)$
 }
+\reponse{
+ On factorise : $2+x-x^2 = (2-x)(1+x)$. Pour $x \in ]-1;2[$, les deux facteurs sont strictement positifs, donc
+ $$f(x) = \ln(2-x) + \ln(1+x),$$
+ soit $\alpha=2$ et $\beta=1$.
+}
 \item \question{En déduire un développement en série entière de $f$ en précisant son intervalle ouvert de convergence.}
+\reponse{
+ On utilise les développements usuels, valables pour $|u|<1$ :
+ $$\ln(1+u) = \sum_{n=1}^{+\infty} \frac{(-1)^{n-1}}{n}u^n \quad \text{et} \quad \ln(1-u) = -\sum_{n=1}^{+\infty} \frac{u^n}{n}.$$
+ \begin{itemize}
+  \item Pour $|x|<1$ : $\ln(1+x) = \displaystyle\sum_{n=1}^{+\infty} \frac{(-1)^{n-1}}{n}x^n$.
+  \item Pour $|x|<2$ : $\ln(2-x) = \ln 2 + \ln\left(1-\frac{x}{2}\right) = \ln 2 - \displaystyle\sum_{n=1}^{+\infty} \frac{x^n}{n2^n}$.
+ \end{itemize}
+ Les rayons de convergence, $1$ et $2$, sont distincts, donc la somme des deux séries a pour rayon de convergence le plus petit des deux, c'est-à-dire $1$. Pour tout $x \in ]-1;1[$ :
+ $$f(x) = \ln 2 + \sum_{n=1}^{+\infty} \frac{1}{n}\left((-1)^{n-1} - \frac{1}{2^n}\right)x^n.$$
+}
 \end{enumerate}
 }

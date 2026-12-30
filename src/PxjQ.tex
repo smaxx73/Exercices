@@ -7,6 +7,7 @@
 \titre{Matrices inversibles}
 \theme{calcul déterminant}
 \auteur{}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-22}
 \datecreate{2023-01-14}
 \organisation{AMSCC}
 \difficulte{}
@@ -27,13 +28,13 @@ $$
 		1 & a & -1 \\
 		-1 & 0 & 2 a+1
 	\end{array}\right|=\left|\begin{array}{ccc}
-		c_1+c_2+c_3 & -1 & -c_1 \\
+		0 & -1 & -a \\
 		a & a & -1 \\
 		2 a & 0 & 2 a+1
-	\end{array}\right| \\
+	\end{array}\right| \quad\left(c_1+c_2+c_3\right) \\
 	& =\underset{\substack{\text { mis en } \\
 			\text { facteur } \\
-			\text { de } c_2}}{ }\left|\begin{array}{ccc}
+			\text { de } c_1}}{a} \cdot\left|\begin{array}{ccc}
 		0 & -1 & -a \\
 		1 & a & -1 \\
 		2 & 0 & 2 a+1
@@ -44,14 +45,15 @@ $$
 		0 & -2 a & 2 a+3
 	\end{array}\right| \begin{array}{c}
 		\ell_1 \\
+		\ell_2 \\
 		\ell_3-2 \ell_2
 	\end{array} \\
 	& =a \cdot[-1 \times[(-1) \times(2 a+3)-(-2 a) \times(-a)]] \\
-	& =a \cdot \underbrace{\left(2 a^2+2 a+3\right)}_{\text {discriminant } \Delta>0} \\
+	& =a \cdot \underbrace{\left(2 a^2+2 a+3\right)}_{\text {discriminant } \Delta=-20<0} \\
 	&
 \end{aligned}
 $$
-$M_a$ inversible ssi $a \neq 0$.
+Le trinôme $2 a^2+2 a+3$ n'a pas de racine réelle, donc, pour $a$ réel, $M_a$ est inversible si et seulement si $a \neq 0$.
 Calcul des cofacteurs :
 $$
 \begin{aligned}
@@ -96,15 +98,13 @@ $$
 		2 a+1 & 2 a^2+2 a+1 & 1 \\
 		a^2+1 & 1 & a^2+a+1
 	\end{array}\right) \\
-	{ }^t \tilde{M} & =\left(\begin{array}{ccc}
+	\tilde{M}^\top & =\left(\begin{array}{ccc}
 		2 a^2+a & 2 a+1 & a^2+1 \\
 		-2 a & 2 a^2+2 a+1 & 1 \\
 		a & 1 & a^2+a+1
 	\end{array}\right)
 \end{aligned}
 $$
-
---
 
 Pour $a \neq 0$ :
 $$

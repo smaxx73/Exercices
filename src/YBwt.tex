@@ -7,6 +7,7 @@
 \titre{Loi d'un couple}
 \theme{variables aléatoires discrètes, loi conjointe}
 \auteur{}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \datecreate{2023-02-07}
 \organisation{AMSCC}
 \difficulte{}
@@ -30,7 +31,42 @@
 	\end{center} }
 	\begin{enumerate}
 		\item \question{ Calculer la probabilité de l'événement $(X, Y) = (0, 1)$. }
+		\reponse{
+		 La somme de toutes les probabilités vaut $1$. On réduit les probabilités connues au même dénominateur $48$ :
+		 $$\mathbb{P}(X=0,Y=1) = 1-\frac{4+10+2+1+5+6+3+15}{48} = 1-\frac{46}{48} = \frac{1}{24}.$$
+		}
 		\item \question{ Calculer les lois marginales de $X$ et de $Y$. }
+		\reponse{
+		 On somme par lignes pour $X$ et par colonnes pour $Y$ :
+		 $$\mathbb{P}(X=0) = \frac{16}{48} = \frac13, \qquad \mathbb{P}(X=1) = \frac{8}{48} = \frac16, \qquad \mathbb{P}(X=2) = \frac{24}{48} = \frac12,$$
+		 $$\mathbb{P}(Y=0) = \frac{12}{48} = \frac14, \qquad \mathbb{P}(Y=1) = \frac{6}{48} = \frac18, \qquad \mathbb{P}(Y=2) = \frac{30}{48} = \frac58.$$
+		}
 		\item \question{ Les variables aléatoires $X$ et $Y$ sont-elles indépendantes ? }
+		\reponse{
+		 On compare chaque case du tableau au produit des probabilités marginales :
+		 \begin{itemize}
+		  \item ligne $X=0$ : $\frac13 \times \frac14 = \frac1{12}$, $\frac13 \times \frac18 = \frac1{24}$, $\frac13 \times \frac58 = \frac5{24}$ ;
+		  \item ligne $X=1$ : $\frac16 \times \frac14 = \frac1{24}$, $\frac16 \times \frac18 = \frac1{48}$, $\frac16 \times \frac58 = \frac5{48}$ ;
+		  \item ligne $X=2$ : $\frac12 \times \frac14 = \frac18$, $\frac12 \times \frac18 = \frac1{16}$, $\frac12 \times \frac58 = \frac5{16}$.
+		 \end{itemize}
+		 On retrouve toutes les cases du tableau, donc $X$ et $Y$ sont indépendantes.
+		}
 		\item \question{ Calculer la loi de probabilité, l'espérance et la variance de $X + Y$. }
+		\reponse{
+		 La variable $X+Y$ prend les valeurs $0,1,2,3,4$. On somme les cases du tableau pour lesquelles $x+y$ est constant :
+		 \begin{center}
+		  \begin{tabular}{|c|c|c|c|c|c|}
+		   \hline
+		   $k$ & $0$ & $1$ & $2$ & $3$ & $4$ \\
+		   \hline
+		   $\mathbb{P}(X+Y=k)$ & $\frac{4}{48}$ & $\frac{4}{48}$ & $\frac{17}{48}$ & $\frac{8}{48}$ & $\frac{15}{48}$ \\
+		   \hline
+		  \end{tabular}
+		 \end{center}
+		 Pour l'espérance, on utilise la linéarité : $\mathbb{E}(X) = \frac16+2 \times \frac12 = \frac76$ et $\mathbb{E}(Y) = \frac18+2 \times \frac58 = \frac{11}{8}$, donc
+		 $$\mathbb{E}(X+Y) = \frac76+\frac{11}{8} = \frac{61}{24} \approx 2{,}54.$$
+		 Pour la variance, on calcule
+		 $$V(X) = \left(\frac16+4 \times \frac12\right)-\left(\frac76\right)^2 = \frac{29}{36}, \qquad V(Y) = \left(\frac18+4 \times \frac58\right)-\left(\frac{11}{8}\right)^2 = \frac{47}{64}.$$
+		 Comme $X$ et $Y$ sont indépendantes, $V(X+Y) = V(X)+V(Y) = \frac{29}{36}+\frac{47}{64} = \frac{887}{576} \approx 1{,}54$.
+		}
 	\end{enumerate}}

@@ -10,6 +10,7 @@
 
 \theme{}				%Fonction de répartition, Division euclidienne de polynômes, ...
 \auteur{Quentin Liard}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \datecreate{ {2026-03-26}}
 \organisation{AMSCC}			%AMSCC, Exo7, ...
 \difficulte{}			%1, 2, 3, 4 ou 5
@@ -31,12 +32,36 @@ A_\alpha=
 \begin{enumerate}
 
 \item \question{Calculer le polynôme caractéristique de $A_\alpha$.}
+\reponse{
+ La matrice $X I_3 - A_\alpha$ est triangulaire supérieure, donc son déterminant est le produit de ses coefficients diagonaux :
+ $$\chi_{A_\alpha}(X) = \det(X I_3 - A_\alpha) = (X-1)^2(X-\alpha).$$
+}
 
 \item \question{Déterminer le spectre de $A_\alpha$.}
+\reponse{
+ Les valeurs propres sont les racines du polynôme caractéristique, donc $\mathrm{Sp}(A_\alpha) = \{1, \alpha\}$. Si $\alpha \neq 1$, $1$ est de multiplicité $2$ et $\alpha$ est de multiplicité $1$. Si $\alpha = 1$, la seule valeur propre est $1$, de multiplicité $3$.
+}
 
 \item \question{Pour quelles valeurs de $\alpha$ la matrice est-elle diagonalisable ?}
+\reponse{
+ On étudie le sous-espace propre associé à la valeur propre $1$ :
+ $$A_\alpha - I_3 = \begin{pmatrix} 0 & 1 & 0\\ 0 & 0 & 1\\ 0 & 0 & \alpha - 1 \end{pmatrix}.$$
+ Quelle que soit la valeur de $\alpha$, les deux premières lignes sont indépendantes et la troisième est multiple de la deuxième, donc cette matrice est de rang $2$. D'après le théorème du rang, $\dim \ker(A_\alpha - I_3) = 1$.
+
+ Or la multiplicité de la valeur propre $1$ est au moins $2$. La dimension du sous-espace propre est strictement inférieure à cette multiplicité, donc $A_\alpha$ n'est diagonalisable pour aucune valeur de $\alpha$.
+}
 
 \item \question{Déterminer le polynôme minimal de $A_\alpha$ selon les valeurs de $\alpha$.}
+\reponse{
+ Le polynôme minimal divise le polynôme caractéristique (théorème de Cayley-Hamilton) et a les mêmes racines.
+ \begin{itemize}
+  \item Si $\alpha \neq 1$, le polynôme minimal est $(X-1)(X-\alpha)$ ou $(X-1)^2(X-\alpha)$. Dans le premier cas, il serait scindé à racines simples et $A_\alpha$ serait diagonalisable, ce qui est faux. Le polynôme minimal est donc $(X-1)^2(X-\alpha)$.
+  \item Si $\alpha = 1$, le polynôme minimal est de la forme $(X-1)^k$ avec $k \in \{1,2,3\}$. Or
+  $$A_1 - I_3 = \begin{pmatrix} 0 & 1 & 0\\ 0 & 0 & 1\\ 0 & 0 & 0 \end{pmatrix} \quad \text{et} \quad (A_1 - I_3)^2 = \begin{pmatrix} 0 & 0 & 1\\ 0 & 0 & 0\\ 0 & 0 & 0 \end{pmatrix} \neq 0,$$
+  donc $k=3$ et le polynôme minimal est $(X-1)^3$.
+ \end{itemize}
+ Dans tous les cas, le polynôme minimal est égal au polynôme caractéristique.
+}
 
 \end{enumerate}
 

@@ -7,6 +7,7 @@
 \cpge{bcpst2.variables-aleatoires-densite.a, bcpst2.variables-aleatoires-densite.c}
 \theme{Densité de probabilité, fonction de répartition, espérance}
 \auteur{}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \datecreate{2025-09-24}
 \organisation{AMSCC}
 \difficulte{3}
@@ -19,8 +20,22 @@
 	}
 	\begin{enumerate}
 		\item \question{Pour quelle valeur de \( C \) la fonction \( f \) est-elle la densité d'une variable aléatoire \( Y \) ?}
+		\reponse{
+		 La fonction $f$ est continue par morceaux, et positive si $C \geq 0$. Il faut de plus que son intégrale vaille $1$ :
+		 $$\int_0^1 Cy^3\,dy = \frac{C}{4} = 1 \iff C=4.$$
+		}
 		\item \question{Déterminer la fonction de répartition \( F \) de la variable aléatoire \( Y \).}
+		\reponse{
+		 On intègre la densité. Pour $y \in [0;1]$, $F(y) = \int_0^y 4t^3\,dt = y^4$. Donc
+		 $$F(y) = \begin{cases} 0 & \text{si } y<0 \\ y^4 & \text{si } 0 \leq y \leq 1 \\ 1 & \text{si } y>1. \end{cases}$$
+		}
 		\item \question{Calculer l'espérance de la variable aléatoire \( Y \).}
+		\reponse{
+		 $$\mathbb{E}(Y) = \int_0^1 y \times 4y^3\,dy = \left[\frac{4y^5}{5}\right]_0^1 = \frac45.$$
+		}
 		\item \question{Déterminer la probabilité de l'événement \(\{0.4 < Y \leq 1.2\}\).}
+		\reponse{
+		 $$\mathbb{P}(0{,}4<Y \leq 1{,}2) = F(1{,}2)-F(0{,}4) = 1-0{,}4^4 = 1-0{,}0256 = 0{,}9744.$$
+		}
 	\end{enumerate}
 }

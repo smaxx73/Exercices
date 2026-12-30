@@ -95,6 +95,7 @@ restent dans le module **Probabilité** lorsqu'ils sont étudiés pour eux-même
 
 ### Série numérique
 
+- Séries géométriques et exponentielles
 - Série à termes positifs
 - Convergence absolue
 - Critères de Cauchy et d'Alembert
@@ -138,6 +139,8 @@ restent dans le module **Probabilité** lorsqu'ils sont étudiés pour eux-même
 
 ### Développement limité
 
+- Équivalents
+- Formule de Taylor
 - Calculs
 - Applications
 
@@ -155,6 +158,8 @@ restent dans le module **Probabilité** lorsqu'ils sont étudiés pour eux-même
 
 ### Calcul d'intégrales
 
+- Fonctions en escalier et sommes de Darboux
+- Propriétés de l'intégrale
 - Primitives
 - Intégration par parties
 - Changement de variables
@@ -162,6 +167,13 @@ restent dans le module **Probabilité** lorsqu'ils sont étudiés pour eux-même
 - Somme de Riemann
 - Calcul approché d'intégrale
 - Autre
+
+### Courbes et domaines du plan
+
+- Droites et demi-plans
+- Cercles et disques
+- Paraboles
+- Domaines définis par des inéquations
 
 ### Suite
 
@@ -242,6 +254,12 @@ restent dans le module **Probabilité** lorsqu'ils sont étudiés pour eux-même
 ### Dénombrement
 
 - Autre
+
+### Arithmétique dans Z
+
+- Divisibilité, division euclidienne
+- Congruences
+- Pgcd, ppcm, algorithme d'Euclide
 
 ---
 

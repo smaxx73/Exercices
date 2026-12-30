@@ -6,6 +6,7 @@
 \titre{ Qualité d'un algorithme }
 \theme{statistiques, estimateurs, tests d'hypothèses}
 \auteur{}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \datecreate{2023-12-07}
 \organisation{AMSCC}
 \difficulte{}
@@ -28,14 +29,43 @@ On suppose que $X_i$ suit une loi normale centrée de variance $\sigma^2$. }
 	\item \texte{ Sur un premier échantillon de 25 images, on obtient une erreur moyenne de $0{,}01$ calculée avec l'estimateur de moyenne empirique et une variance de 0{,}25 calculée avec l'estimateur $\tilde{S}^2=\frac{1}{n}\sum_{i=1}^n (X_i-\overline{X})^2$. }
 	\begin{enumerate}
 		\item \question{ Donner une estimation non biaisée de $\sigma^2$. }
+		\reponse{
+		 L'estimateur $\tilde{S}^2$ est biaisé : $\mathbb{E}(\tilde{S}^2) = \frac{n-1}{n}\sigma^2$. L'estimateur sans biais est $S^2 = \frac{n}{n-1}\tilde{S}^2$. Avec $n=25$ :
+		 $$s_1^2 = \frac{25}{24} \times 0{,}25 \approx 0{,}2604.$$
+		}
 		\item \question{ Avec un risque d'erreur de $10\%$, peut-on remettre en cause l'hypothèse que l'espérance de $X_i$ est nulle ? }
+		\reponse{
+		 On teste $H_0 \colon \mu=0$ contre $H_1 \colon \mu \neq 0$. La variance est inconnue et l'échantillon est gaussien, donc sous $H_0$ :
+		 $$T = \frac{\overline{X}}{S/\sqrt{25}} \sim St(24).$$
+		 Au risque de $10\%$, on rejette $H_0$ si $|T|>t_{24;0{,}95} \approx 1{,}711$. Ici
+		 $$t_{\mathrm{obs}} = \frac{0{,}01}{\sqrt{0{,}2604/25}} \approx 0{,}098.$$
+		 Comme $0{,}098<1{,}711$, on ne rejette pas $H_0$ : ces données ne remettent pas en cause l'hypothèse d'une espérance nulle.
+		}
 	\end{enumerate}
 	\item \texte{ Pour étudier la stabilité de l'algorithme par rapport au bruitage des images, on étudie un second échantillon de $25$ images bruitées. On obtient avec les mêmes estimateurs que précédemment une erreur empirique de $0{,}012$ et une variance de $0{,}50$.  }
 	\begin{enumerate}
 		\item \question{ Donner une estimation non biaisée $\sigma^2$ à partir de cet échantillon. }
+		\reponse{
+		 Comme à la question 1, $s_2^2 = \frac{25}{24} \times 0{,}50 \approx 0{,}5208$.
+		}
 		\item \question{ Déterminer la loi de la variable $\frac{n}{\sigma^2}\tilde{S}^2$ puis de $\frac{n-1}{\sigma^2}{S}^2$ où $S^2$ est l'estimateur de variance non biaisé pour un échantillon de taille $n$.  }
+		\reponse{
+		 On a
+		 $$\frac{n}{\sigma^2}\tilde{S}^2 = \sum_{i=1}^n \left(\frac{X_i-\overline{X}}{\sigma}\right)^2.$$
+		 D'après le théorème de Fisher, pour un échantillon gaussien, cette variable suit une loi du $\chi^2$ à $n-1$ degrés de liberté. Comme $(n-1)S^2 = n\tilde{S}^2$, la variable $\frac{n-1}{\sigma^2}S^2$ est égale à la précédente : elle suit la même loi $\chi^2(n-1)$, ici $\chi^2(24)$.
+		}
 		\item \question{ Déterminer la loi de la variable $\frac{S_2^2}{S_1^2}$ où $S_i^2$ est l'estimateur de variance non biaisé de l'échantillon $i \in \{1;2\}$. }
-		\item \question{ En considérant le quotient de la plus grande variance par la plus petite, construire et mettre en oeuvre un test d'hypothèse permettant de dire si la variance obtenue dans l'échantillon 2 et significativement plus élevée que celle de l'échantillon 1. } %Pour information, un calcul sur tableur permet de dire que si une variable $F$ suit une loi de Fisher de paramètres $(24,24)$ alors $\PP(F<1{,}98) \approx 0{,}9495$. 
+		\reponse{
+		 On suppose les deux échantillons indépendants et de même variance $\sigma^2$. Alors
+		 $$\frac{S_2^2}{S_1^2} = \frac{\left(\frac{24S_2^2}{\sigma^2}\right)/24}{\left(\frac{24S_1^2}{\sigma^2}\right)/24}$$
+		 est le quotient de deux variables indépendantes de loi $\chi^2(24)$, chacune divisée par son nombre de degrés de liberté. Par définition, il suit la loi de Fisher $F(24,24)$.
+		}
+		\item \question{ En considérant le quotient de la plus grande variance par la plus petite, construire et mettre en oeuvre un test d'hypothèse permettant de dire si la variance obtenue dans l'échantillon 2 et significativement plus élevée que celle de l'échantillon 1. }
+		\reponse{
+		 On teste $H_0 \colon \sigma_1^2=\sigma_2^2$ contre $H_1 \colon \sigma_2^2>\sigma_1^2$. Sous $H_0$, $F = \frac{S_2^2}{S_1^2}$ suit la loi $F(24,24)$. Une grande valeur de $F$ plaide pour $H_1$ : on rejette $H_0$ au risque de $5\%$ si $F$ dépasse le quantile d'ordre $0{,}95$, qui vaut environ $1{,}984$. Or
+		 $$f_{\mathrm{obs}} = \frac{0{,}5208}{0{,}2604} = 2>1{,}984.$$
+		 On rejette $H_0$ : au risque de $5\%$, la variance est significativement plus élevée sur les images bruitées. La décision est toutefois très proche du seuil, puisque la $p$-valeur est d'environ $0{,}048$.
+		} %Pour information, un calcul sur tableur permet de dire que si une variable $F$ suit une loi de Fisher de paramètres $(24,24)$ alors $\PP(F<1{,}98) \approx 0{,}9495$. 
 	\end{enumerate}
 \end{enumerate}
 }

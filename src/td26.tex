@@ -6,6 +6,7 @@
 \sousChapitre{Tests d'hypothèses, intervalle de confiance}
 \theme{}
 \auteur{}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \datecreate{2025-03-20}
 \organisation{}
 
@@ -18,9 +19,31 @@ Soit $X$ une v.a.r. admettant pour densité $f_\theta(x) = \frac{1}{\theta} \exp
 
 \begin{enumerate}
     \item \question{Montrer que $X/\theta - 1$ suit une loi exponentielle $E(1)$.}
+    \reponse{
+     On pose $Y = \frac{X}{\theta}-1$. Comme $X \geq \theta$, $Y \geq 0$. Pour $y \geq 0$ :
+     $$\mathbb{P}(Y \leq y) = \mathbb{P}(X \leq \theta(1+y)) = \int_\theta^{\theta(1+y)}\frac{1}{\theta}e^{-\frac{x-\theta}{\theta}}\,dx = \left[-e^{-\frac{x-\theta}{\theta}}\right]_\theta^{\theta(1+y)} = 1-e^{-y}.$$
+     Donc $\frac{X}{\theta}-1$ suit la loi exponentielle de paramètre $1$.
+    }
     \item \question{Déterminer la fonction de répartition de $X^{(1)} = \min_{1 \leq i \leq n} X_i$.}
+    \reponse{
+     Pour $x<\theta$, $\mathbb{P}(X^{(1)} \leq x) = 0$. Pour $x \geq \theta$, par indépendance :
+     $$\mathbb{P}(X^{(1)}>x) = \prod_{i=1}^n\mathbb{P}(X_i>x) = \left(e^{-\frac{x-\theta}{\theta}}\right)^n,$$
+     donc
+     $$F_{X^{(1)}}(x) = \left(1-e^{-\frac{n(x-\theta)}{\theta}}\right)\mathbf{1}_{[\theta,+\infty[}(x).$$
+    }
     \item \question{Étudier la convergence de $X^{(1)}$ vers $\theta$ en moyenne quadratique.}
+    \reponse{
+     D'après la question 2, $E = n\left(\frac{X^{(1)}}{\theta}-1\right)$ suit la loi exponentielle de paramètre $1$, et $X^{(1)}-\theta = \frac{\theta}{n}E$. Comme $\mathbb{E}(E^2) = V(E)+\mathbb{E}(E)^2 = 2$,
+     $$\mathbb{E}\left((X^{(1)}-\theta)^2\right) = \frac{\theta^2}{n^2}\,\mathbb{E}(E^2) = \frac{2\theta^2}{n^2} \xrightarrow[n \to +\infty]{} 0.$$
+     Donc $X^{(1)}$ converge vers $\theta$ en moyenne quadratique, avec un risque d'ordre $\frac{1}{n^2}$.
+    }
     \item \question{Construire un intervalle de confiance pour $\theta$ de niveau $(1-\alpha)$.}
+    \reponse{
+     La loi de $E = n\left(\frac{X^{(1)}}{\theta}-1\right)$ ne dépend pas de $\theta$ et $\mathbb{P}(0 \leq E \leq -\ln\alpha) = 1-\alpha$. Or
+     $$0 \leq n\left(\frac{X^{(1)}}{\theta}-1\right) \leq -\ln\alpha \iff 1 \leq \frac{X^{(1)}}{\theta} \leq 1-\frac{\ln\alpha}{n}.$$
+     On isole $\theta$ et on obtient l'intervalle de confiance de niveau $1-\alpha$ :
+     $$\left[\frac{X^{(1)}}{1-\frac{\ln\alpha}{n}}\ ;\ X^{(1)}\right].$$
+    }
 \end{enumerate}
 
 }

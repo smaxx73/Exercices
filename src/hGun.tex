@@ -7,6 +7,7 @@
 \titre{Norme d'un vecteur gaussien et somme de variables exponentielles}
 \theme{variables aléatoires à densité}
 \auteur{Quentin LIARD}
+\ia{Claude Opus 5.6 (Anthropic) ; correction de la question 1 ; 2026-12-29}
 \datecreate{2023-12-01}
 \organisation{AMSCC}
 
@@ -52,6 +53,10 @@
 %}
 
 \item \question{ Soient $X$ et $Y$ deux variables aléatoires indépendantes. Démontrer que  pour tout $t\geq 0$ : $$\mathcal{L}_t(X+Y)=\mathcal{L}_t(X)\mathcal{L}_t(Y).$$ }
+\reponse{
+ Soit $t \geq 0$. On a $e^{-t(X+Y)} = e^{-tX}e^{-tY}$. Les variables $X$ et $Y$ sont indépendantes, donc $e^{-tX}$ et $e^{-tY}$ le sont aussi, comme fonctions de $X$ et de $Y$ respectivement. Ces variables étant positives, l'espérance de leur produit est le produit de leurs espérances :
+ $$\mathcal{L}_t(X+Y) = \mathbb{E}\left(e^{-tX}e^{-tY}\right) = \mathbb{E}\left(e^{-tX}\right)\mathbb{E}\left(e^{-tY}\right) = \mathcal{L}_t(X)\mathcal{L}_t(Y).$$
+}
 
 \item \question{D\'eterminer $\mathcal{L}_{t}(Z_1)$ et en déduire $\mathcal{L}_t(S_n)$ pour tout $t\geq 0$. }
 \reponse{

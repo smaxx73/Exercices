@@ -6,6 +6,7 @@
 \titre{Consistance d'un $\theta$-schéma}
 \theme{analyse numérique}
 \auteur{}
+\ia{Claude Opus 5.6 (Anthropic) ; correction de la question 1 ; 2026-12-29}
 \datecreate{2023-03-20}
 \organisation{AMSCC}
 \difficulte{}
@@ -15,12 +16,19 @@
 $$\int_a^b f(s)ds \approx (b-a)(\theta f(a) + (1-\theta)f(b))$$ }
 \begin{enumerate}
 	\item \question{ \'A partir de ce choix d'approximation, construire un schéma de résolution d'une EDO $y'(t)=f(t,y)$. }
+	\reponse{
+	 On subdivise l'intervalle de temps avec un pas $h$ : $t_{n+1} = t_n+h$. En intégrant l'équation différentielle entre $t_n$ et $t_{n+1}$, on obtient
+	 $$y(t_{n+1}) = y(t_n)+\int_{t_n}^{t_{n+1}} f(s,y(s))\,ds.$$
+	 On approche l'intégrale avec la formule de l'énoncé, appliquée à la fonction $s \mapsto f(s,y(s))$ sur $[t_n;t_{n+1}]$, puis on remplace $y(t_n)$ par $y_n$. On obtient le $\theta$-schéma :
+	 $$y_{n+1} = y_n+h\left(\theta f(t_n,y_n)+(1-\theta)f(t_{n+1},y_{n+1})\right).$$
+	 Il est implicite dès que $\theta \neq 1$, car $y_{n+1}$ figure dans les deux membres.
+	}
 	\item \question{ Reconnaître des schémas usuels pour les valeurs $\theta \in \{0,\frac{1}{2},1\}$. }
 	\reponse{ 
 		\begin{itemize}
 			\item 	Si $\theta =0$ : méthode d'Euler implicite (rectangle à droite) ;
 			\item   Si $\theta = 1$ : méthode d'Euler explicite (rectangle à gauche) ;
-			\item   Si $\theta = 1/2$ : méthode de Carnk Nikolson.
+			\item   Si $\theta = 1/2$ : méthode de Crank-Nicolson.
 		\end{itemize}
 	  }
 	\item \question{ Montrer que le schéma est consistant d'ordre 1 si $\theta \neq \frac12$. }

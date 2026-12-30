@@ -7,6 +7,7 @@
 \cpge{mpsi-mp2i.polynomes-fractions-rationnelles.i, pcsi.polynomes.f, ptsi.polynomes.f, mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a, bcpst1.integration-segment.d}
 \theme{fonction rationnelle, logarithme}
 \auteur{Erwan L'Haridon}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \datecreate{2026-02-10}
 \organisation{AMSCC}
 \difficulte{3}
@@ -15,7 +16,21 @@
     \texte{On considère la fonction \( f(x) = \frac{1}{x(x + 1)} \).}
     \begin{enumerate}
         \item \question{Déterminer deux réels \( a \) et \( b \) tels que pour tout \( x \in \mathbb{R} \setminus \{0; -1\} \) on ait : \( f(x) = \frac{a}{x} + \frac{b}{x + 1} \).}
+        \reponse{
+         Pour tout $x \in \mathbb{R} \setminus \{0;-1\}$,
+         $$\frac{a}{x} + \frac{b}{x+1} = \frac{(a+b)x + a}{x(x+1)}.$$
+         On identifie avec $\frac{1}{x(x+1)}$ : $a=1$ et $a+b=0$, donc $a=1$ et $b=-1$. Ainsi $f(x) = \frac{1}{x} - \frac{1}{x+1}$.
+        }
         \item \question{Déduire de la question précédente la valeur de l'intégrale \( J = \int_{1}^{2} f(x) dx \).}
+        \reponse{
+         $$J = \int_1^2 \left(\frac{1}{x} - \frac{1}{x+1}\right) dx = \left[\ln x - \ln(x+1)\right]_1^2 = \ln 2 - \ln 3 + \ln 2 = \ln\left(\frac{4}{3}\right).$$
+        }
         \item \question{En intégrant par parties, calculer l'intégrale \( I = \int_{1}^{2} \frac{\ln(1 + t)}{t^2} dt \).}
+        \reponse{
+         On dérive $t \mapsto \ln(1+t)$ et on primitive $t \mapsto \frac{1}{t^2}$ en $-\frac{1}{t}$ :
+         $$I = \left[-\frac{\ln(1+t)}{t}\right]_1^2 + \int_1^2 \frac{1}{t(1+t)}\, dt = -\frac{\ln 3}{2} + \ln 2 + J.$$
+         Avec $J = 2\ln 2 - \ln 3$, on obtient
+         $$I = 3\ln 2 - \frac{3}{2}\ln 3 \approx 0{,}43.$$
+        }
     \end{enumerate}
 }

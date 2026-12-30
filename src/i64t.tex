@@ -6,6 +6,7 @@
 \sousChapitre{Loi conjointe}
 \theme{probabilités, densité, variables aléatoires}
 \auteur{Erwan Hillion}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \datecreate{2025-06-11}
 \organisation{AMSCC}
 \difficulte{}
@@ -14,9 +15,38 @@
 	
 	\begin{enumerate}
 		\item \question{Vérifier que $f$ est une densité de probabilité sur $\R^2$.}
+		\reponse{
+		 La fonction $f$ est positive et continue par morceaux. Son intégrale sur $\mathbb{R}^2$ est l'aire du triangle rectangle $\mathcal{T}$, dont les côtés de l'angle droit ont pour longueurs $1$ et $2$ :
+		 $$\iint_{\mathbb{R}^2} f(x,y)\,dx\,dy = \frac{1 \times 2}{2} = 1.$$
+		 Donc $f$ est une densité de probabilité.
+		}
 		\item \question{Montrer que la variable aléatoire marginale $X$ suit la loi de densité $f_X : x \mapsto \left(1-\frac{x}{2}\right) \mathbf{1}_{x \in [0,2]}$.}
+		\reponse{
+		 L'hypoténuse a pour équation $\frac{x}{2}+y=1$, donc
+		 $$\mathcal{T} = \left\{(x,y) \mid 0 \leq x \leq 2,\ 0 \leq y \leq 1-\frac{x}{2}\right\}.$$
+		 Pour $x \in [0;2]$ :
+		 $$f_X(x) = \int_{\mathbb{R}} f(x,y)\,dy = \int_0^{1-\frac{x}{2}} 1\,dy = 1-\frac{x}{2},$$
+		 et $f_X(x)=0$ si $x \notin [0;2]$. C'est la densité annoncée.
+		}
 		\item \question{Calculer de même la densité de la loi de la marginale $Y$.}
+		\reponse{
+		 Pour $y \in [0;1]$, $(x,y) \in \mathcal{T}$ si et seulement si $0 \leq x \leq 2(1-y)$, donc
+		 $$f_Y(y) = \int_0^{2(1-y)} 1\,dx = 2(1-y),$$
+		 et $f_Y(y)=0$ sinon. Ainsi $f_Y \colon y \mapsto 2(1-y)\,\mathbf{1}_{y \in [0,1]}$.
+		}
 		\item \question{Calculer la covariance $\mathrm{Cov}(X,Y)$.}
+		\reponse{
+		 On calcule :
+		 \begin{align*}
+		 \mathbb{E}(X) &= \int_0^2 x\left(1-\frac{x}{2}\right)dx = \left[\frac{x^2}{2}-\frac{x^3}{6}\right]_0^2 = \frac23, \\
+		 \mathbb{E}(Y) &= \int_0^1 2y(1-y)\,dy = 2\left(\frac12-\frac13\right) = \frac13, \\
+		 \mathbb{E}(XY) &= \int_0^1 y\left(\int_0^{2(1-y)} x\,dx\right)dy = \int_0^1 2y(1-y)^2\,dy = 2\left(\frac12-\frac23+\frac14\right) = \frac16.
+		 \end{align*}
+		 Donc $\mathrm{Cov}(X,Y) = \mathbb{E}(XY)-\mathbb{E}(X)\mathbb{E}(Y) = \frac16-\frac29 = -\frac{1}{18}$.
+		}
 		\item \question{Les variables aléatoires $X$ et $Y$ sont-elles indépendantes ?}
+		\reponse{
+		 Non : si $X$ et $Y$ étaient indépendantes, leur covariance serait nulle, or elle vaut $-\frac{1}{18}$.
+		}
 	\end{enumerate}
 }

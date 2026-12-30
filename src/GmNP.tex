@@ -6,6 +6,7 @@
 \titre{Convergence en loi}
 \theme{fonction caractéristique, convergence en loi}
 \auteur{}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \datecreate{2022-12-14}
 \organisation{AMSCC}
 \difficulte{}
@@ -16,7 +17,22 @@ $$N_n = \frac{1}{n} \inf\{ k \in N \, , \, X_k^n = 1\}$$
 }
 \begin{enumerate}
 	\item \question{ Soit un entier $n \geq \lambda$. Justifier que la variable $nN_n$ suit une loi géométrique dont on précisera le paramètre. }
+	\reponse{
+	 On numérote les épreuves à partir de $k=1$. La variable $nN_n$ est le rang du premier succès dans une suite d'épreuves de Bernoulli indépendantes de même paramètre $p_n = \frac{\lambda}{n} \in ]0;1]$. Donc $nN_n$ suit la loi géométrique de paramètre $p_n = \frac{\lambda}{n}$ : pour tout $k \in \mathbb{N}^*$,
+	 $$\mathbb{P}(nN_n=k) = \left(1-\frac{\lambda}{n}\right)^{k-1}\frac{\lambda}{n}.$$
+	}
 	\item \question{ Déterminer la fonction caractéristique de la variable aléatoire $N_n$. }
+	\reponse{
+	 Pour tout réel $t$, on a $\phi_{N_n}(t) = \mathbb{E}\left(e^{itN_n}\right) = \mathbb{E}\left(e^{i\frac{t}{n}(nN_n)}\right)$. On reconnaît une série géométrique, de raison de module $1-p_n<1$ :
+	 $$\phi_{N_n}(t) = \sum_{k=1}^{+\infty} e^{i\frac{t}{n}k}(1-p_n)^{k-1}p_n = \frac{p_n e^{i\frac{t}{n}}}{1-(1-p_n)e^{i\frac{t}{n}}} = \frac{\frac{\lambda}{n}e^{i\frac{t}{n}}}{1-\left(1-\frac{\lambda}{n}\right)e^{i\frac{t}{n}}}.$$
+	}
 	\item \question{ En déduire que la suite de variables aléatoires $(N_n)$ converge en loi vers une loi usuelle que l'on précisera. }
+	\reponse{
+	 Soit $t \in \mathbb{R}$. Quand $n \to +\infty$, $e^{i\frac{t}{n}} = 1+\frac{it}{n}+o\left(\frac1n\right)$, donc
+	 $$1-\left(1-\frac{\lambda}{n}\right)e^{i\frac{t}{n}} = \frac{\lambda-it}{n}+o\left(\frac1n\right).$$
+	 En multipliant le numérateur et le dénominateur par $n$, on obtient
+	 $$\phi_{N_n}(t) = \frac{\lambda e^{i\frac{t}{n}}}{\lambda-it+o(1)} \xrightarrow[n \to +\infty]{} \frac{\lambda}{\lambda-it}.$$
+	 C'est la fonction caractéristique de la loi exponentielle de paramètre $\lambda$. D'après le théorème de Lévy, la suite $(N_n)$ converge en loi vers la loi exponentielle $\mathcal{E}(\lambda)$.
+	}
 \end{enumerate}
 }

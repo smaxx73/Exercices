@@ -8,6 +8,7 @@
 \cpge{bcpst2.variables-aleatoires-densite.a, bcpst2.variables-aleatoires-densite.c, bcpst2.variables-aleatoires-densite.b}
 \theme{Densité conjointe, lois marginales, indépendance}
 \auteur{}
+\ia{Claude Opus 5.5 (Anthropic) ; correction ; 2026-12-15}
 \datecreate{2026-10-01}
 \organisation{AMSCC}
 \difficulte{}
@@ -16,8 +17,68 @@
 \[f(x,y)=a(x^2+y^2)\mathbf{1}_{[0,1]}(x)\mathbf{1}_{[0,1]}(y).\]}
 \begin{enumerate}
   \item \question{Déterminer $a$.}
+  \reponse{
+Pour que $f$ soit une densité, il faut $f\ge0$, donc $a\ge0$, et $\displaystyle\iint_{\mathbb{R}^2}f(x,y)\,dx\,dy=1$. Par linéarité et Fubini,
+\[
+\iint_{[0,1]^2}(x^2+y^2)\,dx\,dy=\int_0^1x^2\,dx+\int_0^1y^2\,dy=\frac13+\frac13=\frac23.
+\]
+La condition s'écrit donc $\dfrac{2a}3=1$, soit
+\[
+a=\frac32,
+\]
+qui est bien positif.
+  }
   \item \question{Déterminer les lois marginales du couple $(X,Y)$.}
+  \reponse{
+Une densité de $X$ s'obtient en intégrant $f$ par rapport à $y$ :
+\[
+f_X(x)=\int_{\mathbb{R}}f(x,y)\,dy.
+\]
+Si $x\notin[0,1]$, $f(x,y)=0$ pour tout $y$, donc $f_X(x)=0$. Si $x\in[0,1]$,
+\[
+f_X(x)=\frac32\int_0^1(x^2+y^2)\,dy=\frac32\left(x^2+\frac13\right)=\frac{3x^2+1}2.
+\]
+Ainsi $f_X(x)=\dfrac{3x^2+1}2\,\mathbf{1}_{[0,1]}(x)$. Comme $f(x,y)=f(y,x)$, les rôles de $x$ et $y$ sont symétriques et $Y$ a la même loi que $X$ :
+\[
+f_Y(y)=\frac{3y^2+1}2\,\mathbf{1}_{[0,1]}(y).
+\]
+On vérifie que $\displaystyle\int_0^1\frac{3x^2+1}2\,dx=\frac12(1+1)=1$.
+  }
   \item \question{Calculer les espérances $\mathbb{E}[X]$, $\mathbb{E}[Y]$ et les variances $\sigma^2(X)$, $\sigma^2(Y)$.}
+  \reponse{
+$X$ est à valeurs dans $[0,1]$, donc admet des moments de tout ordre. On a
+\[
+\mathbb{E}[X]=\int_0^1x\,\frac{3x^2+1}2\,dx=\frac12\left(\frac34+\frac12\right)=\frac58
+\]
+et
+\[
+\mathbb{E}[X^2]=\int_0^1x^2\,\frac{3x^2+1}2\,dx=\frac12\left(\frac35+\frac13\right)=\frac7{15}.
+\]
+Par la formule de König-Huygens,
+\[
+\sigma^2(X)=\mathbb{E}[X^2]-\mathbb{E}[X]^2=\frac7{15}-\frac{25}{64}=\frac{448-375}{960}=\frac{73}{960}.
+\]
+Comme $Y$ a la même loi que $X$, $\mathbb{E}[Y]=\dfrac58$ et $\sigma^2(Y)=\dfrac{73}{960}$.
+  }
   \item \question{Les variables $X$ et $Y$ sont-elles indépendantes ?}
+  \reponse{
+Non. Si $X$ et $Y$ étaient indépendantes, $(x,y)\mapsto f_X(x)f_Y(y)$ serait une densité du couple $(X,Y)$, donc égale à $f$ presque partout, puisque deux densités d'une même loi sont égales sauf sur un ensemble d'aire nulle. Pour conclure, il ne suffit donc pas de trouver un point où $f(x,y)\ne f_X(x)f_Y(y)$ : il faut un ensemble d'aire non nulle.
+
+Pour $(x,y)\in\left[0,\frac14\right]^2$, on a d'une part
+\[
+f(x,y)=\frac32(x^2+y^2)\le\frac32\left(\frac1{16}+\frac1{16}\right)=\frac3{16},
+\]
+et d'autre part
+\[
+f_X(x)f_Y(y)=\frac{(3x^2+1)(3y^2+1)}4\ge\frac14.
+\]
+Ainsi $f(x,y)<f_X(x)f_Y(y)$ sur tout le carré $\left[0,\frac14\right]^2$, qui est d'aire $\dfrac1{16}>0$ : $f$ et $f_Xf_Y$ ne sont pas égales presque partout, donc $X$ et $Y$ ne sont pas indépendantes.
+
+\emph{Remarque.} On peut aussi le voir sur des probabilités, sans parler de densités définies presque partout :
+\[
+\mathbb{P}\left(X\le\tfrac12,\,Y\le\tfrac12\right)=\frac32\int_0^{1/2}\!\!\int_0^{1/2}(x^2+y^2)\,dx\,dy=\frac1{16},
+\]
+alors que $\mathbb{P}\left(X\le\frac12\right)=\displaystyle\int_0^{1/2}\frac{3x^2+1}2\,dx=\frac5{16}$, donc $\mathbb{P}\left(X\le\frac12\right)\mathbb{P}\left(Y\le\frac12\right)=\dfrac{25}{256}\ne\dfrac1{16}$.
+  }
 \end{enumerate}
 }

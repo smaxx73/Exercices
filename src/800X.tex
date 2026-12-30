@@ -7,6 +7,7 @@
 \titre{Etude d'une série entière}
 \theme{séries entières}
 \auteur{}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \datecreate{2023-07-10}
 \organisation{AMSCC}
 
@@ -18,7 +19,22 @@ $$f \colon x \mapsto \sum\limits_{n = 1}^{ + \infty } {\sin \left( {\frac{1}{{\s
 
 \begin{enumerate}
 	\item \question{ Donner un équivalent de $\sin\left(\frac{1}{\sqrt{n}}\right)$ quand $n \to +\infty$. }
+	\reponse{
+	 Quand $n \to +\infty$, $\frac{1}{\sqrt{n}} \to 0$. Or $\sin(u) \sim u$ quand $u \to 0$, donc $\sin\left(\frac{1}{\sqrt{n}}\right) \sim \frac{1}{\sqrt{n}}$.
+	}
 	\item \question{ Déterminer le rayon de convergence $R$ de la série entière $f$. }
+	\reponse{
+	 Deux séries entières dont les coefficients sont équivalents ont le même rayon de convergence. On étudie donc $\sum \frac{x^n}{\sqrt{n}}$ avec la règle de d'Alembert : pour $x \neq 0$,
+	 $$\frac{|x|^{n+1}}{\sqrt{n+1}} \times \frac{\sqrt{n}}{|x|^n} = |x| \sqrt{\frac{n}{n+1}} \xrightarrow[n \to +\infty]{} |x|.$$
+	 La série converge absolument si $|x|<1$ et diverge si $|x|>1$, donc $R=1$.
+	}
 	\item \question{ La série est-elle convergente lorsque $x=R$ ? $x=-R$ ? En déduire le domaine de convergence de $f$. }
+	\reponse{
+	 \begin{itemize}
+	  \item En $x=1$ : le terme général $\sin\left(\frac{1}{\sqrt{n}}\right)$ est positif et équivalent à $\frac{1}{\sqrt{n}}$. La série de Riemann $\sum \frac{1}{n^{1/2}}$ diverge, donc la série diverge.
+	  \item En $x=-1$ : la série $\sum (-1)^n \sin\left(\frac{1}{\sqrt{n}}\right)$ est alternée. La suite $\left(\frac{1}{\sqrt{n}}\right)$ est décroissante, à valeurs dans $]0;1]$, intervalle sur lequel $\sin$ est croissante et positive. La suite $\left(\sin\left(\frac{1}{\sqrt{n}}\right)\right)$ est donc positive, décroissante et de limite nulle. D'après le critère des séries alternées, la série converge.
+	 \end{itemize}
+	 Le domaine de convergence de $f$ est donc $[-1;1[$.
+	}
 \end{enumerate}
 }

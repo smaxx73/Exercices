@@ -6,6 +6,7 @@
 \titre{Evolution d'une concentration chimique}
 \theme{analyse numérique}
 \auteur{Maxime NGUYEN}
+\ia{Claude Opus 5.6 (Anthropic) ; correction de la question 2 ; 2026-12-29}
 \datecreate{2023-03-20}
 \organisation{AMSCC}
 \difficulte{2}
@@ -27,6 +28,11 @@
 		
 		Après calculs, on trouve $y_4 = \frac{520}{231} \approx 2.25$ soit $y(2) \approx 2.25$. }
 	\item \question{ Faire de même pour un pas de $h=10^{-3}$ et commenter la différence.  }
+	\reponse{
+	 On programme la relation $y_{n+1} = \frac{y_n}{1+\frac{h}{1+t_{n+1}^2}}$. Pour $h=10^{-3}$, il faut $N=2000$ itérations pour atteindre $t=2$ :
+	 \begin{center}\pythoncode{J50Z-euler-implicite.py}\end{center}
+	 On obtient $y(2) \approx 1{,}654$, valeur nettement différente de $2{,}25$ obtenue avec $h=0{,}5$. La solution exacte, calculée à la question suivante, vaut $y(2) = 5e^{-\arctan(2)} \approx 1{,}652$. L'erreur passe donc d'environ $0{,}6$ à environ $0{,}0013$ : le pas $h=0{,}5$ est trop grand pour donner une approximation correcte. La méthode d'Euler implicite étant d'ordre $1$, son erreur est à peu près proportionnelle à $h$ lorsque $h$ est petit.
+	}
 %	\begin{minted}{python}
 %	y0 = 5
 %	T = 2

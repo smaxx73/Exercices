@@ -7,6 +7,7 @@
 \titre{Lois usuelles}
 \theme{variables aléatoires discrètes}
 \auteur{}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \datecreate{2023-02-07}
 \organisation{AMSCC}
 \difficulte{}
@@ -20,7 +21,21 @@
 		Soit $X$ la variable aléatoire qui donne le nombre de réponses exactes à l'ensemble des 10 questions. }
 		\begin{enumerate}
 			\item \question{ Quelle est la loi de $X$ ? Calculer $\EX$, $V(X)$ et $\PP(X < 8)$. }
+			\reponse{
+			 On répète $10$ fois, de manière indépendante, une épreuve de Bernoulli dont le succès « répondre correctement » a pour probabilité $\frac14$. La variable $X$ compte les succès, donc $X$ suit la loi binomiale $\mathcal{B}\left(10,\frac14\right)$. Ainsi
+			 $$\mathbb{E}(X) = 10 \times \frac14 = 2{,}5 \quad \text{et} \quad V(X) = 10 \times \frac14 \times \frac34 = 1{,}875.$$
+			 On passe à l'événement contraire :
+			 \begin{align*}
+			 \mathbb{P}(X<8) &= 1 - \mathbb{P}(X=8) - \mathbb{P}(X=9) - \mathbb{P}(X=10) \\
+			 &= 1 - \frac{\binom{10}{8} \times 3^2 + \binom{10}{9} \times 3 + 1}{4^{10}} = 1 - \frac{436}{4^{10}} \approx 0{,}9996.
+			 \end{align*}
+			}
 			\item \question{ Quelle est la probabilité que ce candidat soit reçu à l'examen, sachant que l'examen est réussi si on a répondu correctement à au moins six questions ? }
+			\reponse{
+			 La probabilité cherchée est
+			 $$\mathbb{P}(X \geq 6) = \sum_{k=6}^{10} \binom{10}{k}\left(\frac14\right)^k\left(\frac34\right)^{10-k} \approx 0{,}0197.$$
+			 Avec cette stratégie, le candidat a environ $2\%$ de chances d'être reçu.
+			}
 		\end{enumerate}
 %		\item L'oral de l'examen comporte 25 sujets possibles. Le candidat interrogé tire 3 sujets au hasard ; parmi ces trois
 %		sujets, il choisit le sujet qu'il souhaite traiter. Un candidat a révisé seulement 15 sujets.

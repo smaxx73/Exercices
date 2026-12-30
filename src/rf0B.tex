@@ -7,10 +7,17 @@
 \titre{Définition et propriété d'une probabilité}
 \theme{probabilités}
 \auteur{}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \datecreate{2023-01-24}
 \organisation{AMSCC}
 \difficulte{}
 \contenu{
 
 \question{ A quelle(s) condition(s) sur $x,y \in \mathbb{R}$ existe-t-il une probabilité sur $\Omega  = \left\{ {a,b,c} \right\}$ vérifiant
-$$P\left( {\left\{ {a,b} \right\}} \right) = x\text{ et }P\left( {\left\{ {b,c} \right\}} \right) = y\text{~?}$$ }}
+$$P\left( {\left\{ {a,b} \right\}} \right) = x\text{ et }P\left( {\left\{ {b,c} \right\}} \right) = y\text{~?}$$ }
+\reponse{
+ Une probabilité $P$ sur $\Omega$ est déterminée par les réels positifs $p_a = P(\{a\})$, $p_b = P(\{b\})$, $p_c = P(\{c\})$, de somme $1$. Les conditions s'écrivent
+ $$\left\{\begin{aligned} p_a+p_b & = x \\ p_b+p_c & = y \\ p_a+p_b+p_c & = 1 \end{aligned}\right. \iff \left\{\begin{aligned} p_c & = 1-x \\ p_a & = 1-y \\ p_b & = x+y-1 \end{aligned}\right.$$
+ Ce système a une unique solution. Elle définit une probabilité si et seulement si ces trois réels sont positifs (ils sont alors automatiquement inférieurs ou égaux à $1$, car leur somme vaut $1$). Une telle probabilité existe donc si et seulement si
+ $$x \leq 1, \qquad y \leq 1 \qquad \text{et} \qquad x+y \geq 1.$$
+}}

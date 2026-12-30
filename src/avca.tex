@@ -6,6 +6,7 @@
 \sousChapitre{Tests d'hypothèses, intervalle de confiance}
 \theme{Statistique}
 \auteur{Erwan L'Haridon}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{AMSCC}
 \difficulte{}
 \contenu{
@@ -24,6 +25,18 @@ La dépense annuelle en euros pour le tabac d’un échantillon au hasard d’an
 \end{tabular}
 \end{center}}
 \question{Peut-on dire que les Anglais, les Allemands et les Italiens ont la même dépense moyenne pour le tabac ?}
+\reponse{
+ On réalise une analyse de la variance à un facteur, en supposant les trois échantillons indépendants, gaussiens et de même variance. On teste $H_0$ : « les trois moyennes sont égales » contre $H_1$ : « au moins deux moyennes diffèrent ».
+
+ Les moyennes observées sont $598$ (Anglais), $594$ (Allemands) et $591$ (Italiens), et la moyenne générale est $\overline{x} \approx 594{,}33$. Avec $k=3$ groupes et $n=15$ observations :
+ \begin{itemize}
+  \item variation entre les groupes : $SCE_F = 5\left((598-\overline{x})^2+(594-\overline{x})^2+(591-\overline{x})^2\right) \approx 123{,}33$, à $k-1=2$ degrés de liberté ;
+  \item variation à l'intérieur des groupes : $SCE_R = 4280+970+1448 = 6698$, à $n-k=12$ degrés de liberté.
+ \end{itemize}
+ La statistique de test, qui suit sous $H_0$ la loi de Fisher $F(2,12)$, vaut
+ $$f_{\mathrm{obs}} = \frac{123{,}33/2}{6698/12} \approx \frac{61{,}67}{558{,}17} \approx 0{,}11.$$
+ Au risque de $5\%$, la valeur critique est environ $3{,}89$. Comme $0{,}11<3{,}89$, on ne rejette pas $H_0$ (la $p$-valeur est d'environ $0{,}90$) : aucune différence significative n'apparaît entre les dépenses moyennes des trois populations.
+}
 
 
 }

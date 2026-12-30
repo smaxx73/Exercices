@@ -7,6 +7,7 @@
 \cpge{mpsi-mp2i.primitives-equations-differentielles.a, pcsi.techniques-calcul-primitives.a, ptsi.techniques-calcul-primitives.a, mpsi-mp2i.integration.e, pcsi.integration.d, ptsi.integration.d, bcpst1.derivees-primitives-integrales.c, bcpst1.derivees-primitives-integrales.d}
 \theme{polynôme, exponentielle}
 \auteur{Erwan L'Haridon}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \datecreate{2026-02-10}
 \organisation{AMSCC}
 \difficulte{2}
@@ -15,6 +16,13 @@
     \texte{Calculer les intégrales suivantes par primitivation :}
     \begin{enumerate}
         \item \question{\( I_1 = \int_{1}^{2} \left(s^3 + \frac{1}{s^2}\right) ds \)}
+        \reponse{
+         $$I_1 = \left[\frac{s^4}{4} - \frac{1}{s}\right]_1^2 = \left(4 - \frac{1}{2}\right) - \left(\frac{1}{4} - 1\right) = \frac{17}{4}.$$
+        }
         \item \question{\( I_2 = \int_{0}^{2} x e^{-x^2 + 1} dx \)}
+        \reponse{
+         On reconnaît la forme $u'e^u$ avec $u(x) = -x^2+1$ et $u'(x) = -2x$ :
+         $$I_2 = \left[-\frac{1}{2}e^{-x^2+1}\right]_0^2 = \frac{e - e^{-3}}{2}.$$
+        }
     \end{enumerate}
 }

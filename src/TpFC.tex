@@ -7,6 +7,7 @@
 \titre{Loi géométrique}
 \theme{probabilités}
 \auteur{}
+\ia{Claude Opus 5.6 (Anthropic) ; correction de la question 2 ; 2026-12-29}
 \datecreate{2023-02-07}
 \organisation{AMSCC}
 \difficulte{}
@@ -17,5 +18,10 @@
 		\item \question{ Déterminer la fonction de répartition de $X$. }
 		\reponse{ $\PP(X \leq n) = 1-q^n$, $\PP(X > n)= q^{n}$ }
 		\item \question{ Vérifier que la loi géométrique est une loi sans mémoire. }
+		\reponse{
+		 On pose $q=1-p$. Il faut montrer que, pour tous $n,m \in \mathbb{N}$, $\mathbb{P}(X>n+m \mid X>n) = \mathbb{P}(X>m)$. Comme l'événement $\{X>n+m\}$ est inclus dans $\{X>n\}$, la question 1 donne
+		 $$\mathbb{P}(X>n+m \mid X>n) = \frac{\mathbb{P}(X>n+m)}{\mathbb{P}(X>n)} = \frac{q^{n+m}}{q^n} = q^m = \mathbb{P}(X>m).$$
+		 Savoir que l'on a déjà attendu $n$ essais sans succès ne change donc pas la loi du nombre d'essais restants : la loi géométrique est sans mémoire.
+		}
 	\end{enumerate}
 }

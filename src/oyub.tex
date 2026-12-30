@@ -6,6 +6,7 @@
 \sousChapitre{Tests d'hypothèses, intervalle de confiance}
 \theme{Statistique}
 \auteur{Erwan L'Haridon}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{AMSCC}
 \difficulte{}
 \contenu{
@@ -18,6 +19,13 @@ On étudie la consommation du chauffage pendant les mois d’hiver, dans deux r�
     \item Région B : échantillon de taille $n_B=100$, moyenne $\bar{x}_B=500$, variance $\sigma_B^2=160000$.
 \end{enumerate}}
 \question{L’écart de consommation entre les deux régions est-il significatif à 5 \% près ?}
+\reponse{
+ On teste $H_0 \colon \mu_A=\mu_B$ contre $H_1 \colon \mu_A \neq \mu_B$. Les deux variances observées sont très différentes ($20\,000$ et $160\,000$). On ne peut donc pas supposer les variances égales, ce qui exclut l'analyse de la variance usuelle. Les échantillons étant indépendants et de grande taille, on utilise la statistique
+ $$Z = \frac{\overline{X}_A-\overline{X}_B}{\sqrt{\frac{\sigma_A^2}{n_A}+\frac{\sigma_B^2}{n_B}}},$$
+ qui suit approximativement la loi $\mathcal{N}(0,1)$ sous $H_0$. On calcule
+ $$z_{\mathrm{obs}} = \frac{600-500}{\sqrt{\frac{20\,000}{200}+\frac{160\,000}{100}}} = \frac{100}{\sqrt{1700}} \approx 2{,}43.$$
+ Au risque de $5\%$, on rejette $H_0$ si $|Z|>1{,}96$. Comme $2{,}43>1{,}96$, on rejette $H_0$ : l'écart de consommation entre les deux régions est significatif (la $p$-valeur est d'environ $0{,}015$).
+}
 
 
 

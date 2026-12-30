@@ -7,6 +7,7 @@
 \titre{Urne et variable aléatoire}
 \theme{probabilités conditionnelles}
 \auteur{}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \datecreate{2023-02-07}
 \organisation{AMSCC}
 \difficulte{}
@@ -18,10 +19,44 @@
 	Si cette deuxième boule est rouge, il gagne 8\euro{}, sinon il perd 4\euro{}. }
 	\begin{enumerate}
 		\item \question{ Construire un arbre pondéré représentant l'ensemble des éventualités de ce jeu. }
+		\reponse{
+		 On note $R$, $J$, $V$ les événements « tirer une boule rouge, jaune, verte » au premier tirage. Après une boule verte, il reste $6$ boules, dont $1$ rouge. On note $R_2$ l'événement « la deuxième boule est rouge ».
+		 \begin{center}
+		  \begin{tikzpicture}[scale=1]
+		   \draw (0,0) -- (3,1.5) node[midway,above left] {$\frac17$};
+		   \draw (0,0) -- (3,0) node[midway,above] {$\frac27$};
+		   \draw (0,0) -- (3,-1.5) node[midway,below left] {$\frac47$};
+		   \node[right] at (3,1.5) {$R$ : gain $10$};
+		   \node[right] at (3,0) {$J$ : gain $-5$};
+		   \node[right] at (3,-1.5) {$V$};
+		   \draw (3.6,-1.5) -- (6.5,-0.8) node[midway,above left] {$\frac16$};
+		   \draw (3.6,-1.5) -- (6.5,-2.2) node[midway,below left] {$\frac56$};
+		   \node[right] at (6.5,-0.8) {$R_2$ : gain $8$};
+		   \node[right] at (6.5,-2.2) {$\overline{R_2}$ : gain $-4$};
+		  \end{tikzpicture}
+		 \end{center}
+		}
 		\item  \texte{ Soit X la variable aléatoire associant à chaque tirage le gain algébrique du joueur (une perte est comptée négativement). }
 		\begin{enumerate}
 			\item \question{ Établir la loi de probabilité de la variable $X$. }
+			\reponse{
+			 $X$ prend les valeurs $-5$, $-4$, $8$ et $10$. On multiplie les probabilités le long des branches de l'arbre :
+			 $$\begin{aligned}
+			 \mathbb{P}(X=10) &= \frac17, & \mathbb{P}(X=8) &= \frac47 \times \frac16 = \frac{2}{21},\\
+			 \mathbb{P}(X=-5) &= \frac27, & \mathbb{P}(X=-4) &= \frac47 \times \frac56 = \frac{10}{21}.
+			 \end{aligned}$$
+			 La somme de ces probabilités vaut bien $\frac{3+6+2+10}{21} = 1$.
+			}
 			\item \question{ Calculer l'espérance de $X$. }
+			\reponse{
+			 $$\mathbb{E}(X) = 10 \times \frac{3}{21} - 5 \times \frac{6}{21} + 8 \times \frac{2}{21} - 4 \times \frac{10}{21} = -\frac{24}{21} = -\frac87 \approx -1{,}14.$$
+			 En moyenne, le joueur perd environ $1{,}14$ euro par partie : le jeu lui est défavorable.
+			}
 		\end{enumerate}
 		\item \question{ Les conditions de jeu restent identiques. Indiquer le montant du gain algébrique qu'il faut attribuer à un joueur 	lorsque la boule tirée au deuxième tirage est rouge, pour que l'espérance de X soit nulle. }
+		\reponse{
+		 On note $g$ le gain attribué lorsque la deuxième boule est rouge. L'espérance devient
+		 $$\mathbb{E}(X) = \frac{30-30+2g-40}{21} = \frac{2g-40}{21}.$$
+		 Elle est nulle si et seulement si $g=20$. Il faut donc attribuer un gain de $20$ euros.
+		}
 	\end{enumerate}}

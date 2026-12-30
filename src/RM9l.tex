@@ -8,6 +8,7 @@
 \cpge{mpsi-mp2i.probabilites-univers-fini.d, pcsi.probabilites-variables-aleatoires.d, ptsi.probabilites-variables-aleatoires.d, bcpst1.variable-aleatoire-univers-fini.d, bcpst2.variables-aleatoires-discretes.c, bcpst2.variables-aleatoires-discretes.d}
 \theme{Loi binomiale, approximation, assurance}
 \auteur{}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \datecreate{2026-10-01}
 \organisation{AMSCC}
 \difficulte{}
@@ -15,7 +16,26 @@
 \texte{Une compagnie assure $N=10\,000$ clients sur la vie, qui paient chacun une prime annuelle de $A$ euros. On estime que chaque client a une probabilité de décès au cours d'une année égale à $p=0{,}006$, indépendamment les uns des autres. La prime de décès est de $B$ euros.}
 \begin{enumerate}
   \item \question{Quelle est la loi du nombre annuel de décès ? Comment peut-on l'approcher ?}
+  \reponse{
+   On note $D$ le nombre annuel de décès. C'est le nombre de succès dans $N=10\,000$ épreuves de Bernoulli indépendantes de paramètre $p=0{,}006$, donc $D$ suit la loi binomiale $\mathcal{B}(10\,000\,;\,0{,}006)$, avec
+   $$\mathbb{E}(D) = Np = 60 \quad \text{et} \quad V(D) = Np(1-p) = 59{,}64.$$
+   Comme $N$ est grand et $p$ petit, on peut approcher cette loi par la loi de Poisson $\mathcal{P}(60)$. Comme $Np$ et $N(1-p)$ sont grands, on peut aussi l'approcher par la loi normale de moyenne $60$ et de variance $59{,}64$ (théorème de Moivre-Laplace), donc d'écart-type environ $7{,}72$.
+  }
   \item \question{Si $B=1\,000$, pour quelles valeurs de $A$ la compagnie a-t-elle une probabilité strictement inférieure à $0{,}01$ d'être en déficit ?}
+  \reponse{
+   La compagnie reçoit $NA = 10\,000A$ euros et verse $BD = 1\,000D$ euros. Elle est en déficit si $1\,000D > 10\,000A$, c'est-à-dire $D > 10A$. Avec l'approximation normale et $Z \sim \mathcal{N}(0,1)$ :
+   $$\mathbb{P}(D>10A) \approx \mathbb{P}\left(Z>\frac{10A-60}{7{,}72}\right) < 0{,}01 \iff \frac{10A-60}{7{,}72} > 2{,}326 \iff A > 7{,}80.$$
+   La prime annuelle doit donc être supérieure à environ $7{,}80$ euros.
+  }
   \item \question{Si $A>15$, pour quelles valeurs de $B$ la compagnie a-t-elle une probabilité strictement supérieure à $0{,}7$ de faire un bénéfice annuel supérieur à $50\,000$ euros ?}
+  \reponse{
+   Le bénéfice est $10\,000A-BD$. Il est supérieur à $50\,000$ euros si et seulement si $D<\frac{10\,000A-50\,000}{B}$. Avec l'approximation normale :
+   $$\mathbb{P}\left(D<\frac{10\,000(A-5)}{B}\right) > 0{,}7 \iff \frac{1}{7{,}72}\left(\frac{10\,000(A-5)}{B}-60\right) > 0{,}524,$$
+   c'est-à-dire
+   $$\frac{10\,000(A-5)}{B} > 64{,}05,$$
+   soit
+   $$B < \frac{10\,000(A-5)}{64{,}05} \approx 156{,}1\,(A-5).$$
+   Cette borne augmente avec $A$. Pour $A=15$, elle vaut environ $1\,561$ euros : une prime de décès $B \leq 1\,561$ euros convient donc pour tout $A>15$.
+  }
 \end{enumerate}
 }

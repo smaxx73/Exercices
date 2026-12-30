@@ -24,7 +24,7 @@
   avec $A \in \mathcal{S}_n(\mathbb{R})$, $b \in \mathbb{R}^n$. On devra donc expliciter $n$, $A$, et $b$. On utilisera la notation $S_k = \sum_{i=1}^{N} t_i^k$.}
     \indication{Exprimer la somme des carrés comme le carré de la norme euclidienne d'un vecteur résidu $R = k - MX$. Développer $\|R\|^2$ en utilisant les propriétés du produit scalaire et de la transposée matricielle pour faire apparaître une forme quadratique en $X$.}
   \reponse{
-  \textbf{Notations.} L'inconnue est $X = (\alpha, \beta, \gamma)^T \in \mathbb{R}^3$, donc $n = 3$. En plus de $S_k = \sum_{i=1}^N t_i^k$ (en particulier $S_0 = N$), on note $T_k = \sum_{i=1}^N t_i^k x_i$, et
+  \textbf{Notations.} L'inconnue est $X = (\alpha, \beta, \gamma)^\top \in \mathbb{R}^3$, donc $n = 3$. En plus de $S_k = \sum_{i=1}^N t_i^k$ (en particulier $S_0 = N$), on note $T_k = \sum_{i=1}^N t_i^k x_i$, et
   \[
   M = \begin{pmatrix} t_1^2 & t_1 & 1 \\ \vdots & \vdots & \vdots \\ t_N^2 & t_N & 1 \end{pmatrix} \in \mathcal{M}_{N,3}(\mathbb{R}), \qquad k = \begin{pmatrix} x_1 \\ \vdots \\ x_N \end{pmatrix} \in \mathbb{R}^N.
   \]
@@ -35,11 +35,11 @@
   E(X) = \sum_{i=1}^N \big(x_i - \alpha t_i^2 - \beta t_i - \gamma\big)^2 = \sum_{i=1}^N \big(k_i - (MX)_i\big)^2 = \|MX - k\|^2.
   \]
 
-  \textbf{Développement.} Par bilinéarité du produit scalaire et grâce à l'identité $\langle MU, V \rangle = \langle U, M^T V \rangle$,
+  \textbf{Développement.} Par bilinéarité du produit scalaire et grâce à l'identité $\langle MU, V \rangle = \langle U, M^\top V \rangle$,
   \[
-  \|MX - k\|^2 = \langle MX, MX \rangle - 2\langle MX, k \rangle + \|k\|^2 = \langle M^T M X, X \rangle - 2 \langle M^T k, X \rangle + \|k\|^2.
+  \|MX - k\|^2 = \langle MX, MX \rangle - 2\langle MX, k \rangle + \|k\|^2 = \langle M^\top M X, X \rangle - 2 \langle M^\top k, X \rangle + \|k\|^2.
   \]
-  En posant $A = M^T M$ et $b = M^T k$, on obtient
+  En posant $A = M^\top M$ et $b = M^\top k$, on obtient
   \[
   E(X) = 2 J(X) + \|k\|^2 \qquad \text{avec} \qquad J(X) = \frac{1}{2} \langle AX, X \rangle - \langle b, X \rangle.
   \]
@@ -49,7 +49,7 @@
   \[
   A = \begin{pmatrix} S_4 & S_3 & S_2 \\ S_3 & S_2 & S_1 \\ S_2 & S_1 & N \end{pmatrix}, \qquad b = \begin{pmatrix} T_2 \\ T_1 \\ T_0 \end{pmatrix} = \begin{pmatrix} \sum_i t_i^2 x_i \\ \sum_i t_i x_i \\ \sum_i x_i \end{pmatrix}.
   \]
-  $A$ est symétrique, puisque $(M^T M)^T = M^T M$.
+  $A$ est symétrique, puisque $(M^\top M)^\top = M^\top M$.
 
   \textbf{Remarque utile pour la suite.} Pour tout $X$, $\langle AX, X \rangle = \langle MX, MX \rangle = \|MX\|^2 \geq 0$ : la matrice $A$ est toujours semi-définie positive.
   }
@@ -69,13 +69,13 @@
     \item Si $A$ est semi-définie positive, $(\ast)$ montre que si $AX = b$, alors $J(X + H) \geq J(X)$ pour tout $H$. Réciproquement, en un minimum le gradient est nul. Donc $X$ est solution si et seulement si $AX = b$, et il existe une solution si et seulement si $b \in \operatorname{Im} A$. Sinon, on écrit $b = b_1 + b_2$ avec $b_1 \in \operatorname{Im} A$ et $b_2 \in \ker A \setminus \{0\}$ (possible car $\operatorname{Im} A = (\ker A)^\perp$ pour $A$ symétrique), et $J(s b_2) = -s \|b_2\|^2 \to -\infty$.
   \end{itemize}
 
-  \textbf{Dans notre problème.} $A = M^T M$ est semi-définie positive (question 1). Il reste à voir que $b = M^T k \in \operatorname{Im}(M^T M)$ :
+  \textbf{Dans notre problème.} $A = M^\top M$ est semi-définie positive (question 1). Il reste à voir que $b = M^\top k \in \operatorname{Im}(M^\top M)$ :
   \begin{itemize}
-    \item $\ker(M^T M) = \ker M$, car $M^T M X = 0$ entraîne $\langle M^T M X, X \rangle = \|MX\|^2 = 0$ ;
-    \item en passant à l'orthogonal, $\operatorname{Im}(M^T M) = (\ker M^T M)^\perp = (\ker M)^\perp = \operatorname{Im}(M^T)$ ;
-    \item or $b = M^T k \in \operatorname{Im}(M^T)$.
+    \item $\ker(M^\top M) = \ker M$, car $M^\top M X = 0$ entraîne $\langle M^\top M X, X \rangle = \|MX\|^2 = 0$ ;
+    \item en passant à l'orthogonal, $\operatorname{Im}(M^\top M) = (\ker M^\top M)^\perp = (\ker M)^\perp = \operatorname{Im}(M^\top)$ ;
+    \item or $b = M^\top k \in \operatorname{Im}(M^\top)$.
   \end{itemize}
-  Les équations normales $M^T M X = M^T k$ ont donc toujours au moins une solution : \textbf{le problème admet toujours au moins une solution}.
+  Les équations normales $M^\top M X = M^\top k$ ont donc toujours au moins une solution : \textbf{le problème admet toujours au moins une solution}.
 
   \textbf{Interprétation géométrique.} $E(X) = \|MX - k\|^2$ est le carré de la distance de $k$ au point $MX$ du sous-espace $\operatorname{Im} M$ de $\mathbb{R}^N$. Ce sous-espace est de dimension finie, donc la projection orthogonale $p$ de $k$ sur $\operatorname{Im} M$ existe, et les solutions sont exactement les $X$ tels que $MX = p$. Il y en a toujours ; il y en a une seule si et seulement si $X \mapsto MX$ est injective.
 
@@ -116,8 +116,8 @@
 	Or $MX = 0$ signifie que le polynôme $P(t) = \alpha t^2 + \beta t + \gamma$ s'annule en tous les $t_i$. Notons $r$ le nombre de valeurs distinctes parmi $t_1, \dots, t_N$.
 	\begin{itemize}
 		\item Si $r \geq 3$ : un polynôme non nul de degré au plus $2$ a au plus deux racines, donc $P = 0$, c'est-à-dire $X = 0$, et $\ker M = \{0\}$. (Variante : si $t_i, t_j, t_l$ sont trois abscisses distinctes, la sous-matrice de Vandermonde formée des lignes $i$, $j$, $l$ de $M$ a pour déterminant $-(t_i - t_j)(t_i - t_l)(t_j - t_l) \neq 0$, donc $\operatorname{rg} M = 3$.)
-		\item Si $r = 2$, avec les valeurs $u \neq v$ : $P(t) = (t - u)(t - v)$ donne $X = \big(1, -(u + v), uv\big)^T \neq 0$ dans $\ker M$.
-		\item Si $r = 1$, avec la valeur $u$ : $P(t) = t - u$ donne $X = (0, 1, -u)^T \neq 0$ dans $\ker M$.
+		\item Si $r = 2$, avec les valeurs $u \neq v$ : $P(t) = (t - u)(t - v)$ donne $X = \big(1, -(u + v), uv\big)^\top \neq 0$ dans $\ker M$.
+		\item Si $r = 1$, avec la valeur $u$ : $P(t) = t - u$ donne $X = (0, 1, -u)^\top \neq 0$ dans $\ker M$.
 	\end{itemize}
 	Conclusion : \textbf{$A$ est définie positive si et seulement si les abscisses $t_i$ prennent au moins trois valeurs distinctes} (ce qui impose en particulier $N \geq 3$).
 

@@ -6,6 +6,7 @@
 \titre{Courbes paramétrées et chaînette}
 \theme{courbes paramétrées}
 \auteur{}
+\ia{Claude Opus 5.6 (Anthropic) ; correction de la question 4.b ; 2026-12-29}
 \datecreate{2023-03-01}
 \organisation{AMSCC}
 \difficulte{}
@@ -180,6 +181,11 @@ $$\ch(x) = \frac{e^x + e^{-x}}{2}, \qquad \sh(x) = \frac{e^x - e^{-x}}{2}.$$}
    		notée $\Argsh x$. Donc :
    		$$\sh\left(\Argsh(x)\right) = x  \qquad\qquad  \Argsh\left(\sh(x)\right) = x
    		\quad   \forall x \in \Rr$$}
+   		\reponse{
+   		 La fonction $\sh$ est dérivable sur $\Rr$ et $\sh'(x) = \ch(x) \geq 1 > 0$, donc elle est continue et strictement croissante. De plus, $\lim\limits_{x \to -\infty} \sh(x) = -\infty$ et $\lim\limits_{x \to +\infty} \sh(x) = +\infty$. D'après le théorème de la bijection, $\sh$ est une bijection de $\Rr$ dans $\Rr$.
+
+   		 Par définition, sa bijection réciproque $\Argsh \colon \Rr \to \Rr$ vérifie $\sh\left(\Argsh(x)\right) = x$ et $\Argsh\left(\sh(x)\right) = x$ pour tout $x \in \Rr$.
+   		}
    		\item \question{Les fonctions $x \mapsto \Argch(x)$ et $x \mapsto \Argsh(x)$
    		sont dérivables et 
    		$$\Argch'(x) = \frac{1}{\sqrt{x^2-1}} \qquad\qquad \Argsh'(x) = \frac{1}{\sqrt{x^2+1}}.$$}

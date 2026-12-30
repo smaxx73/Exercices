@@ -6,6 +6,7 @@
 \niveau{L3}
 \theme{analyse numérique}
 \auteur{}
+\ia{Claude Opus 5.6 (Anthropic) ; correction de la question 5 ; 2026-12-29}
 \datecreate{2023-03-20}
 \organisation{AMSCC}
 \difficulte{}
@@ -69,6 +70,10 @@ pour laquelle on admet l'existence et l'unicité d'une solution $y$ de classe $\
 	\reponse{Avec $f(t,y) = -ty$, $\frac{\partial f}{\partial t}(t,y(t)) = -y(t)$ et $\frac{\partial f}{\partial y}(t,y(t)) = -t$, le schéma devient :
 		$$y_{n+1}=y_n \left( 1-h^2\left(n+ \frac{1}{2}(1-(nh)^2) \right)  \right)$$}
 	\item \question{ Résoudre analytiquement l'équation différentielle $y' = -ty$.  }
+	\reponse{
+	 C'est une équation différentielle linéaire homogène du premier ordre. Une primitive de $t \mapsto -t$ est $t \mapsto -\frac{t^2}{2}$, donc les solutions sont les fonctions $t \mapsto Ke^{-\frac{t^2}{2}}$ avec $K \in \mathbb{R}$. La condition initiale $y(0)=a$ donne $K=a$. L'unique solution est
+	 $$y(t) = a\,e^{-\frac{t^2}{2}}.$$
+	}
 	\item \question{ Calculer les 20 premières valeurs données par le schéma défini précédemment et comparer avec le résultat exact et ceux obtenus avec la méthode d'Euler et la méthode d'Euler améliorée (méthode du point milieu). }
 	\reponse{La solution exacte de l'EDO pour $f(t,y) = -ty$ et $y(0)=a=1$ est $y(t = e^{-t^2/2})$. Pour un pas $h=1/5$, on obtient les valeurs suivantes :
 		
@@ -78,7 +83,7 @@ pour laquelle on admet l'existence et l'unicité d'une solution $y$ de classe $\
 			\hline 
 			$t_n$ & 0.2 & 0.6 & 1 & 2 & 3 & 4 \\ 
 			\hline 
-			$y(t_n)$ & 0.9802 & 0.8353 & 0.6065 & 0.1353 & 0.1111 & 0.0003 \\ 
+			$y(t_n)$ & 0.9802 & 0.8353 & 0.6065 & 0.1353 & 0.0111 & 0.0003 \\ 
 			\hline 
 			Euler & 1 & 0.8832 & 0.6529 & 0.1244 & 0.0046 & 0.00001 \\ 
 			\hline 

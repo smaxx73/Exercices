@@ -7,6 +7,7 @@
 \cpge{mpsi-mp2i.integration.d, pcsi.integration.c, ptsi.integration.c, mpsi-mp2i.integration.c, pcsi.integration.b, ptsi.integration.b, bcpst1.integration-segment.a, bcpst1.integration-segment.d}
 \theme{suite, logarithme, intégration par parties}
 \auteur{Erwan L'Haridon}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \datecreate{2026-02-10}
 \organisation{AMSCC}
 \difficulte{3}
@@ -16,7 +17,25 @@
 
     \begin{enumerate}
         \item \question{Montrer que \( v_n = \frac{1}{n} \cdot \sum_{k=1}^{n} \ln \left(1 + \frac{k^2}{n^2}\right) \).}
+        \reponse{
+         Tous les facteurs du produit sont strictement positifs, donc $u_n > 0$ et
+         $$v_n = \ln u_n = \sum_{k=1}^{n} \ln\left(\left(1+\frac{k^2}{n^2}\right)^{\frac{1}{n}}\right) = \frac{1}{n}\sum_{k=1}^{n} \ln\left(1+\frac{k^2}{n^2}\right).$$
+        }
         \item \question{Exprimer la limite de \( v_n \) (quand \( n \to +\infty \)) sous la forme d'une intégrale définie et calculer cette intégrale. On pourra utiliser une intégration par parties.}
+        \reponse{
+         On reconnaît une somme de Riemann associée à la fonction $f \colon x \mapsto \ln(1+x^2)$ sur $[0;1]$ : $v_n = \frac{1}{n}\sum_{k=1}^{n} f\left(\frac{k}{n}\right)$. Comme $f$ est continue sur $[0;1]$,
+         $$\lim_{n \to +\infty} v_n = \int_0^1 \ln(1+x^2)\, dx.$$
+         On intègre par parties, en dérivant le logarithme :
+         \begin{align*}
+         \int_0^1 \ln(1+x^2)\, dx &= \left[x\ln(1+x^2)\right]_0^1 - \int_0^1 \frac{2x^2}{1+x^2}\, dx \\
+         &= \ln 2 - 2\int_0^1 \left(1 - \frac{1}{1+x^2}\right) dx \\
+         &= \ln 2 - 2 + 2\arctan(1) = \ln 2 - 2 + \frac{\pi}{2}.
+         \end{align*}
+        }
         \item \question{En déduire \( \lim_{n \to +\infty} u_n \).}
+        \reponse{
+         On a $u_n = e^{v_n}$ et la fonction exponentielle est continue, donc
+         $$\lim_{n \to +\infty} u_n = e^{\ln 2 - 2 + \frac{\pi}{2}} = 2\,e^{\frac{\pi}{2}-2} \approx 1{,}30.$$
+        }
     \end{enumerate}
 }

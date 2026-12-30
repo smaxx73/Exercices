@@ -6,6 +6,7 @@
 \sousChapitre{Tests d'hypothèses, intervalle de confiance}
 \theme{}
 \auteur{}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \datecreate{2025-03-20}
 \organisation{}
 
@@ -18,10 +19,50 @@ On considère un échantillon i.i.d. $(X_i)_{1 \leq i \leq n}$ avec $X_1$ de den
 
 \begin{enumerate}
     \item \question{On pose $X^{(n)} = \max_{1 \leq i \leq n} X_i$. \\ (a) Donner la densité de $X^{(n)}$. \\(b) Donner les deux premiers moments de $X^{(n)}$. En déduire sa variance.\\ (c) Montrer que $X^{(n)}$ converge en probabilité vers $\theta$. \\(d) $X^{(n)}$ est-il un estimateur fortement consistant de $\theta$ ?}
+    \reponse{
+     (a) Pour $x \in [0,\theta]$, $\mathbb{P}(X_1 \leq x) = \int_0^x \frac{2t}{\theta^2}\,dt = \frac{x^2}{\theta^2}$. Les variables sont indépendantes, donc $\mathbb{P}(X^{(n)} \leq x) = \left(\frac{x}{\theta}\right)^{2n}$. En dérivant, on obtient la densité
+     $$f_{X^{(n)}}(x) = \frac{2n\,x^{2n-1}}{\theta^{2n}}\,\mathbf{1}_{[0,\theta]}(x).$$
+     (b) On intègre :
+     $$\mathbb{E}(X^{(n)}) = \int_0^\theta \frac{2n\,x^{2n}}{\theta^{2n}}\,dx = \frac{2n}{2n+1}\theta, \qquad \mathbb{E}\left((X^{(n)})^2\right) = \int_0^\theta \frac{2n\,x^{2n+1}}{\theta^{2n}}\,dx = \frac{n}{n+1}\theta^2,$$
+     d'où
+     $$V(X^{(n)}) = \theta^2\left(\frac{n}{n+1}-\frac{4n^2}{(2n+1)^2}\right) = \frac{n\,\theta^2}{(n+1)(2n+1)^2}.$$
+     (c) Soit $\varepsilon \in ]0,\theta[$. Comme $X^{(n)} \leq \theta$,
+     $$\mathbb{P}\left(|X^{(n)}-\theta|>\varepsilon\right) = \mathbb{P}\left(X^{(n)}<\theta-\varepsilon\right) = \left(1-\frac{\varepsilon}{\theta}\right)^{2n} \xrightarrow[n \to +\infty]{} 0.$$
+     Donc $X^{(n)}$ converge en probabilité vers $\theta$.
+
+     (d) La majoration précédente est le terme général d'une série géométrique convergente. D'après le lemme de Borel-Cantelli, presque sûrement, $|X^{(n)}-\theta| \leq \varepsilon$ à partir d'un certain rang, et ceci pour tout $\varepsilon>0$ rationnel. Donc $X^{(n)} \to \theta$ presque sûrement : $X^{(n)}$ est fortement consistant.
+    }
     \item \question{Étudier la convergence de $X_n$. En déduire un estimateur consistant de $\theta$.}
+    \reponse{
+     Dans cette question et la suivante, on lit $X_n$ comme la moyenne empirique $\overline{X}_n = \frac1n\sum_{i=1}^n X_i$. On a $\mathbb{E}(X_1) = \int_0^\theta \frac{2x^2}{\theta^2}\,dx = \frac{2\theta}{3}$. D'après la loi forte des grands nombres, $\overline{X}_n \to \frac{2\theta}{3}$ presque sûrement. Donc $\frac32\overline{X}_n$ est un estimateur (fortement) consistant de $\theta$. Il est de plus sans biais.
+    }
     \item \question{Qui de $X^{(n)}$ ou $\frac{3}{2}X_n$ choisiriez-vous pour estimer $\theta$ ?}
+    \reponse{
+     On compare les risques quadratiques.
+
+     Pour $\frac32\overline{X}_n$, sans biais : $V(X_1) = \frac{\theta^2}{2}-\frac{4\theta^2}{9} = \frac{\theta^2}{18}$, donc
+     $$R\left(\tfrac32\overline{X}_n\right) = \frac94 \times \frac{\theta^2}{18n} = \frac{\theta^2}{8n}.$$
+     Pour $X^{(n)}$, le biais est $-\frac{\theta}{2n+1}$, donc
+     $$R\left(X^{(n)}\right) = \frac{n\,\theta^2}{(n+1)(2n+1)^2}+\frac{\theta^2}{(2n+1)^2} = \frac{\theta^2}{(n+1)(2n+1)}.$$
+     Le risque de $X^{(n)}$ est d'ordre $\frac{1}{n^2}$, contre $\frac1n$ pour l'autre estimateur. Il est plus petit dès que $(n+1)(2n+1)>8n$, c'est-à-dire pour $n \geq 3$. On choisit donc $X^{(n)}$, malgré son biais.
+    }
     \item \question{Construire un intervalle de confiance pour $\theta$ de niveau $(1-\alpha)$.}
+    \reponse{
+     La loi de $\frac{X^{(n)}}{\theta}$ ne dépend pas de $\theta$ : pour $u \in [0,1]$, $\mathbb{P}\left(\frac{X^{(n)}}{\theta} \leq u\right) = u^{2n}$. En prenant $u=\alpha^{\frac{1}{2n}}$ :
+     $$\mathbb{P}\left(\alpha^{\frac{1}{2n}} \leq \frac{X^{(n)}}{\theta} \leq 1\right) = 1-\alpha.$$
+     On isole $\theta$ et on obtient l'intervalle de confiance de niveau $1-\alpha$ :
+     $$\left[X^{(n)}\ ;\ \alpha^{-\frac{1}{2n}}X^{(n)}\right].$$
+    }
     \item \question{Construire un test de niveau $\alpha$ de l’hypothèse nulle $\theta = 1$ contre l’alternative $\theta \neq 1$. On observe $x^{(20)} = 0.85$, quelle est la p-valeur ? Rejette-t-on $H_0$ au niveau 5\% ?}
+    \reponse{
+     On rejette $H_0$ si $1$ n'appartient pas à l'intervalle de confiance précédent, donc si
+     $$X^{(n)}>1 \quad \text{ou} \quad X^{(n)}<\alpha^{\frac{1}{2n}}.$$
+     Sous $H_0$, la probabilité de rejet est $0+\left(\alpha^{\frac{1}{2n}}\right)^{2n} = \alpha$ : le test est de niveau $\alpha$.
+
+     Ici $n=20$ et $x^{(20)}=0{,}85$. La $p$-valeur est
+     $$\mathbb{P}_{\theta=1}\left(X^{(20)} \leq 0{,}85\right) = 0{,}85^{40} \approx 0{,}0015.$$
+     Elle est inférieure à $0{,}05$, donc on rejette $H_0$ au niveau $5\%$. On peut aussi vérifier que $0{,}85<0{,}05^{\frac{1}{40}} \approx 0{,}928$.
+    }
 \end{enumerate}
 
 }

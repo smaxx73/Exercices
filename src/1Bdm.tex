@@ -6,6 +6,7 @@
 \titre{ Puissance du test en fonction des hypothèses}
 \theme{statistiques, tests d'hypothèses}
 \auteur{Maxime Nguyen}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \datecreate{2023-11-27}
 \organisation{AMSCC}
 \difficulte{}
@@ -20,7 +21,41 @@ Le pharmacien affirme qu'il faut en moyenne 25 minutes pour faire le trajet, alo
 \begin{enumerate}
 	
 	\item \question{  On cherche à tester $H_0 \colon \mu = 25$ contre $H_1 \colon \mu = 30$.  Avec un risque de première espèce $\alpha=5\%$, peut-on accepter $H_0$ à partir de ces données ? Quelle est le risque d'erreur dans cette prise de décision ? }
+	\reponse{
+	 \textbf{Test.} La loi est normale d'écart-type inconnu : on utilise la statistique $T = \frac{\overline{X}-25}{S/\sqrt{13}}$, qui suit sous $H_0$ la loi de Student $St(12)$. L'alternative est à droite, donc on rejette $H_0$ au risque de $5\%$ si $T>1{,}782$.
+
+	 Les données donnent $\overline{x} \approx 28{,}23$ et $s \approx 9{,}82$, donc $t_{\mathrm{obs}} \approx 1{,}19<1{,}782$. On ne rejette pas $H_0$.
+
+	 \textbf{Risque d'erreur.} Quand on conserve $H_0$, l'erreur possible est de deuxième espèce : conserver $\mu=25$ alors que $\mu=30$. Son risque est
+	 $$\beta = \mathbb{P}_{\mu=30}\left(T \leq 1{,}782\right).$$
+	 Sous $\mu=30$, $T$ suit une loi de Student décentrée à $12$ degrés de liberté, de paramètre $\delta = \frac{(30-25)\sqrt{13}}{\sigma}$. Cette loi dépend de $\sigma$, inconnu. En le remplaçant par son estimation $9{,}82$, on obtient $\delta \approx 1{,}83$ et un logiciel donne $\beta \approx 0{,}47$. Le risque de conserver $H_0$ à tort est donc proche d'une chance sur deux : ce test est peu concluant avec si peu de données.
+	}
 	\item \question{  Pour un test $H_0 \colon \mu = 25$ contre $H_1 \colon \mu = p_0$ avec $p_0>25$, faire apparaitre graphiquement l'évolution de la puissance du test en fonction de $p_0$. }
+	\reponse{
+	 La puissance est la probabilité de rejeter $H_0$ lorsque $\mu=p_0$ :
+	 $$\pi(p_0) = \mathbb{P}_{\mu=p_0}\left(T>1{,}782\right).$$
+	 On la calcule comme à la question 1, avec $\delta = \frac{(p_0-25)\sqrt{13}}{\sigma}$ et $\sigma$ remplacé par $9{,}82$ :
+	 \begin{center}
+	  \begin{tabular}{|c|c|c|c|c|c|c|c|}
+	   \hline
+	   $p_0$ & 26 & 28 & 30 & 32 & 34 & 36 & 38 \\
+	   \hline
+	   $\pi(p_0)$ & 0{,}10 & 0{,}27 & 0{,}53 & 0{,}78 & 0{,}93 & 0{,}98 & 1{,}00 \\
+	   \hline
+	  \end{tabular}
+	 \end{center}
+	 \begin{center}
+	  \begin{tikzpicture}[xscale=0.6,yscale=4]
+	   \draw[->] (24.5,0) -- (41,0) node[below] {$p_0$};
+	   \draw[->] (24.5,0) -- (24.5,1.15) node[right] {$\pi(p_0)$};
+	   \foreach \x in {25,30,35,40} \draw (\x,0.02) -- (\x,-0.02) node[below] {$\x$};
+	   \draw[dashed] (24.5,1) node[left] {$1$} -- (40.5,1);
+	   \draw[dashed] (24.5,0.05) node[left] {$0{,}05$} -- (40.5,0.05);
+	   \draw[very thick,blue] plot[smooth] coordinates {(25,0.050) (26,0.097) (27,0.171) (28,0.272) (29,0.397) (30,0.534) (31,0.667) (32,0.781) (33,0.869) (34,0.928) (35,0.965) (36,0.984) (37,0.994) (38,0.998) (39,0.999) (40,1.000)};
+	  \end{tikzpicture}
+	 \end{center}
+	 La puissance part de $\alpha=0{,}05$ quand $p_0$ est proche de $25$, puis croît vers $1$ : plus la vraie moyenne est éloignée de $25$, plus le test la détecte facilement.
+	}
 \end{enumerate}
 
 \reponse{ \href{https://stcyrterrenetdefensegouvf-my.sharepoint.com/:x:/g/personal/maxime_nguyen_st-cyr_terre-net_defense_gouv_fr/EYlCPJY62BdMpTYscg1T6zABc9_WCIR_pzt6XSOajALYhw?e=YjShes&nav=MTVfezAwMDAwMDAwLTAwMDEtMDAwMC0wMDAwLTAwMDAwMDAwMDAwMH0}{lien vers un tableur} }

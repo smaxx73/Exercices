@@ -6,6 +6,7 @@
 \titre{Fonction caractéristique et loi normale}
 \theme{loi normale, fonction caractéristique}
 \auteur{}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \datecreate{2024-10-24}
 \organisation{AMSCC}
 \difficulte{}
@@ -18,11 +19,25 @@ $$\phi_Z(t)=E(e^{itZ})=e^{-\frac{t^2}{2}}.$$
 
 \begin{enumerate}
     \item \question{ Soit $\mu$ un réel et $\sigma$ un réel strictement positif. Sans justifier, donner la loi de $X=\sigma Z+\mu$, puis calculer la fonction caractéristique de $ X$. }
+    \reponse{
+     La variable $X=\sigma Z+\mu$ suit la loi normale de moyenne $\mu$ et d'écart-type $\sigma$. Pour tout réel $t$ :
+     $$\phi_X(t) = \mathbb{E}\left(e^{it(\sigma Z+\mu)}\right) = e^{it\mu}\,\mathbb{E}\left(e^{i(\sigma t)Z}\right) = e^{it\mu}\,\phi_Z(\sigma t) = e^{it\mu-\frac{\sigma^2t^2}{2}}.$$
+    }
     
     \item \question{ Soit $(X_1,\dots{},X_5)$ une suite de 5 variables aléatoires indépendantes et équidistribuées selon une loi normale de moyenne $\mu=70$ et d’écart type $\sigma=15$. Soit $S=\displaystyle\sum_{i=1}^{5}X_i$. }
     \begin{enumerate}
         \item \question{ Calculer la fonction caractéristique de $S$ et en déduire la loi de $S$. }
+        \reponse{
+         Les variables $X_i$ sont indépendantes et de même loi, donc la fonction caractéristique de $S$ est le produit de leurs fonctions caractéristiques :
+         $$\phi_S(t) = \left(\phi_{X_1}(t)\right)^5 = \left(e^{70it-\frac{15^2t^2}{2}}\right)^5 = e^{350it-\frac{1125t^2}{2}}.$$
+         On reconnaît la fonction caractéristique d'une loi normale. Comme la fonction caractéristique détermine la loi, $S$ suit la loi normale de moyenne $350$ et de variance $1125$, donc d'écart-type $\sqrt{1125} = 15\sqrt5 \approx 33{,}54$.
+        }
         \item \question{ Calculer la valeur de $P(S>450)$ à $10^{-2}$ près. }
+        \reponse{
+         On centre et on réduit :
+         $$P(S>450) = P\left(Z>\frac{450-350}{\sqrt{1125}}\right) \approx P(Z>2{,}98) \approx 0{,}0014.$$
+         À $10^{-2}$ près, $P(S>450) \approx 0{,}00$ : cet événement est très improbable.
+        }
     \end{enumerate}
 \end{enumerate}
 }

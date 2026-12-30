@@ -6,6 +6,7 @@
 \titre{ Représentation d'une fonction réelle par un réseau de neurones}
 \theme{réseaux de neurones}
 \auteur{ Maxime NGUYEN }
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \datecreate{2024-11-17}
 \organisation{ AMSCC }
 
@@ -52,4 +53,14 @@ Concevoir un réseau de neurones qui réalise la fonction $\R \to \R$ suivante :
 \end{tikzpicture}	
 \end{center}
 }
+	\reponse{
+	 La fonction vaut $3$ sur $[2;4]$ et $0$ ailleurs. On utilise la fonction de Heaviside $H$ ($H(s)=1$ si $s \geq 0$ et $H(s)=0$ sinon) et une couche cachée de deux neurones :
+	 \begin{itemize}
+	  \item le premier, de poids $\frac12$ et de biais $-1$, calcule $s_1 = H\left(\frac{x}{2}-1\right)$, qui vaut $1$ si et seulement si $x \geq 2$ ;
+	  \item le second, de poids $-\frac14$ et de biais $1$, calcule $s_2 = H\left(-\frac{x}{4}+1\right)$, qui vaut $1$ si et seulement si $x \leq 4$.
+	 \end{itemize}
+	 Tout réel $x$ vérifie au moins l'une des deux conditions, donc $s_1+s_2$ vaut $2$ si $x \in [2;4]$ et $1$ sinon. Le neurone de sortie, d'activation identité, de poids $3$ et $3$ et de biais $-3$, calcule
+	 $$F(x) = 3s_1+3s_2-3 = \begin{cases} 3 & \text{si } 2 \leq x \leq 4 \\ 0 & \text{sinon.} \end{cases}$$
+	 C'est la fonction demandée.
+	}
 }

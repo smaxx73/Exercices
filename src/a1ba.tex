@@ -6,6 +6,7 @@
 \sousChapitre{Tests d'hypothèses, intervalle de confiance}
 \theme{Statistique}
 \auteur{Erwan L'Haridon}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \datecreate{2024-09-01}
 \organisation{AMSCC}
 \difficulte{2}
@@ -31,5 +32,12 @@ Le professeur prétend que la distribution de ses tirages est uniforme. L’él�
 }
 
 \question{ Avec un seuil de confiance de 95\%, qui a raison ? }
+\reponse{
+ On réalise un test du $\chi^2$ d'adéquation, avec $H_0$ : « les numéros suivent la loi uniforme sur $\{1,\dots,10\}$ ». Sous $H_0$, l'effectif théorique de chaque numéro est $200 \times \frac{1}{10} = 20$, supérieur à $5$. La distance observée est
+ $$d = \sum_{i=1}^{10}\frac{(n_i-20)^2}{20} = \frac{1+9+0+81+25+16+16+9+16+25}{20} = \frac{198}{20} = 9{,}9.$$
+ Aucun paramètre n'est estimé, donc le nombre de degrés de liberté est $10-1=9$. Au risque de $5\%$, la valeur critique de la loi $\chi^2(9)$ est $16{,}92$.
+
+ Comme $9{,}9<16{,}92$, on ne rejette pas $H_0$ (la $p$-valeur est d'environ $0{,}36$). Les écarts observés sont compatibles avec le hasard : rien ne permet à l'élève d'affirmer que certains sont privilégiés, et les données sont cohérentes avec ce que prétend le professeur. Ce test ne démontre pas pour autant que la loi est uniforme.
+}
 
 }

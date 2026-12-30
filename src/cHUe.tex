@@ -6,6 +6,7 @@
 \titre{Test d'indépendance }
 \theme{statistiques, tests d'hypothèses}
 \auteur{}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \datecreate{2023-12-06}
 \organisation{AMSCC}
 
@@ -33,7 +34,33 @@ On s'intéresse à l'influence du milieu socio-professionnel des parents sur le 
 
 \begin{enumerate}
 	\item \question{ Réaliser un test d'indépendance du $\chi^2$ en expliquant le résultat obtenu pour un risque de première espèce de $5\%$. }
+	\reponse{
+	 On teste $H_0$ : « le cursus et la catégorie socio-professionnelle des parents sont indépendants ». Sous $H_0$, l'effectif théorique d'une case est $\frac{\text{total de la ligne} \times \text{total de la colonne}}{1873}$. Les totaux des lignes sont $470$, $597$, $520$ et $286$ ; ceux des colonnes sont $234$, $619$, $510$ et $510$. On obtient les effectifs théoriques :
+	 \begin{center}
+	  \begin{tabular}{|c|c|c|c|c|}
+	   \hline
+	   & Ouvriers & Employés & Cadres & Professions libérales \\
+	   \hline
+	   Ecoles d'ingénieurs & 58{,}7 & 155{,}3 & 128{,}0 & 128{,}0 \\
+	   \hline
+	   Ecoles de commerce & 74{,}6 & 197{,}3 & 162{,}6 & 162{,}6 \\
+	   \hline
+	   Universités scientifiques & 65{,}0 & 171{,}9 & 141{,}6 & 141{,}6 \\
+	   \hline
+	   Médecine & 35{,}7 & 94{,}5 & 77{,}9 & 77{,}9 \\
+	   \hline
+	  \end{tabular}
+	 \end{center}
+	 Tous dépassent $5$. La distance du $\chi^2$ vaut $d = \sum\frac{(\text{observé}-\text{théorique})^2}{\text{théorique}} \approx 853{,}3$. Le nombre de degrés de liberté est $(4-1)(4-1)=9$ et la valeur critique au risque de $5\%$ est $16{,}92$.
+
+	 Comme $853{,}3>16{,}92$, on rejette très nettement $H_0$ : le type d'études dépend du milieu socio-professionnel des parents. Les plus fortes contributions viennent des écoles de commerce, où les enfants de professions libérales sont surreprésentés ($350$ contre $162{,}6$ attendus) et les enfants d'employés sous-représentés ($29$ contre $197{,}3$), et des universités scientifiques, où les enfants d'ouvriers sont surreprésentés ($150$ contre $65$).
+	}
 	
 	\item \question{ Jusqu'à quel risque de première espèce peut-on maintenir cette décision ? Le résultat obtenu s'appelle la $p$-valeur du test. }
+	\reponse{
+	 On cherche le plus petit risque $\alpha$ pour lequel on rejette encore $H_0$. C'est la $p$-valeur
+	 $$\mathbb{P}\left(\chi^2(9) \geq 853{,}3\right) \approx 7 \times 10^{-178}.$$
+	 On peut donc maintenir le rejet pour tout risque de première espèce supérieur à cette valeur, qui est numériquement nulle : un tableur affiche $0$ ou un nombre de cet ordre.
+	}
 \end{enumerate}
 }

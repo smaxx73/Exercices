@@ -6,6 +6,7 @@
 \sousChapitre{Estimation}
 \theme{Statistique}
 \auteur{}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \organisation{AMSCC}
 \difficulte{}
 \contenu{
@@ -23,17 +24,73 @@ où \( \theta \) est un paramètre réel inconnu.}
 
 \begin{enumerate}
   \item \question{Quels estimateurs de \( \theta \) pouvez-vous proposer en utilisant les méthodes usuelles ?}
+  \reponse{
+   \textbf{Méthode des moments.} En posant $Y = X_1-\theta$, on a $Y \sim \mathcal{E}(1)$, donc $\mathbb{E}(X_1) = \theta+1$. On en déduit l'estimateur $\overline{X}_n-1$, sans biais et convergent.
+
+   \textbf{Maximum de vraisemblance.} La vraisemblance est
+   $$L(\theta) = \prod_{i=1}^n e^{-(x_i-\theta)}\,\mathrm{1}_{x_i \geq \theta} = e^{n\theta-\sum x_i}\,\mathrm{1}_{\theta \leq \min x_i}.$$
+   Elle est strictement croissante en $\theta$ sur $]-\infty;\min x_i]$ et nulle au-delà. Elle est donc maximale en $\theta = \min x_i$, d'où l'estimateur $\hat{\theta}_n = \min(X_1,\dots,X_n)$.
+  }
   \item \question{Déterminer la loi de \( n(\hat{\theta}_n - \theta) \), où \( \hat{\theta}_n \) est l’estimateur du maximum de vraisemblance. En déduire un intervalle de confiance pour \( \theta \) de niveau \( 1 - \alpha \).}
+  \reponse{
+   Pour $t \geq 0$, par indépendance :
+   $$P\left(n(\hat{\theta}_n-\theta)>t\right) = P\left(\forall i,\ X_i>\theta+\frac{t}{n}\right) = \left(e^{-\frac{t}{n}}\right)^n = e^{-t}.$$
+   Donc $n(\hat{\theta}_n-\theta)$ suit la loi exponentielle de paramètre $1$. On a alors
+   $$P\left(0 \leq n(\hat{\theta}_n-\theta) \leq -\ln\alpha\right) = 1-\alpha,$$
+   ce qui donne l'intervalle de confiance de niveau $1-\alpha$ :
+   $$\left[\hat{\theta}_n+\frac{\ln\alpha}{n}\ ;\ \hat{\theta}_n\right].$$
+  }
   \item \question{Soit \( \alpha \in ]0, 1[ \). On souhaite tester au niveau \( \alpha \):
     $$ H_0:\,\, \theta \geq 0\,\,\, \text{contre} \,\,\, H_1:\,\, \theta < 0 .$$
     
     \begin{enumerate}
       \item \question{Construire un test à partir de l’intervalle de confiance de la question 2, calculer sa puissance et donner son allure (pour \( n \) et \( \alpha \) fixés). Quelle est sa taille \( \alpha^* \) ?}
+      \reponse{
+       On rejette $H_0$ lorsque l'intervalle de confiance ne contient aucune valeur $\theta \geq 0$, c'est-à-dire lorsque sa borne supérieure est strictement négative : on rejette si $\hat{\theta}_n<0$.
+
+       La puissance est $\pi(\theta) = P_\theta(\hat{\theta}_n<0)$. Pour $\theta \geq 0$, elle est nulle car $\hat{\theta}_n \geq \theta$. Pour $\theta<0$ :
+       $$\pi(\theta) = P_\theta\left(n(\hat{\theta}_n-\theta)<-n\theta\right) = 1-e^{n\theta}.$$
+       Elle décroît de $1$ (en $-\infty$) à $0$ (en $\theta=0$), puis reste nulle. La taille du test est $\alpha^* = \sup_{\theta \geq 0}\pi(\theta) = 0$ : ce test est bien de niveau $\alpha$, mais il est trop prudent.
+      }
       \item \question{Proposer un autre test qui soit, lui, de taille \( \alpha \).}
+      \reponse{
+       On garde la même forme de région critique, $\{\hat{\theta}_n<c\}$, et on choisit $c>0$ pour que la taille soit égale à $\alpha$. La probabilité de rejet est décroissante en $\theta$, donc son maximum sur $H_0$ est atteint en $\theta=0$ :
+       $$P_0(\hat{\theta}_n<c) = 1-e^{-nc} = \alpha \iff c = -\frac{\ln(1-\alpha)}{n}.$$
+       On rejette donc $H_0$ si $\hat{\theta}_n<-\frac{\ln(1-\alpha)}{n}$.
+      }
       \item \question{Calculer la fonction puissance du test. La représenter en fonction de \( \theta \) pour \( n \) et \( \alpha \) fixés.}
+      \reponse{
+       Pour $\theta<c$, $\pi(\theta) = P_\theta\left(n(\hat{\theta}_n-\theta)<n(c-\theta)\right) = 1-e^{-n(c-\theta)}$. Comme $e^{-nc} = 1-\alpha$ :
+       $$\pi(\theta) = \begin{cases} 1-(1-\alpha)e^{n\theta} & \text{si } \theta<-\frac{\ln(1-\alpha)}{n} \\ 0 & \text{sinon.} \end{cases}$$
+       La courbe est continue et décroissante. Elle tend vers $1$ en $-\infty$, vaut $\alpha$ en $\theta=0$, s'annule en $c = -\frac{\ln(1-\alpha)}{n}$ et reste nulle ensuite. Voici son allure pour $n=5$ et $\alpha=0{,}1$ :
+       \begin{center}
+        \begin{tikzpicture}[xscale=5,yscale=3]
+         \draw[->] (-1.1,0) -- (0.35,0) node[below] {$\theta$};
+         \draw[->] (0,0) -- (0,1.2) node[right] {$\pi(\theta)$};
+         \draw[dashed] (-1.1,1) -- (0,1) node[right] {$1$};
+         \draw[very thick,blue,domain=-1.05:0.02107,samples=80] plot (\x,{1-0.9*exp(5*\x)});
+         \draw[very thick,blue] (0.02107,0) -- (0.3,0);
+         \fill (0,0.1) circle[x radius=0.01,y radius=0.0167] node[above right] {$\alpha$};
+        \end{tikzpicture}
+       \end{center}
+      }
       \item \question{Comment varie la puissance en fonction de \( \alpha \) ? en fonction de \( n \) ?}
+      \reponse{
+       Pour $\theta<0$, donc sous $H_1$, $\pi(\theta) = 1-(1-\alpha)e^{n\theta}$.
+       \begin{itemize}
+        \item La puissance augmente avec $\alpha$ : accepter un risque de première espèce plus élevé permet de détecter plus facilement $H_1$.
+        \item La puissance augmente avec $n$ et tend vers $1$ quand $n \to +\infty$, car $e^{n\theta} \to 0$ : le test est convergent.
+       \end{itemize}
+      }
     \end{enumerate}
   }
   \item \question{Proposer un test de niveau \( \alpha \) de \( H_0 : \) « La loi de \( X_1 \) est une loi exponentielle » contre \( H_1 : \) « La loi de \( X_1 \) n’est pas une loi exponentielle ». Calculer la puissance de ce test.}
+  \reponse{
+   Dans ce modèle, la densité $f_\theta$ est celle d'une loi exponentielle si et seulement si son support est $[0,+\infty[$, donc si et seulement si $\theta=0$. On teste donc $H_0 \colon \theta=0$ contre $H_1 \colon \theta \neq 0$.
+
+   On rejette $H_0$ si $0$ n'appartient pas à l'intervalle de confiance de la question 2, c'est-à-dire si $\hat{\theta}_n<0$ ou $\hat{\theta}_n>-\frac{\ln\alpha}{n}$. Sous $H_0$, la probabilité de rejet est $0+e^{\ln\alpha} = \alpha$ : le test est de niveau $\alpha$. Sa puissance est
+   $$\pi(\theta) = P_\theta(\hat{\theta}_n<0)+P_\theta\left(\hat{\theta}_n>-\frac{\ln\alpha}{n}\right) = \begin{cases} 1-(1-\alpha)e^{n\theta} & \text{si } \theta<0 \\ \alpha e^{n\theta} & \text{si } 0 \leq \theta \leq -\frac{\ln\alpha}{n} \\ 1 & \text{si } \theta>-\frac{\ln\alpha}{n}. \end{cases}$$
+   En effet, pour $\theta<0$, le premier terme vaut $1-e^{n\theta}$ et le second $\alpha e^{n\theta}$.
+  }
 \end{enumerate}
 }

@@ -6,6 +6,7 @@
 \titre{ Test d'une variance }
 \theme{tests d'hypothèses}
 \auteur{}
+\ia{Claude Opus 5.6 (Anthropic) ; correction ; 2026-12-29}
 \datecreate{2023-11-27}
 \organisation{AMSCC}
 \difficulte{}
@@ -22,4 +23,13 @@ On suppose que les masses sont distribuées selon une loi normale.
 \indication{ Ce test n'est pas détaillé dans le cours. Pour le mettre en place, on pourra définir une variable de décision en s'appuyant sur le fait que si $X_1,...,X_n$ est un $n$-échantillon dont la loi mère est une loi normale $\mathcal{N}(\mu,\sigma^2)$ et $\overline{X}$ la moyenne empirique de l'échantillon, alors la variable aléatoire 
 $$S =  \sum_{i=1}^{n} \left(\frac{X_i-\overline{X}}{\sigma} \right)^2$$
 suit une loi $\chi^2(n-1)$. }
+\reponse{
+ On teste $H_0 \colon \sigma^2=4$ contre $H_1 \colon \sigma^2 \neq 4$. D'après l'indication, sous $H_0$, la variable
+ $$S = \frac14\sum_{i=1}^{30}(X_i-\overline{X})^2$$
+ suit la loi $\chi^2(29)$. Le test est bilatéral : au risque de $5\%$, on ne rejette pas $H_0$ si $S$ est comprise entre les quantiles d'ordre $0{,}025$ et $0{,}975$, soit $[16{,}05\,;\,45{,}72]$.
+
+ Sur l'échantillon, $\overline{x} \approx 1{,}849$ et $\sum(x_i-\overline{x})^2 \approx 28{,}541$ (la variance estimée sans biais est donc $\frac{28{,}541}{29} \approx 0{,}98$). Ainsi
+ $$s_{\mathrm{obs}} = \frac{28{,}541}{4} \approx 7{,}14<16{,}05.$$
+ On rejette $H_0$ : la variance n'est pas conforme à la norme. Elle est significativement plus faible que $4\,g^2$, ce qui signifie que la nouvelle balance est plus régulière que ne l'annonce le descriptif.
+}
 }
