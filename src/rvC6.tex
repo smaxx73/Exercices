@@ -22,7 +22,6 @@ $$\forall k \in \mathbb{N} : \quad x_{k+1}=x_k-\frac{f(x_k)}{f'(x_0)}$$ }
 		\reponse{ Le principe de construction du point $x_{k+1}$ est le suivant: on prend l'intersection de l'axe des abscisses avec la droite passant par le point $(x_k,f(x_k))$ de pente $f'(x_0)=2x_0=2$. 
 			\begin{center} 
 				\begin{tikzpicture}[scale=.5]
-				\def\newtfonc#1{#1*#1}
 				\begin{axis}[
 				width=14cm, height=10cm,
 				axis x line=center, 
@@ -44,7 +43,7 @@ $$\forall k \in \mathbb{N} : \quad x_{k+1}=x_k-\frac{f(x_k)}{f'(x_0)}$$ }
 				xtick={0 },
 				legend cell align=left,
 				]
-				\addplot [mark=none,line width=.5mm,blue,domain= -1.7:2 ]{\newtfonc{x} };
+				\addplot [mark=none,line width=.5mm,blue,domain= -1.7:2 ]{x*x};
 				\node[label={-90:{\large{$x_0$}}},circle,fill,red,inner sep=2pt] at (axis cs:1,0) {};
 				\node[label={-80:{\large{$x_1$}}},circle,fill,red,inner sep=2pt] at (axis cs:0.5 ,0) {};
 				\node[label={-120:{\large{$x_2$}}},circle,fill,red,inner sep=2pt] at (axis cs:0.375 ,0) {};

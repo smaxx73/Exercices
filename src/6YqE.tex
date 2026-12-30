@@ -62,7 +62,7 @@ Le premier est à la limite du repère $np_0\geq5$. Ces repères ne garantissent
 \indication{On peut calculer $\sqrt{\frac{0{,}05\times0{,}95}{100}}\simeq0{,}0218$ avec un tableur. Pour la formule exacte, $K_n$ est entier : utiliser $\lfloor n\pi\rfloor$.}
 \reponse{Le risque de première espèce réel est
 \begin{align*}
-\alpha_{\mathrm{réel}}(\pi)
+\alpha_{\text{réel}}(\pi)
 &=\mathbb P_{p_0}(F_n>\pi)\\
 &=\mathbb P_{p_0}\left(\frac{F_n-p_0}{\sqrt{\frac{p_0(1-p_0)}{n}}}
 >\frac{\pi-p_0}{\sqrt{\frac{p_0(1-p_0)}{n}}}\right)\\
@@ -80,7 +80,7 @@ Pour $p_0=0{,}05$ et $n=100$,
 \]
 Pour le calcul exact, $K_n\sim\mathcal B(n,p_0)$ sous $H_0$, et
 \[
-\alpha_{\mathrm{réel}}(\pi)=\mathbb P_{p_0}(K_n>n\pi)
+\alpha_{\text{réel}}(\pi)=\mathbb P_{p_0}(K_n>n\pi)
 =1-\mathbb P_{p_0}(K_n\leq\lfloor n\pi\rfloor).
 \]
 La fréquence est discrète : on ne peut généralement pas obtenir exactement tout niveau demandé avec une règle de seuil sans randomisation.
@@ -158,7 +158,7 @@ Cette valeur est également supérieure à $5\%$ et confirme le non-rejet par le
 \indication{Avec un tableur : \texttt{=RACINE(0,10*0,90/100)} donne $0{,}03$. Avec le seuil arrondi, \texttt{=(0,0859-0,10)/0,03} donne $-0{,}47$, puis \texttt{=LOI.NORMALE.STANDARD.N(-0,47;VRAI)} donne environ $0{,}319$.}
 \reponse{Le risque de seconde espèce de la règle normale est
 \[
-\beta_{\mathrm{réel,normal}}=\mathbb P_{p_1}(F\leq\pi).
+\beta_{\text{réel,normal}}=\mathbb P_{p_1}(F\leq\pi).
 \]
 Sous $H_1$, $p=p_1=0{,}10$ ; la fréquence a pour moyenne $0{,}10$ et pour écart-type
 \[
@@ -186,8 +186,8 @@ Si $p=0{,}10$, le calcul normal donne environ $32\%$ de risque de ne pas détect
 \begin{minipage}{\linewidth}
 \textbf{Risque binomial réel de la règle normale.} Le rejet à partir de neuf défauts correspond au non-rejet pour $K\leq8$. Sous $p_1$, $K\sim\mathcal B(100,0{,}10)$, donc
 \[
-\beta_{\mathrm{réel,normal}}=\mathbb P_{p_1}(K\leq8)\simeq0{,}320874,
-\qquad 1-\beta_{\mathrm{réel,normal}}\simeq0{,}679126.
+\beta_{\text{réel,normal}}=\mathbb P_{p_1}(K\leq8)\simeq0{,}320874,
+\qquad 1-\beta_{\text{réel,normal}}\simeq0{,}679126.
 \]
 Excel : \texttt{=LOI.BINOMIALE.N(8;100;0,10;VRAI)}.
 \end{minipage}

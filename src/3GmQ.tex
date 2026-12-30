@@ -74,7 +74,7 @@ Utiliser strictement le taux arrondi $1{,}6\%$ comme seuil changerait la règle,
 
 \textbf{Vérification binomiale.} Sous $H_0$, $K\sim\mathcal B(1500,0{,}01)$ exactement. Le risque de première espèce réel de la règle normale est
 \[
-\alpha_{\mathrm{réel,normal}}
+\alpha_{\text{réel,normal}}
 =\mathbb P_{p_0}(K\geq24)
 =1-\mathbb P_{p_0}(K\leq23)
 \simeq0{,}0189347,
@@ -126,9 +126,9 @@ Ce calcul fournit $\beta_{\mathrm{approx}}\simeq0{,}132839$, soit environ $13{,}
 \begin{minipage}{\linewidth}
 \textbf{Risque binomial réel de la règle normale.} La règle normale choisit $D_0$ si $K\leq23$. Sous $p_1$, $K\sim\mathcal B(1500,0{,}02)$, donc
 \[
-\beta_{\mathrm{réel,normal}}=\mathbb P_{p_1}(K\leq23)
+\beta_{\text{réel,normal}}=\mathbb P_{p_1}(K\leq23)
 \simeq0{,}112246,
-\qquad 1-\beta_{\mathrm{réel,normal}}\simeq0{,}887754.
+\qquad 1-\beta_{\text{réel,normal}}\simeq0{,}887754.
 \]
 On obtient ce risque dans Excel par
 \texttt{=LOI.BINOMIALE.N(23;1500;0,02;VRAI)}.
