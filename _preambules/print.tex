@@ -250,6 +250,7 @@
 
 \newcommand{\insertexobis}[5]{%contenu, solution, uuid, lien solution,numerotation,theme
 	\noindent
+	\def\ExoDifficulte{}% l'exercice peut ne pas la déclarer
 	\input{../src/#1}
 	\setboolean{solution}{#2}
 	\setboolean{isuuid}{#3}
@@ -264,6 +265,7 @@
 \newcommand{\insertexo}[6]{%contenu, solution, uuid, lien solution,numerotation,theme
 	\Needspace{4\baselineskip}% small guard only
 	\noindent
+	\def\ExoDifficulte{}% l'exercice peut ne pas la déclarer
 	\input{\exercisespath src/#1}
 	\setboolean{solution}{#2}
 	\setboolean{isuuid}{#3}
