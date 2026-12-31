@@ -33,6 +33,7 @@ TOP_LEVEL_COMMANDS = {
     "datecreate",
     "niveau",
     "difficulte",
+    "ia",
     "cpge",
     "module",
     "exo7id",
