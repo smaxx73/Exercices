@@ -6,6 +6,7 @@
 \titre{Estimation par inégalité}
 \theme{variables aléatoires discrètes, approximation de loi}
 \auteur{Maxime Nguyen}
+\ia{Codex (OpenAI) ; correction de la question 4 ; 2027-01-02}
 \datecreate{2023-09-18}
 \organisation{AMSCC}
 
@@ -42,10 +43,14 @@ On regarde ce qui se passe sur $n$ naissances, et on appelle $S_n$ le nombre de 
 	
 	\item \question{ Parmi $\nombre{250000}$ naissances, combien faut-il, au minimum, observer de naissances de filles pour conclure avec $99$\% de chances de ne pas se tromper, qu'il naît plus de filles que de garçons ? }
 	\indication{Utiliser l'intervalle de confiance de la question précédente : pour conclure que $p>1/2$, sa borne inférieure doit être strictement supérieure à $1/2$.}
-	\reponse{ Par la question 3., on sait que $\prob(p\in[Y_n-0.01;Y_n+0.01])\geq 0.99$. \\
-		Soit $X_0$ le nombre de filles observées.
-		Avec moins de $1$\% de chances de se tromper, on veut que $p>\frac{1}{2}$, c'est-à-dire $\frac{X_0}{n}-0.01>\frac{1}{2}$, donc $X_0>125\ 250$. \\
-		Il faut donc observer au minimum $500$ filles de plus que de garçons pour être sûr à $99$\% qu'il y a plus de filles que de garçons.}
+	\reponse{Soit $X_0$ le nombre de filles observées. Pour que l'intervalle de confiance de la question 3 ne contienne que des valeurs de $p$ strictement supérieures à $1/2$, il faut que
+		\[
+			\frac{X_0}{\nombre{250000}}-0{,}01>\frac{1}{2}
+			\quad\Longleftrightarrow\quad
+			X_0>\nombre{250000}\times 0{,}51=\nombre{127500}.
+		\]
+		Pour $\nombre{127500}$ filles, la borne inférieure vaut exactement $1/2$, ce qui ne suffit pas.
+		Il faut donc observer au minimum $\nombre{127501}$ filles. Cela correspond à $\nombre{122499}$ garçons, soit $\nombre{5002}$ filles de plus que de garçons.}
 	
 \end{enumerate}
 }
